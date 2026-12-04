@@ -9,10 +9,10 @@ import { referenceCode } from '@/lib/reference';
 
 export async function Hero({
   stats,
-  feature
+  feature = null
 }: {
   stats: { entries: number; domains: number; teams: number; countries: number; mapped: number };
-  feature: PublicStartup | null;
+  feature?: PublicStartup | null;
 }) {
   const t = await getTranslations('Hero');
   const cardT = await getTranslations('StartupCard');

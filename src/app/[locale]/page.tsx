@@ -10,7 +10,7 @@ import { Reveal } from '@/components/Reveal';
 import AnimatedContent from '@/components/reactbits/AnimatedContent';
 import { Link } from '@/i18n/navigation';
 import { DOMAINS } from '@/data/domains';
-import { getRecentStartups, countVerifiedByDomain, getPublicStats, browseStartups, getVerifiedById } from '@/lib/public-startups';
+import { getRecentStartups, countVerifiedByDomain, getPublicStats, browseStartups } from '@/lib/public-startups';
 import { buildSimilarMap } from '@/lib/similar';
 import type { Locale } from '@/i18n/routing';
 
@@ -24,19 +24,18 @@ export default async function HomePage() {
   const dataT = await getTranslations('Data');
   const digestT = await getTranslations('Digest');
   const locale = (await getLocale()) as Locale;
-  const [recent, counts, stats, easy, feature] = await Promise.all([
+  const [recent, counts, stats, easy] = await Promise.all([
     getRecentStartups(4, locale),
     countVerifiedByDomain(),
     getPublicStats(),
-    browseStartups({ buildable: 'easy', sort: 'easiest' }, 1, locale, 3),
-    getVerifiedById('kabas-ai', locale)
+    browseStartups({ buildable: 'easy', sort: 'easiest' }, 1, locale, 3)
   ]);
   const similar = buildSimilarMap(recent);
   const easySimilar = buildSimilarMap(easy.rows);
 
   return (
     <>
-      <Hero stats={stats} feature={feature} />
+      <Hero stats={stats} />
       <AnimatedContent distance={16} duration={0.5} ease="power3.out" initialOpacity={0} once threshold={0.1}>
         <MarqueeStrip />
       </AnimatedContent>
