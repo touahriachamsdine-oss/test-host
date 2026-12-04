@@ -16,7 +16,7 @@
       "visitors": "visitors"
     },
     "brand": {
-      "title": "Startup Ideas DZ"
+      "title": "Al Mulhim"
     },
     "common": {
       "loading": "Loading…",
@@ -142,7 +142,7 @@
       "title": "Secure space"
     },
     "metadata": {
-      "title": "Startup Ideas DZ — Administration"
+      "title": "Al Mulhim — Administration"
     },
     "nav": {
       "analytics": "Visits",
@@ -447,9 +447,12 @@
   "Data": {
     "apiText": "The API is read-only, rate-limited to 120 requests per minute, and returns at most 500 rows per page. CSV export streams the whole filtered set.",
     "apiTitle": "API examples",
+    "citeTitle": "Cite this dataset",
     "columnName": "Column",
     "columnNote": "Meaning",
     "columnType": "Type",
+    "copied": "Copied",
+    "copy": "Copy citation",
     "countriesLabel": "Countries",
     "domainsLabel": "Sectors",
     "downloadCsv": "Download the full CSV",
@@ -521,7 +524,7 @@
     "legalTitle": "Legal",
     "policy": "Terms & Privacy",
     "rights": "All rights reserved.",
-    "tagline": "An open trilingual directory of deep-technology initiatives in Algeria."
+    "tagline": "An open trilingual index of deep-technology projects, assessed for Algerian university teams."
   },
   "GoodFirst": {
     "cta": "See all good first projects",
@@ -539,7 +542,7 @@
     "mappedLabel": "Projects mapped",
     "publication": "DZ / DT / 2026",
     "searchButton": "Search",
-    "searchPlaceholder": "Search by project, technology or field…",
+    "searchPlaceholder": "Search projects, technology, field",
     "subtitle": "12,660 startups, patents and open-hardware projects, classified into sixteen deep-technology fields. Each record documents the project's location, the team required to rebuild it, the technical obstacles to resolve, and its relevance to the Algerian economy.",
     "teamsLabel": "University teams",
     "title": "A documented base of deep-technology projects"
@@ -587,7 +590,7 @@
   },
   "Metadata": {
     "description": "A documented base of 12,660 startups, patents and open-hardware projects across sixteen deep-technology fields, with location, required team and the technical obstacles to resolve.",
-    "title": "Startup Ideas DZ — Deep-Technology Project Base"
+    "title": "Al Mulhim — Deep-Technology Project Base"
   },
   "MvpPrompt": {
     "algeriaLabel": "Relevance for Algeria",
@@ -629,7 +632,7 @@
     "yearLabel": "Year"
   },
   "Navbar": {
-    "brand": "Startup Ideas",
+    "brand": "Al Mulhim",
     "brandTag": "DZ",
     "browse": "Browse",
     "closeMenu": "Close menu",
@@ -640,6 +643,7 @@
     "saved": "Saved",
     "signIn": "Sign in",
     "signOut": "Sign out",
+    "skipToContent": "Skip to content",
     "units": "Units",
     "profile": "My profile",
     "map": "Map",
@@ -803,6 +807,7 @@
     "breadcrumbHome": "Home",
     "breadcrumbSeparator": "/",
     "buildApproachLabel": "How we'd approach building it",
+    "citationTitle": "Cite this record",
     "countryLabel": "Country",
     "difficultyCapital": "Capital",
     "difficultyHigh": "High",
@@ -819,6 +824,7 @@
     "locationLabel": "Headquarters",
     "officialSiteLabel": "Official site",
     "priorityLabel": "Priority",
+    "relatedTitle": "More in this field",
     "sellersLabel": "Main players / market landscape",
     "sourceLabel": "Information source",
     "subDomainLabel": "Specialty",
@@ -848,7 +854,7 @@
     "count": "{count, plural, =0 {No projects} one {# project} other {# projects}}",
     "focusLabel": "Focus areas",
     "navLabel": "University support units",
-    "subtitle": "Six structures accompany a project from the first idea to a registered company.",
+    "subtitle": "Four structures accompany a project from the first idea to a registered company.",
     "title": "University structures"
   },
   "domainNames": {

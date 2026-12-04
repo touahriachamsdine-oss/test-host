@@ -1,59 +1,75 @@
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
+import { DATASET_LICENSE, DATASET_VERSION } from '@/lib/dataset-meta';
 
 export async function Footer() {
   const t = await getTranslations('Footer');
   const nav = await getTranslations('Navbar');
+  const dataT = await getTranslations('Data');
+
+  const explore = [
+    { href: '/' as const, label: nav('home') },
+    { href: '/browse' as const, label: nav('browse') },
+    { href: '/collaborate' as const, label: nav('collaborate') },
+    { href: '/map' as const, label: nav('map') },
+    { href: '/data' as const, label: nav('data') },
+    { href: '/digest' as const, label: nav('digest') },
+    { href: '/units' as const, label: nav('units') }
+  ];
 
   return (
-    <footer className="bg-gradient-to-b from-transparent to-paper/80 backdrop-blur-md print:hidden">
-      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 sm:px-6 md:flex-row md:items-start md:justify-between">
+    <footer className="border-t border-line print:hidden">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
         <div className="max-w-sm">
           <p className="flex items-baseline gap-1.5">
-            <span className="text-base font-semibold tracking-tight text-ink">{nav('brand')}</span>
-            <span className="font-mono text-sm font-medium text-signal">{nav('brandTag')}</span>
+            <span className="text-base font-medium tracking-tight text-ink">{nav('brand')}</span>
+            <span className="font-mono text-sm font-medium text-ink/50">{nav('brandTag')}</span>
           </p>
-          <p className="mt-2 text-sm leading-5 text-ink/60">{t('tagline')}</p>
+          <p className="mt-2 text-sm leading-6 text-ink/55">{t('tagline')}</p>
         </div>
 
         <nav aria-label="Footer" className="flex flex-col gap-2 text-sm">
           <span className="text-sm font-medium text-ink">{t('exploreTitle')}</span>
-          <Link href="/" className="w-fit rounded-[2px] text-ink/60 underline underline-offset-2 ring-focus transition-colors duration-[var(--dur-fast)] ease-[var(--ease-standard)] hover:text-ink">
-            {nav('home')}
-          </Link>
-          <Link href="/browse" className="w-fit rounded-[2px] text-ink/60 underline underline-offset-2 ring-focus transition-colors duration-[var(--dur-fast)] ease-[var(--ease-standard)] hover:text-ink">
-            {nav('browse')}
-          </Link>
-          <Link href="/collaborate" className="w-fit rounded-[2px] text-ink/60 underline underline-offset-2 ring-focus transition-colors duration-[var(--dur-fast)] ease-[var(--ease-standard)] hover:text-ink">
-            {nav('collaborate')}
-          </Link>
-          <Link href="/map" className="w-fit rounded-[2px] text-ink/60 underline underline-offset-2 ring-focus transition-colors duration-[var(--dur-fast)] ease-[var(--ease-standard)] hover:text-ink">
-            {nav('map')}
-          </Link>
-          <Link href="/data" className="w-fit rounded-[2px] text-ink/60 underline underline-offset-2 ring-focus transition-colors duration-[var(--dur-fast)] ease-[var(--ease-standard)] hover:text-ink">
-            {nav('data')}
-          </Link>
-          <Link href="/digest" className="w-fit rounded-[2px] text-ink/60 underline underline-offset-2 ring-focus transition-colors duration-[var(--dur-fast)] ease-[var(--ease-standard)] hover:text-ink">
-            {nav('digest')}
-          </Link>
-          <Link href="/units" className="w-fit rounded-[2px] text-ink/60 underline underline-offset-2 ring-focus transition-colors duration-[var(--dur-fast)] ease-[var(--ease-standard)] hover:text-ink">
-            {nav('units')}
-          </Link>
+          {explore.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="ring-focus w-fit rounded-[2px] text-ink/55 transition-colors duration-[var(--dur-fast)] ease-[var(--ease-standard)] hover:text-ink"
+            >
+              {item.label}
+            </Link>
+          ))}
         </nav>
 
         <nav aria-label={t('legalTitle')} className="flex flex-col gap-2 text-sm">
           <span className="text-sm font-medium text-ink">{t('legalTitle')}</span>
-          <Link href="/policy" className="w-fit rounded-[2px] text-ink/60 underline underline-offset-2 ring-focus transition-colors duration-[var(--dur-fast)] ease-[var(--ease-standard)] hover:text-ink">
+          <Link
+            href="/policy"
+            className="ring-focus w-fit rounded-[2px] text-ink/55 transition-colors duration-[var(--dur-fast)] ease-[var(--ease-standard)] hover:text-ink"
+          >
             {t('policy')}
           </Link>
         </nav>
       </div>
-      <hr className="fade-divider mx-auto max-w-6xl sm:px-6" />
-      <div className="px-4 py-4 text-center text-xs text-ink/40">
-        <p>
-          © {new Date().getFullYear()} {nav('brand')} {nav('brandTag')} — {t('rights')}
-        </p>
-        <p className="mt-1 text-signal/70">{t('credit')}</p>
+
+      <div className="border-t border-line">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-4 text-xs text-ink/40 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <p>
+            © {new Date().getFullYear()} {nav('brand')} {nav('brandTag')} — {t('rights')}
+          </p>
+          <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span>{nav('edition')}</span>
+            <span aria-hidden>·</span>
+            <Link href="/data" className="ring-focus rounded-[2px] hover:text-ink">
+              {dataT('versionLabel')} {DATASET_VERSION}
+            </Link>
+            <span aria-hidden>·</span>
+            <Link href="/policy" className="ring-focus rounded-[2px] hover:text-ink">
+              {dataT('licenseLabel')} {DATASET_LICENSE}
+            </Link>
+          </p>
+          <p>{t('credit')}</p>
+        </div>
       </div>
     </footer>
   );

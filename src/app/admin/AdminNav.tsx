@@ -77,14 +77,14 @@ function AdminNavInner({
   ];
 
   return (
-    <aside className="flex w-72 shrink-0 flex-col border-r border-slate-800 bg-slate-900">
-      <div className="flex items-center gap-3 border-b border-slate-800 px-6 py-5">
-        <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-teal-600 text-white">
+    <aside className="flex w-72 shrink-0 flex-col border-r border-line bg-surface">
+      <div className="flex items-center gap-3 border-b border-line px-6 py-5">
+        <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-signal text-on-signal">
           <ShieldCheck size={20} aria-hidden />
         </span>
         <div>
           <p className="text-sm font-bold text-white">{t('brand.title')}</p>
-          <p className="text-xs text-slate-400">{t('nav.platformTag')}</p>
+          <p className="text-xs text-muted">{t('nav.platformTag')}</p>
         </div>
       </div>
 
@@ -97,8 +97,8 @@ function AdminNavInner({
               href={item.href}
               className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
                 isActive(item.href)
-                  ? 'bg-teal-600 text-white'
-                  : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+                  ? 'bg-signal text-on-signal'
+                  : 'text-ink/85 hover:bg-line/60 hover:text-white'
               }`}
             >
               <item.icon size={18} aria-hidden />
@@ -107,14 +107,14 @@ function AdminNavInner({
           ))}
       </nav>
 
-      <div className="border-t border-slate-800 px-6 py-4">
+      <div className="border-t border-line px-6 py-4">
         <div className="flex items-center gap-3">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-700 text-xs font-bold text-white">
+          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-line text-xs font-bold text-white">
             {userName.charAt(0).toUpperCase()}
           </span>
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-semibold text-white">{userName}</p>
-            <p className="truncate text-xs text-slate-400">
+            <p className="truncate text-xs text-muted">
               {t(`roles.${role as 'team' | 'reviewer' | 'admin'}`) ?? role}
               {teamDomain ? ` · ${teamDomain}` : ''}
             </p>
@@ -123,7 +123,7 @@ function AdminNavInner({
         <div className="mt-3 flex items-center gap-2">
           <Link
             href="/"
-            className="flex flex-1 items-center justify-center gap-2 rounded-lg border border-slate-700 px-3 py-2 text-xs font-medium text-slate-300 hover:bg-slate-800"
+            className="flex flex-1 items-center justify-center gap-2 rounded-lg border border-line px-3 py-2 text-xs font-medium text-ink/85 hover:bg-line/60"
           >
             <Globe size={14} aria-hidden />
             {t('nav.publicSite')}

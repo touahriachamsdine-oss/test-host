@@ -30,7 +30,7 @@ export default async function AdminLayout({
   return (
     <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
       <body
-        className={`${cairo.variable} font-sans min-h-screen bg-slate-950 text-slate-100 antialiased`}
+        className={`${cairo.variable} font-sans min-h-screen bg-paper text-ink antialiased`}
       >
         {children}
       </body>

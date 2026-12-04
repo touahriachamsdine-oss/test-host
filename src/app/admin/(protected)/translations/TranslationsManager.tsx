@@ -168,7 +168,7 @@ function TranslationsManagerInner({
       </p>
 
       <label className="relative mt-5 block max-w-md">
-        <Search size={15} className="absolute start-2.5 top-1/2 -translate-y-1/2 text-slate-500" aria-hidden />
+        <Search size={15} className="absolute start-2.5 top-1/2 -translate-y-1/2 text-muted/70" aria-hidden />
         <span className="sr-only">{t('translations.searchPlaceholder')}</span>
         <input
           type="search"
@@ -180,7 +180,7 @@ function TranslationsManagerInner({
       </label>
 
       {(success && (
-        <div className="mt-4 flex items-start gap-2 rounded-lg border border-emerald-800 bg-emerald-950/50 px-4 py-3 text-sm text-emerald-300">
+        <div className="mt-4 flex items-start gap-2 rounded-lg border border-accent/50 bg-accent/10 px-4 py-3 text-sm text-accent-soft">
           <Save size={16} className="mt-0.5 shrink-0" aria-hidden />
           {success}
         </div>
@@ -192,7 +192,7 @@ function TranslationsManagerInner({
         ))}
 
       {visible.length === 0 ? (
-        <p className="mt-4 text-sm text-slate-400">{t('translations.noResults')}</p>
+        <p className="mt-4 text-sm text-muted">{t('translations.noResults')}</p>
       ) : (
         <div className="mt-6 space-y-3">
           {visible.map((s) => {
@@ -207,17 +207,17 @@ function TranslationsManagerInner({
                   <div className="flex flex-wrap items-center gap-2">
                     <h2 className="text-base font-bold text-white">{s.name}</h2>
                     <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
-                      hasFr ? 'bg-emerald-950 text-emerald-300' : 'bg-amber-950 text-amber-300'
+                      hasFr ? 'bg-accent/15 text-accent-soft' : 'bg-flag-gold/15 text-flag-gold'
                     }`}>
                       FR · {hasFr ? t('translations.translated') : t('translations.missing')}
                     </span>
                     <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
-                      hasAr ? 'bg-emerald-950 text-emerald-300' : 'bg-amber-950 text-amber-300'
+                      hasAr ? 'bg-accent/15 text-accent-soft' : 'bg-flag-gold/15 text-flag-gold'
                     }`}>
                       AR · {hasAr ? t('translations.translated') : t('translations.missing')}
                     </span>
                   </div>
-                  <p className="mt-1 text-xs text-slate-400">{s.domain} · {s.id}</p>
+                  <p className="mt-1 text-xs text-muted">{s.domain} · {s.id}</p>
                 </div>
                 <div className="flex gap-2">
                   <button type="button" onClick={() => openEditor(s, 'fr')} className="admin-btn admin-btn-secondary">
@@ -232,7 +232,7 @@ function TranslationsManagerInner({
               </div>
 
               {open && (isOpenFr || isOpenAr) && (
-                <div className="mt-4 rounded-lg border border-slate-700 p-4">
+                <div className="mt-4 rounded-lg border border-line p-4">
                   <div className="flex items-center justify-between gap-3">
                     <h3 className="text-sm font-semibold text-white">
                       {t('translations.editing', { locale: localeName(open.locale) })}
@@ -240,21 +240,21 @@ function TranslationsManagerInner({
                     <button
                       type="button"
                       onClick={() => setOpen(null)}
-                      className="rounded-md border border-slate-700 px-2 py-1 text-xs text-slate-300 hover:border-slate-500"
+                      className="rounded-md border border-line px-2 py-1 text-xs text-ink/85 hover:border-line"
                     >
                       <X size={14} aria-hidden />
                       {t('translations.cancel')}
                     </button>
                   </div>
 
-                  <div className="mt-3 rounded-lg border border-slate-800 bg-slate-950/60 px-4 py-3 text-xs text-slate-400">
-                    <p className="mb-1 font-semibold text-slate-300">{t('translations.sourceLabel')}</p>
-                    <p><span className="text-slate-500">{t('submit.nameLabel')} </span>{open.startup.name}</p>
-                    <p><span className="text-slate-500">{t('submit.countryLabel')} </span>{open.startup.country}</p>
-                    <p><span className="text-slate-500">{t('submit.subDomainLabel')} </span>{open.startup.subDomain ?? '—'}</p>
-                    <p><span className="text-slate-500">{t('submit.shortDescriptionLabel')} </span>{open.startup.shortDescription}</p>
-                    <p><span className="text-slate-500">{t('submit.technologyLabel')} </span>{open.startup.technology}</p>
-                    <p><span className="text-slate-500">{t('submit.whyRelevantLabel')} </span>{open.startup.whyRelevant}</p>
+                  <div className="mt-3 rounded-lg border border-line bg-paper/60 px-4 py-3 text-xs text-muted">
+                    <p className="mb-1 font-semibold text-ink/85">{t('translations.sourceLabel')}</p>
+                    <p><span className="text-muted/70">{t('submit.nameLabel')} </span>{open.startup.name}</p>
+                    <p><span className="text-muted/70">{t('submit.countryLabel')} </span>{open.startup.country}</p>
+                    <p><span className="text-muted/70">{t('submit.subDomainLabel')} </span>{open.startup.subDomain ?? '—'}</p>
+                    <p><span className="text-muted/70">{t('submit.shortDescriptionLabel')} </span>{open.startup.shortDescription}</p>
+                    <p><span className="text-muted/70">{t('submit.technologyLabel')} </span>{open.startup.technology}</p>
+                    <p><span className="text-muted/70">{t('submit.whyRelevantLabel')} </span>{open.startup.whyRelevant}</p>
                   </div>
 
                   <div className="mt-4 space-y-4">

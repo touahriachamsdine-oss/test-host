@@ -74,7 +74,7 @@ function TeamsManagerInner({
       )}
       <table className="w-full text-sm">
         <thead>
-          <tr className="text-left text-xs uppercase tracking-wider text-slate-500">
+          <tr className="text-left text-xs uppercase tracking-wider text-muted/70">
             <th className="px-4 py-3">{t('teams.colCode')}</th>
             <th className="px-4 py-3">{t('teams.colTeamDomain')}</th>
             <th className="px-4 py-3">{t('teams.colMembers')}</th>
@@ -87,14 +87,14 @@ function TeamsManagerInner({
           {rows.map((row) => {
             const pct = Math.min(row.progressPct, 100);
             return (
-              <tr key={row.code} className="border-t border-slate-800">
-                <td className="px-4 py-3 font-mono text-xs text-slate-500">{row.code}</td>
+              <tr key={row.code} className="border-t border-line">
+                <td className="px-4 py-3 font-mono text-xs text-muted/70">{row.code}</td>
                 <td className="px-4 py-3">
-                  <p className="font-medium text-slate-200">{row.name}</p>
-                  <p className="font-mono text-xs text-slate-500">{row.domainSlug}</p>
+                  <p className="font-medium text-ink">{row.name}</p>
+                  <p className="font-mono text-xs text-muted/70">{row.domainSlug}</p>
                 </td>
-                <td className="px-4 py-3 text-slate-300">{row.members}</td>
-                <td className="px-4 py-3 text-slate-300">{row.submissions}</td>
+                <td className="px-4 py-3 text-ink/85">{row.members}</td>
+                <td className="px-4 py-3 text-ink/85">{row.submissions}</td>
                 <td className="px-4 py-3">
                   {canEditQuota ? (
                     <div className="flex items-center gap-2">
@@ -109,7 +109,7 @@ function TeamsManagerInner({
                             )
                           )
                         }
-                        className="w-24 rounded-md border border-slate-700 bg-slate-950 px-2 py-1 text-sm text-slate-100"
+                        className="w-24 rounded-md border border-line bg-paper px-2 py-1 text-sm text-ink"
                       />
                       <button
                         type="button"
@@ -122,18 +122,18 @@ function TeamsManagerInner({
                       </button>
                     </div>
                   ) : (
-                    <span className="text-slate-300">{row.quota}</span>
+                    <span className="text-ink/85">{row.quota}</span>
                   )}
                 </td>
                 <td className="px-4 py-3">
                   <div className="flex items-center gap-2">
-                    <div className="h-1.5 w-24 overflow-hidden rounded-full bg-slate-800">
+                    <div className="h-1.5 w-24 overflow-hidden rounded-full bg-line/60">
                       <div
-                        className={`h-full rounded-full ${row.progressPct >= 100 ? 'bg-emerald-500' : 'bg-teal-500'}`}
+                        className={`h-full rounded-full ${row.progressPct >= 100 ? 'bg-accent' : 'bg-signal'}`}
                         style={{ width: `${pct}%` }}
                       />
                     </div>
-                    <span className="text-xs text-slate-400">{row.progressPct}%</span>
+                    <span className="text-xs text-muted">{row.progressPct}%</span>
                   </div>
                 </td>
               </tr>

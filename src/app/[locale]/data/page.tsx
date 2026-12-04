@@ -1,7 +1,10 @@
 import { getTranslations } from 'next-intl/server';
 import { Download, FileJson, Database } from 'lucide-react';
 import { getPublicStats } from '@/lib/public-startups';
-import { DATASET_LICENSE, DATASET_SCHEMA, DATASET_VERSION } from '@/lib/dataset';
+import { DATASET_SCHEMA } from '@/lib/dataset';
+import { DATASET_LICENSE, DATASET_VERSION } from '@/lib/dataset-meta';
+import { localizedPath } from '@/lib/seo';
+import { Citation } from '@/components/Citation';
 import type { Locale } from '@/i18n/routing';
 
 export const dynamic = 'force-dynamic';
@@ -24,6 +27,8 @@ export default async function DataPage({ params }: { params: Promise<{ locale: s
     { label: t('countriesLabel'), value: number(stats.countries) },
     { label: t('mappedLabel'), value: number(stats.mapped) }
   ];
+
+  const citation = `Al Mulhim. Deep-Technology Project Base, ed. 2026, version ${DATASET_VERSION}. ${localizedPath(locale, '/data')}. ${DATASET_LICENSE}.`;
 
   const examples = [
     '/api/data/startups?perPage=100',
@@ -72,6 +77,13 @@ export default async function DataPage({ params }: { params: Promise<{ locale: s
         <span className="font-medium text-ink/70">{t('versionLabel')}:</span> {DATASET_VERSION} ·{' '}
         {t('licenseNote')}
       </div>
+
+      <Citation
+        title={t('citeTitle')}
+        text={citation}
+        copyLabel={t('copy')}
+        copiedLabel={t('copied')}
+      />
 
       <div className="mt-10">
         <h2 className="flex items-center gap-2 text-sm font-medium text-ink">

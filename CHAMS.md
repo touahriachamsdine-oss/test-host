@@ -1,4 +1,4 @@
-# CHAMS — Startup Ideas DZ (دليل / Guide)
+# CHAMS — Al Mulhim / الملهم (دليل / Guide)
 
 **Build (بناء):** T. Chams — Tebessa Incubator (حاضنة تبسة)
 

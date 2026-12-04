@@ -66,22 +66,22 @@ function MySubmissionsInner({ actorId }: { actorId: string }) {
             <div key={s.id} className="admin-card flex flex-wrap items-center justify-between gap-3">
               <div>
                 <p className="font-semibold text-white">{s.name}</p>
-                <p className="text-xs text-slate-400">{s.domain} · {s.id}</p>
+                <p className="text-xs text-muted">{s.domain} · {s.id}</p>
               </div>
               <span
                 className={`rounded-full px-3 py-1 text-xs font-semibold ${
                   s.status === 'verified'
-                    ? 'bg-emerald-950 text-emerald-300'
+                    ? 'bg-accent/15 text-accent-soft'
                     : s.status === 'rejected'
                       ? 'bg-red-950 text-red-300'
-                      : 'bg-amber-950 text-amber-300'
+                      : 'bg-flag-gold/15 text-flag-gold'
                 }`}
               >
                 {t(`status.${s.status as 'pending' | 'verified' | 'rejected'}`)}
               </span>
               <Link
                 href={`/admin/submit?id=${encodeURIComponent(s.id)}`}
-                className="rounded-md border border-slate-700 px-2.5 py-1 text-xs text-slate-300 transition-colors hover:border-teal-600 hover:text-teal-300"
+                className="rounded-md border border-line px-2.5 py-1 text-xs text-ink/85 transition-colors hover:border-signal hover:text-accent-soft"
               >
                 {t('submit.editButton')}
               </Link>

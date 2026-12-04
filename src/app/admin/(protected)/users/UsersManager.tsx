@@ -117,11 +117,11 @@ function UsersManagerInner() {
         <div className="mt-4 rounded-lg border border-red-900 bg-red-950/60 px-4 py-3 text-sm text-red-300">{error}</div>
       )}
       {success && (
-        <div className="mt-4 rounded-lg border border-emerald-800 bg-emerald-950/50 px-4 py-3 text-sm text-emerald-300">{success}</div>
+        <div className="mt-4 rounded-lg border border-accent/50 bg-accent/10 px-4 py-3 text-sm text-accent-soft">{success}</div>
       )}
 
       <form onSubmit={createUser} className="mt-6 admin-card space-y-4">
-        <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-300">
+        <h2 className="text-sm font-semibold uppercase tracking-wider text-ink/85">
           {t('users.inviteTitle')}
         </h2>
         <div className="grid gap-4 md:grid-cols-2">
@@ -168,7 +168,7 @@ function UsersManagerInner() {
         <div className="mt-6 admin-card">
           <table className="w-full text-sm">
             <thead>
-              <tr className="text-left text-xs uppercase tracking-wider text-slate-500">
+              <tr className="text-left text-xs uppercase tracking-wider text-muted/70">
                 <th className="pb-2">{t('users.colName')}</th>
                 <th className="pb-2">{t('users.colEmail')}</th>
                 <th className="pb-2">{t('users.colRole')}</th>
@@ -177,14 +177,14 @@ function UsersManagerInner() {
             </thead>
             <tbody>
               {users.map((u) => (
-                <tr key={u.id} className="border-t border-slate-800 text-slate-300">
+                <tr key={u.id} className="border-t border-line text-ink/85">
                   <td className="py-2.5 font-medium text-white">{u.name}</td>
                   <td className="py-2.5">{u.email}</td>
                   <td className="py-2.5">
                     <select
                       value={u.role}
                       onChange={(e) => changeRole(u, e.target.value as AdminUserRow['role'], e.target.value === 'team' ? u.teamDomain : null)}
-                      className="rounded-md border border-slate-700 bg-slate-950 px-2 py-1 text-xs text-slate-100"
+                      className="rounded-md border border-line bg-paper px-2 py-1 text-xs text-ink"
                     >
                       <option value="team">{roleLabel('team')}</option>
                       <option value="reviewer">{roleLabel('reviewer')}</option>
@@ -196,14 +196,14 @@ function UsersManagerInner() {
                       <select
                         value={u.teamDomain ?? ''}
                         onChange={(e) => changeRole(u, 'team', e.target.value)}
-                        className="rounded-md border border-slate-700 bg-slate-950 px-2 py-1 text-xs text-slate-100"
+                        className="rounded-md border border-line bg-paper px-2 py-1 text-xs text-ink"
                       >
                         {DOMAINS.map((d) => (
                           <option key={d.slug} value={d.slug}>{d.slug}</option>
                         ))}
                       </select>
                     ) : (
-                      <span className="text-xs text-slate-500">{roleLabel(u.role)}</span>
+                      <span className="text-xs text-muted/70">{roleLabel(u.role)}</span>
                     )}
                   </td>
                 </tr>

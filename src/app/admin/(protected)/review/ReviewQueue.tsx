@@ -91,8 +91,8 @@ function ReviewQueueInner() {
 
   const priorityColor: Record<string, string> = {
     A: 'bg-red-950 text-red-300',
-    B: 'bg-amber-950 text-amber-300',
-    C: 'bg-slate-800 text-slate-300'
+    B: 'bg-flag-gold/15 text-flag-gold',
+    C: 'bg-line/60 text-ink/85'
   };
 
   return (
@@ -107,8 +107,8 @@ function ReviewQueueInner() {
             onClick={() => setFilter(s)}
             className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
               filter === s
-                ? 'bg-teal-600 text-white'
-                : 'border border-slate-700 bg-slate-900 text-slate-300 hover:bg-slate-800'
+                ? 'bg-signal text-on-signal'
+                : 'border border-line bg-surface text-ink/85 hover:bg-line/60'
             }`}
           >
             {s === 'pending' ? t('review.filterPending')
@@ -144,34 +144,34 @@ function ReviewQueueInner() {
                       P{s.priority}
                     </span>
                     {s.isDuplicate2025 && (
-                      <span className="rounded-full bg-sky-950 px-2.5 py-0.5 text-xs font-bold text-sky-300">
+                      <span className="rounded-full bg-accent/15 px-2.5 py-0.5 text-xs font-bold text-accent-soft">
                         {t('review.duplicateBadge')}
                       </span>
                     )}
                     <span
                       className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
                         s.status === 'verified'
-                          ? 'bg-emerald-950 text-emerald-300'
+                          ? 'bg-accent/15 text-accent-soft'
                           : s.status === 'rejected'
                             ? 'bg-red-950 text-red-300'
-                            : 'bg-amber-950 text-amber-300'
+                            : 'bg-flag-gold/15 text-flag-gold'
                       }`}
                     >
                       {t(`status.${s.status}`)}
                     </span>
                   </div>
-                  <p className="mt-1 text-xs text-slate-400">
+                  <p className="mt-1 text-xs text-muted">
                     {s.domain} · {s.country} · {s.yearFounded ?? '—'}
                     {s.subDomain ? ` · ${s.subDomain}` : ''}
                   </p>
-                  <p className="mt-3 text-sm leading-relaxed text-slate-300">{s.shortDescription}</p>
-                  <p className="mt-2 text-sm text-slate-400">
-                    <span className="font-semibold text-slate-300">{t('review.technologyLabel')}</span> {s.technology}
+                  <p className="mt-3 text-sm leading-relaxed text-ink/85">{s.shortDescription}</p>
+                  <p className="mt-2 text-sm text-muted">
+                    <span className="font-semibold text-ink/85">{t('review.technologyLabel')}</span> {s.technology}
                   </p>
-                  <p className="mt-1 text-sm text-slate-400">
-                    <span className="font-semibold text-slate-300">{t('review.relevanceLabel')}</span> {s.whyRelevant}
+                  <p className="mt-1 text-sm text-muted">
+                    <span className="font-semibold text-ink/85">{t('review.relevanceLabel')}</span> {s.whyRelevant}
                   </p>
-                  <p className="mt-2 text-xs text-slate-500">
+                  <p className="mt-2 text-xs text-muted/70">
                     {t('review.submittedOn', { date: format.dateTime(new Date(s.createdAt)) })}
                   </p>
                 </div>
@@ -201,13 +201,13 @@ function ReviewQueueInner() {
                       {t('review.reject')}
                     </button>
                   )}
-                  <label className="flex items-center gap-2 text-xs text-slate-400">
+                  <label className="flex items-center gap-2 text-xs text-muted">
                     <ArrowUpDown size={14} aria-hidden />
                     {t('review.priorityLabel')}
                     <select
                       value={s.priority}
                       onChange={(e) => patch(s.id, { priority: e.target.value as 'A' | 'B' | 'C' })}
-                      className="rounded-md border border-slate-700 bg-slate-950 px-2 py-1 text-sm text-slate-100"
+                      className="rounded-md border border-line bg-paper px-2 py-1 text-sm text-ink"
                     >
                       <option value="A">A</option>
                       <option value="B">B</option>

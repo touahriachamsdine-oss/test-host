@@ -1,4 +1,4 @@
-import { getLocale, getTranslations } from 'next-intl/server';
+﻿import { getLocale, getTranslations } from 'next-intl/server';
 import { Hero } from '@/components/Hero';
 import { MethodNote } from '@/components/MethodNote';
 import { FacilityShowcase } from '@/components/FacilityShowcase';
@@ -7,9 +7,10 @@ import { StartupRow } from '@/components/StartupRow';
 import { ResultsGrid } from '@/components/ResultsGrid';
 import { MarqueeStrip } from '@/components/MarqueeStrip';
 import { Reveal } from '@/components/Reveal';
+import AnimatedContent from '@/components/reactbits/AnimatedContent';
 import { Link } from '@/i18n/navigation';
 import { DOMAINS } from '@/data/domains';
-import { getRecentStartups, countVerifiedByDomain, getPublicStats, browseStartups } from '@/lib/public-startups';
+import { getRecentStartups, countVerifiedByDomain, getPublicStats, browseStartups, getVerifiedById } from '@/lib/public-startups';
 import { buildSimilarMap } from '@/lib/similar';
 import type { Locale } from '@/i18n/routing';
 
@@ -23,22 +24,29 @@ export default async function HomePage() {
   const dataT = await getTranslations('Data');
   const digestT = await getTranslations('Digest');
   const locale = (await getLocale()) as Locale;
-  const [recent, counts, stats, easy] = await Promise.all([
+  const [recent, counts, stats, easy, feature] = await Promise.all([
     getRecentStartups(4, locale),
     countVerifiedByDomain(),
     getPublicStats(),
-    browseStartups({ buildable: 'easy', sort: 'easiest' }, 1, locale, 3)
+    browseStartups({ buildable: 'easy', sort: 'easiest' }, 1, locale, 3),
+    getVerifiedById('kabas-ai', locale)
   ]);
   const similar = buildSimilarMap(recent);
   const easySimilar = buildSimilarMap(easy.rows);
 
   return (
     <>
-      <Hero stats={stats} />
-      <MarqueeStrip />
-      <MethodNote />
+      <Hero stats={stats} feature={feature} />
+      <AnimatedContent distance={16} duration={0.5} ease="power3.out" initialOpacity={0} once threshold={0.1}>
+        <MarqueeStrip />
+      </AnimatedContent>
+      <AnimatedContent distance={20} duration={0.55} ease="power3.out" initialOpacity={0} once threshold={0.15}>
+        <MethodNote />
+      </AnimatedContent>
 
-      <FacilityShowcase />
+      <AnimatedContent distance={24} duration={0.6} ease="power3.out" initialOpacity={0} once threshold={0.1}>
+        <FacilityShowcase />
+      </AnimatedContent>
 
       {easy.rows.length > 0 && (
         <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
@@ -63,7 +71,7 @@ export default async function HomePage() {
               className="inline-flex items-center gap-2 rounded-[3px] text-sm text-signal underline underline-offset-2 ring-focus"
             >
               {goodT('cta')}
-              <span aria-hidden>→</span>
+              <span aria-hidden>â†’</span>
             </Link>
           </Reveal>
         </section>
@@ -102,15 +110,15 @@ export default async function HomePage() {
                 className="inline-flex items-center gap-2 rounded-[3px] text-sm text-signal underline underline-offset-2 ring-focus"
               >
                 {browseT('title')}
-                <span aria-hidden>→</span>
+                <span aria-hidden>â†’</span>
               </Link>
             </Reveal>
           </div>
         )}
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
-        <div className="grid gap-3 sm:grid-cols-3">
+      <section className="mx-auto max-w-6xl px-4 pb-20 pt-4 sm:px-6">
+        <div className="grid gap-px border border-line bg-line sm:grid-cols-3">
           {[
             { href: '/map', title: mapT('title'), text: mapT('subtitle') },
             { href: '/data', title: dataT('title'), text: dataT('subtitle') },
@@ -119,10 +127,20 @@ export default async function HomePage() {
             <Link
               key={card.href}
               href={card.href}
-              className="ring-focus rounded-2xl border border-line/50 bg-paper/60 p-4 transition-colors hover:border-signal/40"
+              className="ring-focus group bg-paper p-5 transition-colors hover:bg-surface"
             >
-              <span className="block text-sm font-medium text-ink">{card.title}</span>
-              <span className="mt-1 line-clamp-2 block text-xs leading-5 text-ink/55">{card.text}</span>
+              <span className="flex items-center justify-between gap-3 text-sm font-medium text-ink">
+                {card.title}
+                <span
+                  aria-hidden
+                  className="flip-rtl font-mono text-ink/35 transition-colors group-hover:text-ink/70"
+                >
+                  â†’
+                </span>
+              </span>
+              <span className="mt-1 line-clamp-2 block text-xs leading-5 text-ink/55">
+                {card.text}
+              </span>
             </Link>
           ))}
         </div>
@@ -130,3 +148,5 @@ export default async function HomePage() {
     </>
   );
 }
+
+

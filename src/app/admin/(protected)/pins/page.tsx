@@ -61,13 +61,13 @@ export default async function AdminPinsPage() {
       <p className="admin-subtitle">{t('pinsPage.subtitle')}</p>
 
       {projects.length === 0 ? (
-        <p className="mt-8 rounded-lg border border-slate-700 bg-slate-900/60 px-4 py-6 text-sm text-slate-400">
+        <p className="mt-8 rounded-lg border border-line bg-surface/60 px-4 py-6 text-sm text-muted">
           {t('pinsPage.empty')}
         </p>
       ) : (
-        <div className="mt-6 overflow-x-auto rounded-lg border border-slate-700">
+        <div className="mt-6 overflow-x-auto rounded-lg border border-line">
           <table className="w-full min-w-[720px] text-sm">
-            <thead className="bg-slate-900/80 text-xs uppercase tracking-wide text-slate-400">
+            <thead className="bg-surface/80 text-xs uppercase tracking-wide text-muted">
               <tr>
                 <th className="px-4 py-3 text-start font-medium">{t('pinsPage.project')}</th>
                 <th className="px-4 py-3 text-start font-medium">{t('pinsPage.domain')}</th>
@@ -75,7 +75,7 @@ export default async function AdminPinsPage() {
                 <th className="px-4 py-3 text-start font-medium">{t('pinsPage.pinnedBy')}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800">
+            <tbody className="divide-y divide-line">
               {projects.map((project) => (
                 <tr key={project.id} className="align-top">
                   <td className="px-4 py-3">
@@ -87,23 +87,23 @@ export default async function AdminPinsPage() {
                       {project.name}
                     </a>
                   </td>
-                  <td className="px-4 py-3 font-mono text-xs text-slate-400" dir="ltr">
+                  <td className="px-4 py-3 font-mono text-xs text-muted" dir="ltr">
                     {project.domain}
                   </td>
                   <td className="px-4 py-3 text-end font-mono tabular-nums text-white">{project.pins}</td>
-                  <td className="px-4 py-3 text-slate-300">
+                  <td className="px-4 py-3 text-ink/85">
                     <ul className="flex flex-col gap-1">
                       {(byProject.get(project.id) ?? []).map((member, index) => (
                         <li key={`${member.name}-${index}`} className="text-xs">
-                          <span className="text-slate-200">{member.name}</span>
+                          <span className="text-ink">{member.name}</span>
                           {member.college_id && (
-                            <span className="text-slate-500">
+                            <span className="text-muted/70">
                               {' — '}
                               {collegeLabel(member.college_id, locale)}
                             </span>
                           )}
                           {member.study_year && (
-                            <span className="font-mono text-slate-500" dir="ltr">
+                            <span className="font-mono text-muted/70" dir="ltr">
                               {' · '}
                               {member.study_year}
                             </span>

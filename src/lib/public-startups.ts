@@ -115,6 +115,23 @@ export async function getVerifiedByDomain(
   return withTranslations(rows.map(mapPublicStartup), locale);
 }
 
+export async function getRelatedStartups(
+  domain: string,
+  excludeId: string,
+  limit = 3,
+  locale: Locale = 'en'
+): Promise<PublicStartup[]> {
+  const rows = await query(
+    `SELECT ${selectColumns()} FROM startups
+     WHERE ${PUBLIC_WHERE} AND domain = $1 AND id <> $2
+     ORDER BY CASE priority WHEN 'A' THEN 0 WHEN 'B' THEN 1 ELSE 2 END,
+              year_founded DESC, name
+     LIMIT $3`,
+    [domain, excludeId, limit]
+  );
+  return withTranslations(rows.map(mapPublicStartup), locale);
+}
+
 export async function getVerifiedByDomains(
   domains: string[],
   locale: Locale = 'en'

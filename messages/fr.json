@@ -16,7 +16,7 @@
       "visitors": "visiteurs"
     },
     "brand": {
-      "title": "Startup Ideas DZ"
+      "title": "Al Mulhim"
     },
     "common": {
       "loading": "Chargement…",
@@ -142,7 +142,7 @@
       "title": "Espace sécurisé"
     },
     "metadata": {
-      "title": "Startup Ideas DZ — Administration"
+      "title": "Al Mulhim — Administration"
     },
     "nav": {
       "analytics": "Visites",
@@ -447,9 +447,12 @@
   "Data": {
     "apiText": "L’API est en lecture seule, limitée à 120 requêtes par minute et renvoie au plus 500 lignes par page. L’export CSV diffuse tout l’ensemble filtré.",
     "apiTitle": "Exemples d’API",
+    "citeTitle": "Citer ce jeu de données",
     "columnName": "Colonne",
     "columnNote": "Signification",
     "columnType": "Type",
+    "copied": "Copié",
+    "copy": "Copier la citation",
     "countriesLabel": "Pays",
     "domainsLabel": "Secteurs",
     "downloadCsv": "Télécharger le CSV complet",
@@ -521,7 +524,7 @@
     "legalTitle": "Légal",
     "policy": "Conditions & confidentialité",
     "rights": "Tous droits réservés.",
-    "tagline": "Un répertoire ouvert et trilingue des initiatives de deep tech en Algérie."
+    "tagline": "Un index ouvert et trilingue de projets de deep tech, évalués pour les équipes universitaires algériennes."
   },
   "GoodFirst": {
     "cta": "Voir tous les projets pour démarrer",
@@ -539,7 +542,7 @@
     "mappedLabel": "Projets cartographiés",
     "publication": "DZ / DT / 2026",
     "searchButton": "Rechercher",
-    "searchPlaceholder": "Rechercher un projet, une technologie ou un domaine…",
+    "searchPlaceholder": "Rechercher projets, technologies, domaines",
     "subtitle": "12 660 startups, brevets et projets de matériel libre, classés en seize domaines de deep tech. Chaque fiche documente la localisation du projet, l'équipe nécessaire à sa reconstitution, les verrous techniques à lever et sa pertinence pour l'économie algérienne.",
     "teamsLabel": "Équipes universitaires",
     "title": "Une base documentée de projets de deep tech"
@@ -587,7 +590,7 @@
   },
   "Metadata": {
     "description": "Une base documentée de 12 660 startups, brevets et projets de matériel libre répartis en seize domaines de deep tech, avec localisation, équipe requise et verrous techniques à lever.",
-    "title": "Startup Ideas DZ — Base de projets de deep tech"
+    "title": "Al Mulhim — Base de projets de deep tech"
   },
   "MvpPrompt": {
     "algeriaLabel": "Pertinence pour l’Algérie",
@@ -629,7 +632,7 @@
     "yearLabel": "Année"
   },
   "Navbar": {
-    "brand": "Startup Ideas",
+    "brand": "Al Mulhim",
     "brandTag": "DZ",
     "browse": "Explorer",
     "closeMenu": "Fermer le menu",
@@ -640,6 +643,7 @@
     "saved": "Enregistrées",
     "signIn": "Se connecter",
     "signOut": "Se déconnecter",
+    "skipToContent": "Aller au contenu",
     "units": "Dispositifs",
     "profile": "Mon profil",
     "map": "Carte",
@@ -803,6 +807,7 @@
     "breadcrumbHome": "Accueil",
     "breadcrumbSeparator": "/",
     "buildApproachLabel": "Comment nous l'aborderions",
+    "citationTitle": "Citer cette fiche",
     "countryLabel": "Pays",
     "difficultyCapital": "Capital",
     "difficultyHigh": "Élevée",
@@ -819,6 +824,7 @@
     "locationLabel": "Siège social",
     "officialSiteLabel": "Site officiel",
     "priorityLabel": "Priorité",
+    "relatedTitle": "Autres projets du même domaine",
     "sellersLabel": "Acteurs clés / paysage du marché",
     "sourceLabel": "Source de l'information",
     "subDomainLabel": "Spécialité",
@@ -848,7 +854,7 @@
     "count": "{count, plural, =0 {Aucun projet} one {# projet} other {# projets}}",
     "focusLabel": "Domaines couverts",
     "navLabel": "Dispositifs universitaires d'appui",
-    "subtitle": "Six structures accompagnent un projet de la première idée à l’entreprise immatriculée.",
+    "subtitle": "Quatre structures accompagnent un projet de la première idée à l’entreprise immatriculée.",
     "title": "Structures universitaires"
   },
   "domainNames": {

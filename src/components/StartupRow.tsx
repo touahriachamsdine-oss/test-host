@@ -30,16 +30,18 @@ export function StartupRow({
   return (
     <Link
       href={`/startup/${startup.id}`}
-      data-stagger
       className={`group card-soft grid-guard flex h-full flex-col gap-2 p-3 sm:p-4 ${className ?? ''}`}
     >
       <span className="flex items-start justify-between gap-2">
         <span className="flex min-w-0 items-center gap-1.5">
-          <span dir="ltr" className="truncate font-mono text-xs font-medium leading-5 tabular-nums text-signal">
+          <span
+            dir="ltr"
+            className="shrink-0 rounded-[3px] border border-line px-1.5 py-0.5 font-mono text-[11px] leading-4 tabular-nums text-ink/65"
+          >
             {code}
           </span>
           {sourceKind !== 'curated' && (
-            <span className="shrink-0 rounded-[2px] border border-line/60 px-1 font-mono text-[10px] uppercase leading-4 tracking-wide text-ink/45">
+            <span className="shrink-0 rounded-[2px] border border-line px-1 font-mono text-[10px] leading-4 text-ink/45">
               {sourceT(sourceKind)}
             </span>
           )}
@@ -55,13 +57,13 @@ export function StartupRow({
 
       <span className="min-w-0">
         <span
-          className="block overflow-hidden text-[15px] font-semibold leading-6 tracking-tight text-ink transition-colors duration-[var(--dur-base)] group-hover:text-signal"
+          className="block overflow-hidden text-[15px] font-medium leading-6 tracking-tight text-ink"
           style={{ display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical' }}
         >
           {startup.name}
         </span>
         <span
-          className="mt-0.5 block overflow-hidden text-[13px] leading-[18px] text-ink/70"
+          className="mt-0.5 block overflow-hidden text-[13px] leading-[18px] text-ink/65"
           style={{ display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical' }}
         >
           {startup.shortDescription && startup.shortDescription !== startup.name
@@ -71,12 +73,12 @@ export function StartupRow({
       </span>
 
       {similar && similar.length > 0 && (
-        <span className="block truncate text-xs leading-4 text-ink/50">
+        <span className="block truncate text-xs leading-4 text-ink/45">
           {t('similarLabel')} {similar.slice(0, 2).join(', ')}
         </span>
       )}
 
-      <span className="mt-auto flex min-w-0 items-center gap-2 text-sm leading-5 text-ink/60">
+      <span className="mt-auto flex min-w-0 items-center gap-2 text-sm leading-5 text-ink/55">
         <span className="min-w-0 truncate">
           {startup.hqCity && startup.hqCity !== startup.country
             ? `${startup.hqCity}, ${startup.country}`
@@ -85,7 +87,7 @@ export function StartupRow({
         </span>
         <span
           aria-hidden
-          className="flip-rtl ms-auto shrink-0 font-mono text-sm leading-5 text-ink/40 transition-colors duration-[var(--dur-base)] group-hover:text-signal"
+          className="flip-rtl ms-auto shrink-0 font-mono text-sm leading-5 text-ink/35 transition-colors duration-[var(--dur-base)] group-hover:text-ink/70"
         >
           →
         </span>

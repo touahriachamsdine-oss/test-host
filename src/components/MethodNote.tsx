@@ -13,28 +13,33 @@ export async function MethodNote() {
 
   return (
     <section className="mx-auto max-w-6xl px-4 sm:px-6">
-      <div className="py-12">
-        <h2 className="text-[22px] font-semibold leading-[30px] text-ink">{t('title')}</h2>
-        <p className="mt-2 max-w-xl text-base leading-[26px] text-ink/70">{t('intro')}</p>
+      <div className="grid gap-8 border-t border-line py-12 md:grid-cols-2 md:gap-16">
+        <div>
+          <h2 className="text-[22px] font-medium leading-[30px] text-ink">{t('title')}</h2>
+          <p className="mt-2 max-w-xl text-base leading-7 text-ink/65">{t('intro')}</p>
+        </div>
 
-        <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-4">
-          <span
-            dir="ltr"
-            className="inline-flex items-center rounded-md field-glass px-3 py-1.5 font-mono text-sm font-medium text-signal"
-          >
-            AI · 014
-          </span>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-ink/70">
+        <div className="flex flex-col gap-4">
+          <div className="rounded-lg border border-line bg-surface px-4 py-3">
+            <span
+              dir="ltr"
+              className="font-mono text-sm font-medium tabular-nums text-ink"
+            >
+              AI · 014
+            </span>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-ink/65">
             <span className="flex items-center gap-2">
-              <span className={`h-3.5 w-3.5 rounded-[3px] border ${squares.A}`} aria-hidden />
+              <span className={`h-3 w-3 rounded-[3px] border ${squares.A}`} aria-hidden />
               {priorityT('A')}
             </span>
             <span className="flex items-center gap-2">
-              <span className={`h-3.5 w-3.5 rounded-[3px] border ${squares.B}`} aria-hidden />
+              <span className={`h-3 w-3 rounded-[3px] border ${squares.B}`} aria-hidden />
               {priorityT('B')}
             </span>
             <span className="flex items-center gap-2">
-              <span className={`h-3.5 w-3.5 rounded-[3px] border ${squares.C}`} aria-hidden />
+              <span className={`h-3 w-3 rounded-[3px] border ${squares.C}`} aria-hidden />
               {priorityT('C')}
             </span>
           </div>

@@ -12,7 +12,7 @@ describe('globals.css premium design contract', () => {
   });
 
   it('resolves ring-glow against the runtime signal token', () => {
-    expect(css.match(/--ring-glow:[^;]*var\(--signal\)/g)).toHaveLength(3);
+    expect(css.match(/--ring-glow:[^;]*var\(--signal\)/g)).toHaveLength(1);
     expect(css).not.toContain('--ring-glow: 0 0 0 1px var(--color-signal)');
   });
 

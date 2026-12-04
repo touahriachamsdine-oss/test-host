@@ -1,15 +1,15 @@
 @reference "../../globals.css";
 
 .admin-card {
-  @apply rounded-xl border border-slate-800 bg-slate-900 p-6;
+  @apply rounded-xl border border-line bg-surface p-6;
 }
 
 .admin-input {
-  @apply w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/30;
+  @apply w-full rounded-lg border border-line bg-paper px-3 py-2.5 text-sm text-ink placeholder:text-muted/70 focus:border-signal focus:outline-none focus:ring-2 focus:ring-signal/30;
 }
 
 .admin-label {
-  @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-400;
+  @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-muted;
 }
 
 .admin-btn {
@@ -17,11 +17,11 @@
 }
 
 .admin-btn-primary {
-  @apply bg-teal-600 text-white hover:bg-teal-500;
+  @apply bg-signal text-on-signal hover:bg-signal/85;
 }
 
 .admin-btn-secondary {
-  @apply border border-slate-700 bg-slate-800 text-slate-200 hover:bg-slate-700;
+  @apply border border-line bg-line/60 text-ink hover:bg-line;
 }
 
 .admin-title {
@@ -29,5 +29,5 @@
 }
 
 .admin-subtitle {
-  @apply mt-1 text-sm text-slate-400;
+  @apply mt-1 text-sm text-muted;
 }

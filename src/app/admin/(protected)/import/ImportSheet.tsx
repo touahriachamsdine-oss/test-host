@@ -153,8 +153,8 @@ function ImportSheetInner({ candidates }: { candidates: DomainCandidate[] }) {
               reader.readAsText(file, 'utf-8');
             }}
           />
-          <span className="text-xs text-slate-500">{t('import.or')}</span>
-          <span className="inline-flex items-center gap-1.5 text-sm text-slate-300">
+          <span className="text-xs text-muted/70">{t('import.or')}</span>
+          <span className="inline-flex items-center gap-1.5 text-sm text-ink/85">
             <ClipboardPaste size={16} aria-hidden />
             {t('import.copyPasteHint')}
           </span>
@@ -182,22 +182,22 @@ function ImportSheetInner({ candidates }: { candidates: DomainCandidate[] }) {
           </button>
         </div>
 
-        {notice && <p className="mt-3 text-sm text-amber-400">{notice}</p>}
+        {notice && <p className="mt-3 text-sm text-flag-gold">{notice}</p>}
       </div>
 
       {parsed && (
         <div className="admin-card">
           <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1 text-sm">
-            <span className="text-slate-300">
+            <span className="text-ink/85">
               {t('import.linesDetected', { count: parsed.data.length })}
             </span>
-            <span className="text-slate-400">
+            <span className="text-muted">
               {t('import.delimiterLabel')}{' '}
-              <span className="font-mono text-slate-200">{delimLabel(parsed.delimiter)}</span>
+              <span className="font-mono text-ink">{delimLabel(parsed.delimiter)}</span>
             </span>
-            <span className="text-slate-400">
+            <span className="text-muted">
               {t('import.headerLabel')}{' '}
-              <span className="font-mono text-slate-200">
+              <span className="font-mono text-ink">
                 {parsed.hasHeader ? t('import.headerDetected') : t('import.headerNotDetected')}
               </span>
             </span>
@@ -206,7 +206,7 @@ function ImportSheetInner({ candidates }: { candidates: DomainCandidate[] }) {
           {parsed.hasHeader && (
             <div className="mt-3 flex flex-wrap gap-1.5">
               {visibleFields.map((f) => (
-                <span key={f} className="rounded-md border border-slate-700 bg-slate-800 px-2 py-0.5 font-mono text-[11px] text-teal-300">
+                <span key={f} className="rounded-md border border-line bg-line/60 px-2 py-0.5 font-mono text-[11px] text-accent-soft">
                   {t(`import.field.${f}`)}
                 </span>
               ))}
@@ -214,7 +214,7 @@ function ImportSheetInner({ candidates }: { candidates: DomainCandidate[] }) {
           )}
 
           {!parsed.hasHeader && (
-            <p className="mt-3 text-sm text-amber-400">
+            <p className="mt-3 text-sm text-flag-gold">
               {t('import.noHeaderDetected', {
                 fields: visibleFields.map((f) => t(`import.field.${f}`)).join(' · ')
               })}
@@ -230,7 +230,7 @@ function ImportSheetInner({ candidates }: { candidates: DomainCandidate[] }) {
           <div className="mt-4 overflow-x-auto">
             <table className="w-full text-xs">
               <thead>
-                <tr className="text-left text-[11px] uppercase tracking-wider text-slate-500">
+                <tr className="text-left text-[11px] uppercase tracking-wider text-muted/70">
                   <th className="px-2 py-2">{t('import.colLine')}</th>
                   {visibleFields.map((f) => (
                     <th key={f} className="px-2 py-2 font-semibold">
@@ -241,10 +241,10 @@ function ImportSheetInner({ candidates }: { candidates: DomainCandidate[] }) {
               </thead>
               <tbody>
                 {parsed.data.slice(0, 8).map((d) => (
-                  <tr key={d.line} className="border-t border-slate-800">
-                    <td className="px-2 py-2 font-mono text-slate-500">{d.line}</td>
+                  <tr key={d.line} className="border-t border-line">
+                    <td className="px-2 py-2 font-mono text-muted/70">{d.line}</td>
                     {visibleFields.map((f) => (
-                      <td key={f} className="max-w-[16rem] truncate px-2 py-2 text-slate-300">
+                      <td key={f} className="max-w-[16rem] truncate px-2 py-2 text-ink/85">
                         {previewCell(d.row[f] ?? '')}
                       </td>
                     ))}
@@ -255,7 +255,7 @@ function ImportSheetInner({ candidates }: { candidates: DomainCandidate[] }) {
           </div>
 
           {parsed.data.length > 8 && (
-            <p className="mt-2 text-xs text-slate-500">
+            <p className="mt-2 text-xs text-muted/70">
               {t('import.moreLines', { count: parsed.data.length - 8 })}
             </p>
           )}
@@ -275,11 +275,11 @@ function ImportSheetInner({ candidates }: { candidates: DomainCandidate[] }) {
       {result && (
         <div className="space-y-4">
           <div className="flex flex-wrap gap-x-8 gap-y-2 admin-card">
-            <p className="flex items-center gap-2 text-sm text-emerald-400">
+            <p className="flex items-center gap-2 text-sm text-accent-soft">
               <CheckCircle2 size={16} aria-hidden />
               {t('import.result.imported', { count: result.imported })}
             </p>
-            <p className="flex items-center gap-2 text-sm text-amber-400">
+            <p className="flex items-center gap-2 text-sm text-flag-gold">
               <AlertTriangle size={16} aria-hidden />
               {t('import.result.ignored', { count: result.skipped.length })}
             </p>
@@ -291,20 +291,20 @@ function ImportSheetInner({ candidates }: { candidates: DomainCandidate[] }) {
 
           {(result.skipped.length > 0 || result.errors.length > 0) && (
             <div className="admin-card">
-              <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-slate-300">{t('import.detail')}</h2>
+              <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-ink/85">{t('import.detail')}</h2>
               <ul className="space-y-1 text-sm">
                 {[...result.errors, ...result.skipped].slice(0, 25).map((item, i) => (
-                  <li key={`${item.line}-${i}`} className="flex items-start gap-2 text-slate-300">
-                    <span className="shrink-0 font-mono text-xs text-slate-500">{t('import.lineNumber', { line: item.line })}</span>
+                  <li key={`${item.line}-${i}`} className="flex items-start gap-2 text-ink/85">
+                    <span className="shrink-0 font-mono text-xs text-muted/70">{t('import.lineNumber', { line: item.line })}</span>
                     <span>
                       {translateReason(item.reason, t)}
-                      {item.name ? <span className="text-slate-500"> — {item.name}</span> : null}
+                      {item.name ? <span className="text-muted/70"> — {item.name}</span> : null}
                     </span>
                   </li>
                 ))}
               </ul>
               {(result.errors.length + result.skipped.length) > 25 && (
-                <p className="mt-2 text-xs text-slate-500">
+                <p className="mt-2 text-xs text-muted/70">
                   {t('import.moreErrors', { count: result.errors.length + result.skipped.length - 25 })}
                 </p>
               )}

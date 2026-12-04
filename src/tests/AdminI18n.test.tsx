@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+﻿import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
 import en from '../../messages/en.json';
 import fr from '../../messages/fr.json';
@@ -138,9 +138,12 @@ const PUBLIC_KEYS = [
   'Compare.title',
   'Data.apiText',
   'Data.apiTitle',
+  'Data.citeTitle',
   'Data.columnName',
   'Data.columnNote',
   'Data.columnType',
+  'Data.copied',
+  'Data.copy',
   'Data.countriesLabel',
   'Data.domainsLabel',
   'Data.downloadCsv',
@@ -305,6 +308,7 @@ const PUBLIC_KEYS = [
   'Navbar.saved',
   'Navbar.signIn',
   'Navbar.signOut',
+  'Navbar.skipToContent',
   'Navbar.units',
   'NotFound.home',
   'NotFound.text',
@@ -420,6 +424,7 @@ const PUBLIC_KEYS = [
   'StartupDetail.breadcrumbHome',
   'StartupDetail.breadcrumbSeparator',
   'StartupDetail.buildApproachLabel',
+  'StartupDetail.citationTitle',
   'StartupDetail.countryLabel',
   'StartupDetail.difficultyCapital',
   'StartupDetail.difficultyHigh',
@@ -436,6 +441,7 @@ const PUBLIC_KEYS = [
   'StartupDetail.locationLabel',
   'StartupDetail.officialSiteLabel',
   'StartupDetail.priorityLabel',
+  'StartupDetail.relatedTitle',
   'StartupDetail.sellersLabel',
   'StartupDetail.sourceLabel',
   'StartupDetail.subDomainLabel',
@@ -530,7 +536,7 @@ describe('Admin console i18n', () => {
     const publicKeys = frKeys.filter((key) => !key.startsWith('Admin.')).sort();
     const adminKeys = frKeys.filter((key) => key.startsWith('Admin.'));
     expect(publicKeys).toEqual(PUBLIC_KEYS);
-    expect(publicKeys).toHaveLength(453);
+    expect(publicKeys).toHaveLength(459);
     expect(adminKeys).toHaveLength(275);
 
     const enAdmin = (flatten(en as unknown as Record<string, unknown>)).filter((key) => key.startsWith('Admin.'));

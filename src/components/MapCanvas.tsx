@@ -50,9 +50,9 @@ export function MapCanvas({ clusters, prefix }: { clusters: MapCluster[]; prefix
         const radius = Math.min(28, 5 + Math.sqrt(cluster.count) * 1.8);
         const marker = L.circleMarker([cluster.lat, cluster.lng], {
           radius,
-          color: '#1f6f5c',
+          color: '#1f6e7d',
           weight: 1.4,
-          fillColor: '#1f6f5c',
+          fillColor: '#1f6e7d',
           fillOpacity: 0.3
         });
         marker.bindPopup(

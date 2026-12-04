@@ -47,7 +47,7 @@ export function ReportActions({ id, status }: { id: number; status: ReportStatus
           type="button"
           disabled={pending}
           onClick={() => update(option.value)}
-          className="rounded border border-slate-700 px-2 py-1 text-xs text-slate-200 hover:border-slate-500 disabled:opacity-50"
+          className="rounded border border-line px-2 py-1 text-xs text-ink hover:border-line disabled:opacity-50"
         >
           {option.label}
         </button>

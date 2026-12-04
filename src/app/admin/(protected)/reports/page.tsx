@@ -50,8 +50,8 @@ export default async function AdminReportsPage({
             href={`/admin/reports?status=${value}`}
             className={
               value === status
-                ? 'rounded-full border border-emerald-400/60 bg-emerald-400/10 px-3 py-1 text-xs font-medium text-emerald-200'
-                : 'rounded-full border border-slate-700 px-3 py-1 text-xs text-slate-300 hover:border-slate-500'
+                ? 'rounded-full border border-accent/60 bg-accent/15 px-3 py-1 text-xs font-medium text-accent-soft'
+                : 'rounded-full border border-line px-3 py-1 text-xs text-ink/85 hover:border-line'
             }
           >
             {t(`reportsPage.filter_${value}`)}
@@ -60,13 +60,13 @@ export default async function AdminReportsPage({
       </div>
 
       {reports.length === 0 ? (
-        <p className="mt-8 rounded-lg border border-slate-700 bg-slate-900/60 px-4 py-6 text-sm text-slate-400">
+        <p className="mt-8 rounded-lg border border-line bg-surface/60 px-4 py-6 text-sm text-muted">
           {t('reportsPage.empty')}
         </p>
       ) : (
-        <div className="mt-6 overflow-x-auto rounded-lg border border-slate-700">
+        <div className="mt-6 overflow-x-auto rounded-lg border border-line">
           <table className="w-full min-w-[900px] text-sm">
-            <thead className="bg-slate-900/80 text-xs uppercase tracking-wide text-slate-400">
+            <thead className="bg-surface/80 text-xs uppercase tracking-wide text-muted">
               <tr>
                 <th className="px-4 py-3 text-start">{t('reportsPage.colDate')}</th>
                 <th className="px-4 py-3 text-start">{t('reportsPage.colProject')}</th>
@@ -76,29 +76,29 @@ export default async function AdminReportsPage({
                 <th className="px-4 py-3 text-start">{t('reportsPage.colActions')}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800">
+            <tbody className="divide-y divide-line">
               {reports.map((report) => (
                 <tr key={report.id} className="align-top">
-                  <td className="whitespace-nowrap px-4 py-3 text-xs text-slate-400">
+                  <td className="whitespace-nowrap px-4 py-3 text-xs text-muted">
                     {dateFormat.format(new Date(report.createdAt))}
                   </td>
                   <td className="px-4 py-3">
                     <Link
                       href={`/startup/${report.startupId}`}
-                      className="text-slate-100 underline decoration-slate-600 underline-offset-2 hover:decoration-slate-300"
+                      className="text-ink underline decoration-line underline-offset-2 hover:decoration-ink/40"
                     >
                       {report.startupName}
                     </Link>
-                    <span className="mt-0.5 block text-xs text-slate-500">{report.startupId}</span>
+                    <span className="mt-0.5 block text-xs text-muted/70">{report.startupId}</span>
                   </td>
-                  <td className="whitespace-nowrap px-4 py-3 text-slate-300">
+                  <td className="whitespace-nowrap px-4 py-3 text-ink/85">
                     {t(`reportsPage.${REASON_KEY[report.reason] ?? 'reasonOther'}`)}
                   </td>
-                  <td className="max-w-xs px-4 py-3 text-slate-300">{report.note ?? '—'}</td>
-                  <td className="px-4 py-3 text-xs text-slate-400">
+                  <td className="max-w-xs px-4 py-3 text-ink/85">{report.note ?? '—'}</td>
+                  <td className="px-4 py-3 text-xs text-muted">
                     {report.reporterName ?? t('reportsPage.anonymous')}
                     {report.reporterEmail && (
-                      <span className="mt-0.5 block text-slate-500">{report.reporterEmail}</span>
+                      <span className="mt-0.5 block text-muted/70">{report.reporterEmail}</span>
                     )}
                   </td>
                   <td className="px-4 py-3">

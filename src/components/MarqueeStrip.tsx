@@ -1,33 +1,34 @@
 import { getTranslations } from 'next-intl/server';
+import { Link } from '@/i18n/navigation';
 import { DOMAINS } from '@/data/domains';
-
-async function DomainGroup() {
-  const names = await getTranslations('domainNames');
-  return (
-    <div className="marquee-group" aria-hidden>
-      {DOMAINS.map((domain) => (
-        <span key={domain.slug} className="mx-6 flex items-center gap-3">
-          <span dir="ltr" className="font-mono text-sm font-medium tabular-nums text-signal">
-            {domain.code}
-          </span>
-          <span className="text-sm text-ink/60">{names(domain.slug)}</span>
-        </span>
-      ))}
-    </div>
-  );
-}
 
 export async function MarqueeStrip() {
   const t = await getTranslations('Domains');
-  const group = await DomainGroup();
+  const names = await getTranslations('domainNames');
+
   return (
     <section
       aria-label={t('title')}
-      className="marquee mx-auto mt-12 max-w-6xl py-4 sm:px-6"
+      className="mx-auto mt-12 max-w-6xl px-4 sm:px-6"
     >
-      <div dir="ltr" className="marquee-inner marquee-track">
-        {group}
-        {group}
+      <div className="flex flex-wrap gap-x-5 gap-y-2 border-y border-line py-4">
+        {DOMAINS.map((domain) => (
+          <Link
+            key={domain.slug}
+            href={`/domain/${domain.slug}`}
+            className="ring-focus group inline-flex items-baseline gap-1.5 rounded-[2px]"
+          >
+            <span
+              dir="ltr"
+              className="font-mono text-xs leading-5 tabular-nums text-ink/45 transition-colors group-hover:text-ink/70"
+            >
+              {domain.code}
+            </span>
+            <span className="text-xs leading-5 text-ink/55 transition-colors group-hover:text-ink/80">
+              {names(domain.slug)}
+            </span>
+          </Link>
+        ))}
       </div>
     </section>
   );

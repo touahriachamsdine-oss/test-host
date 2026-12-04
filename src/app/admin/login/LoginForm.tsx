@@ -56,13 +56,13 @@ function LoginFormInner() {
 
   return (
     <div className="w-full max-w-md">
-      <div className="rounded-2xl border border-slate-800 bg-slate-900 p-8 shadow-xl">
+      <div className="rounded-2xl border border-line bg-surface p-8 shadow-xl">
         <div className="mb-6 flex flex-col items-center text-center">
-          <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-teal-600 text-white">
+          <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-signal text-on-signal">
             <ShieldCheck size={26} aria-hidden />
           </span>
           <h1 className="mt-4 text-xl font-bold text-white">{t('login.title')}</h1>
-          <p className="mt-1 text-sm text-slate-400">{t('login.subtitle')}</p>
+          <p className="mt-1 text-sm text-muted">{t('login.subtitle')}</p>
         </div>
 
         {error && (
@@ -113,7 +113,7 @@ function LoginFormInner() {
         </form>
       </div>
 
-      <p className="mt-4 text-center text-xs text-slate-500">{t('login.footerText')}</p>
+      <p className="mt-4 text-center text-xs text-muted/70">{t('login.footerText')}</p>
     </div>
   );
 }

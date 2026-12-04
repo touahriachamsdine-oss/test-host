@@ -1,5 +1,8 @@
 import 'server-only';
 import { query } from '@/lib/db';
+import { DATASET_LICENSE, DATASET_VERSION } from '@/lib/dataset-meta';
+
+export { DATASET_LICENSE, DATASET_VERSION };
 
 export interface DatasetFilters {
   domain?: string;
@@ -117,9 +120,6 @@ export async function fetchDatasetPage(
   );
   return rows.map(mapRow);
 }
-
-export const DATASET_LICENSE = 'CC BY 4.0';
-export const DATASET_VERSION = '2026-10';
 
 export const DATASET_SCHEMA = [
   { name: 'id', type: 'text', note: 'Stable identifier used in URLs' },

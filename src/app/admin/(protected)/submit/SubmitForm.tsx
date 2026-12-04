@@ -130,7 +130,7 @@ function SubmitFormInner({
       </p>
 
       {success && (
-        <div className="mt-4 flex items-start gap-2 rounded-lg border border-emerald-800 bg-emerald-950/50 px-4 py-3 text-sm text-emerald-300">
+        <div className="mt-4 flex items-start gap-2 rounded-lg border border-accent/50 bg-accent/10 px-4 py-3 text-sm text-accent-soft">
           <CheckCircle2 size={16} className="mt-0.5 shrink-0" aria-hidden />
           {success}
         </div>

@@ -102,15 +102,15 @@ export default async function AdminAnalyticsPage() {
       <p className="admin-subtitle">{t('analyticsPage.subtitle')}</p>
 
       {stats.total === 0 ? (
-        <p className="mt-8 rounded-lg border border-slate-700 bg-slate-900/60 px-4 py-6 text-sm text-slate-400">
+        <p className="mt-8 rounded-lg border border-line bg-surface/60 px-4 py-6 text-sm text-muted">
           {t('analyticsPage.empty')}
         </p>
       ) : (
         <>
           <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {kpis.map((kpi) => (
-              <div key={kpi.label} className="rounded-lg border border-slate-700 bg-slate-900/60 px-4 py-4">
-                <p className="text-xs uppercase tracking-wide text-slate-400">{kpi.label}</p>
+              <div key={kpi.label} className="rounded-lg border border-line bg-surface/60 px-4 py-4">
+                <p className="text-xs uppercase tracking-wide text-muted">{kpi.label}</p>
                 <p className="mt-2 font-mono text-2xl font-semibold tabular-nums text-white">
                   {nf.format(kpi.value)}
                 </p>
@@ -118,43 +118,43 @@ export default async function AdminAnalyticsPage() {
             ))}
           </div>
 
-          <section className="mt-8 rounded-lg border border-slate-700 bg-slate-900/60 p-4">
-            <h2 className="text-sm font-medium text-slate-300">{t('analyticsPage.viewsByDay')}</h2>
+          <section className="mt-8 rounded-lg border border-line bg-surface/60 p-4">
+            <h2 className="text-sm font-medium text-ink/85">{t('analyticsPage.viewsByDay')}</h2>
             <div className="mt-4 flex h-40 items-end gap-1">
               {days.map((day) => (
                 <div key={day.day} className="flex flex-1 flex-col items-center justify-end gap-1">
                   <div
                     title={`${day.day}: ${day.views}`}
-                    className="w-full rounded-t-[2px] bg-emerald-500/70"
+                    className="w-full rounded-t-[2px] bg-accent/70"
                     style={{ height: `${Math.max(2, (day.views / maxDay) * 100)}%` }}
                   />
                 </div>
               ))}
             </div>
-            <div className="mt-2 flex justify-between font-mono text-[10px] text-slate-500" dir="ltr">
+            <div className="mt-2 flex justify-between font-mono text-[10px] text-muted/70" dir="ltr">
               <span>{days[0]?.day}</span>
               <span>{days[days.length - 1]?.day}</span>
             </div>
           </section>
 
           <div className="mt-8 grid gap-6 lg:grid-cols-2">
-            <section className="rounded-lg border border-slate-700 bg-slate-900/60 p-4">
-              <h2 className="text-sm font-medium text-slate-300">{t('analyticsPage.topProjects')}</h2>
-              <ul className="mt-3 flex flex-col divide-y divide-slate-800">
+            <section className="rounded-lg border border-line bg-surface/60 p-4">
+              <h2 className="text-sm font-medium text-ink/85">{t('analyticsPage.topProjects')}</h2>
+              <ul className="mt-3 flex flex-col divide-y divide-line">
                 {projects.map((project) => (
                   <li key={project.id} className="flex items-baseline justify-between gap-3 py-2 text-sm">
                     <a
                       href={`/startup/${project.id}`}
-                      className="min-w-0 truncate text-slate-200 underline-offset-2 hover:underline"
+                      className="min-w-0 truncate text-ink underline-offset-2 hover:underline"
                     >
                       {project.name}
                     </a>
-                    <span className="shrink-0 font-mono text-xs tabular-nums text-slate-400">
+                    <span className="shrink-0 font-mono text-xs tabular-nums text-muted">
                       {nf.format(project.views)}
                     </span>
                     <a
                       href={`/admin/translations?q=${encodeURIComponent(project.id)}`}
-                      className="shrink-0 text-[11px] text-emerald-300 underline-offset-2 hover:underline"
+                      className="shrink-0 text-[11px] text-accent-soft underline-offset-2 hover:underline"
                     >
                       {t('analyticsPage.reviewTranslation')}
                     </a>
@@ -163,20 +163,20 @@ export default async function AdminAnalyticsPage() {
               </ul>
             </section>
 
-            <section className="rounded-lg border border-slate-700 bg-slate-900/60 p-4">
-              <h2 className="text-sm font-medium text-slate-300">{t('analyticsPage.topColleges')}</h2>
-              <ul className="mt-3 flex flex-col divide-y divide-slate-800">
+            <section className="rounded-lg border border-line bg-surface/60 p-4">
+              <h2 className="text-sm font-medium text-ink/85">{t('analyticsPage.topColleges')}</h2>
+              <ul className="mt-3 flex flex-col divide-y divide-line">
                 {colleges.map((college, index) => (
                   <li
                     key={college.college_id ?? `none-${index}`}
                     className="flex items-baseline justify-between gap-3 py-2 text-sm"
                   >
-                    <span className="min-w-0 truncate text-slate-200">
+                    <span className="min-w-0 truncate text-ink">
                       {college.college_id
                         ? collegeLabel(college.college_id, locale)
                         : t('analyticsPage.empty')}
                     </span>
-                    <span className="shrink-0 font-mono text-xs tabular-nums text-slate-400">
+                    <span className="shrink-0 font-mono text-xs tabular-nums text-muted">
                       {nf.format(college.views)}
                     </span>
                   </li>
@@ -185,19 +185,19 @@ export default async function AdminAnalyticsPage() {
             </section>
           </div>
 
-          <section className="mt-8 rounded-lg border border-slate-700 bg-slate-900/60 p-4">
-            <h2 className="text-sm font-medium text-slate-300">{t('analyticsPage.languages')}</h2>
+          <section className="mt-8 rounded-lg border border-line bg-surface/60 p-4">
+            <h2 className="text-sm font-medium text-ink/85">{t('analyticsPage.languages')}</h2>
             <div className="mt-4 flex flex-col gap-3">
               {languages.map((row) => (
                 <div key={row.locale} className="flex items-center gap-3 text-sm">
-                  <span className="w-20 shrink-0 text-slate-300">{LANGUAGE_NAMES[row.locale] ?? row.locale}</span>
-                  <div className="h-2 flex-1 rounded-full bg-slate-800">
+                  <span className="w-20 shrink-0 text-ink/85">{LANGUAGE_NAMES[row.locale] ?? row.locale}</span>
+                  <div className="h-2 flex-1 rounded-full bg-line/60">
                     <div
-                      className="h-2 rounded-full bg-emerald-500/70"
+                      className="h-2 rounded-full bg-accent/70"
                       style={{ width: `${Math.round((row.views / languageTotal) * 100)}%` }}
                     />
                   </div>
-                  <span className="w-16 shrink-0 text-end font-mono text-xs tabular-nums text-slate-400">
+                  <span className="w-16 shrink-0 text-end font-mono text-xs tabular-nums text-muted">
                     {nf.format(row.views)}
                   </span>
                 </div>

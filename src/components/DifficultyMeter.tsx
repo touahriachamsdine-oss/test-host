@@ -18,12 +18,17 @@ interface DifficultyMeterProps {
 export function DifficultyMeter({ score, breakdown, labels }: DifficultyMeterProps) {
   const tier = difficultyTier(score);
   const apexColors: Record<'low' | 'medium' | 'high', string> = {
-    low: 'bg-brand-accent',
+    low: 'bg-accent',
     medium: 'bg-flag-gold',
     high: 'bg-signal'
   };
+  const apexTextColors: Record<'low' | 'medium' | 'high', string> = {
+    low: 'text-white',
+    medium: 'text-on-gold',
+    high: 'text-on-signal'
+  };
   const barColors: Record<'low' | 'medium' | 'high', string> = {
-    low: 'bg-brand-accent',
+    low: 'bg-accent',
     medium: 'bg-flag-gold',
     high: 'bg-signal'
   };
@@ -39,7 +44,7 @@ export function DifficultyMeter({ score, breakdown, labels }: DifficultyMeterPro
   return (
     <div>
       <div className="flex items-center gap-3">
-        <span className={`rounded-[3px] px-2 py-1 font-mono text-sm font-semibold text-white ${apexColors[tier]}`}>
+        <span className={`rounded-[3px] px-2 py-1 font-mono text-sm font-semibold ${apexTextColors[tier]} ${apexColors[tier]}`}>
           {score}/100
         </span>
         <span className="text-sm font-medium text-ink/70">{labels.tier}</span>

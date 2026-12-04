@@ -2,12 +2,13 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { ExternalLink } from 'lucide-react';
-import { getVerifiedById } from '@/lib/public-startups';
+import { getVerifiedById, getRelatedStartups } from '@/lib/public-startups';
 import { getMemberSavedIdsSafe } from '@/lib/savedIds';
 import { getDomain } from '@/data/domains';
 import { referenceCode } from '@/lib/reference';
 import { sourceKindOf } from '@/lib/source';
 import { ipcSections, isIpcClassification } from '@/lib/technology';
+import { DATASET_LICENSE } from '@/lib/dataset-meta';
 import type { StartupPriority } from '@/data/startups';
 import { Link } from '@/i18n/navigation';
 import { SaveButton } from '@/components/SaveButton';
@@ -18,6 +19,9 @@ import { MvpPrompt } from '@/components/MvpPrompt';
 import { InterestButton } from '@/components/InterestButton';
 import { ShareBar } from '@/components/ShareBar';
 import { ReportButton } from '@/components/ReportButton';
+import { Citation } from '@/components/Citation';
+import { ResultsGrid } from '@/components/ResultsGrid';
+import { StartupRow } from '@/components/StartupRow';
 import { countInterest } from '@/lib/interests';
 import { alternatesFor, localizedPath } from '@/lib/seo';
 import type { Locale } from '@/i18n/routing';
@@ -69,6 +73,7 @@ export default async function StartupPage({
   const sourceT = await getTranslations('Source');
   const ipcT = await getTranslations('Ipc');
   const compareT = await getTranslations('Compare');
+  const dataT = await getTranslations('Data');
 
   const domain = getDomain(startup.domain);
   const sourceKind = sourceKindOf(startup.id);
@@ -82,8 +87,12 @@ export default async function StartupPage({
     ? new Intl.NumberFormat(locale, { useGrouping: false }).format(startup.yearFounded)
     : '';
   const code = referenceCode(startup.domain, startup.refNo);
-  const initialIds = await getMemberSavedIdsSafe();
-  const interestedCount = await countInterest(startup.id);
+  const [initialIds, interestedCount, related] = await Promise.all([
+    getMemberSavedIdsSafe(),
+    countInterest(startup.id),
+    getRelatedStartups(startup.domain, startup.id, 3, locale)
+  ]);
+  const citation = `Al Mulhim. “${startup.name}” (${code}), ${names(startup.domain)}. Deep-Technology Project Base, ed. 2026. ${localizedPath(locale, `/startup/${startup.id}`)}. ${DATASET_LICENSE}.`;
 
   const fields = [
     ...(year ? [{ label: t('yearLabel'), value: year }] : []),
@@ -373,6 +382,32 @@ export default async function StartupPage({
             </a>
           )}
         </div>
+      )}
+
+      <Citation
+        title={t('citationTitle')}
+        text={citation}
+        copyLabel={dataT('copy')}
+        copiedLabel={dataT('copied')}
+      />
+
+      {related.length > 0 && (
+        <section className="mt-12 border-t border-line pt-8">
+          <div className="flex flex-wrap items-baseline justify-between gap-3">
+            <h2 className="text-sm font-medium text-ink">{t('relatedTitle')}</h2>
+            <Link
+              href={`/domain/${startup.domain}`}
+              className="ring-focus rounded-[2px] text-xs text-ink/50 hover:text-ink"
+            >
+              {names(startup.domain)}
+            </Link>
+          </div>
+          <ResultsGrid preset="cards" className="mt-4">
+            {related.map((item) => (
+              <StartupRow key={item.id} startup={item} />
+            ))}
+          </ResultsGrid>
+        </section>
       )}
     </section>
   );

@@ -9,7 +9,7 @@ export default async function AdminLoginPage() {
   const messages = await getAdminMessages();
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-950 px-4">
+    <div className="flex min-h-screen items-center justify-center bg-paper px-4">
       <Suspense>
         <LoginForm locale={locale} messages={messages} />
       </Suspense>
