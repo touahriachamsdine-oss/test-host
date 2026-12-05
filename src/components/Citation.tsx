@@ -34,7 +34,7 @@ export function Citation({
           type="button"
           onClick={copy}
           aria-live="polite"
-          className="ring-focus inline-flex items-center gap-1.5 rounded-lg border border-line px-2.5 py-1.5 text-xs text-ink/60 transition-colors duration-[var(--dur-base)] ease-[var(--ease-standard)] hover:border-ink/40 hover:text-ink"
+          className="ring-focus inline-flex items-center gap-1.5 rounded-lg border border-line px-2.5 py-1.5 text-xs text-ink/65 transition-colors duration-[var(--dur-base)] ease-[var(--ease-standard)] hover:border-ink/40 hover:text-ink"
         >
           {copied ? <Check size={14} aria-hidden /> : <Copy size={14} aria-hidden />}
           {copied ? copiedLabel : copyLabel}

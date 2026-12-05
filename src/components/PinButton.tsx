@@ -65,10 +65,10 @@ export function PinButton({ id }: { id: string }) {
         aria-pressed={active}
         aria-label={active ? t('pinnedAria') : t('pinAria')}
         title={active ? t('pinnedAria') : t('pinAria')}
-        className={`inline-flex items-center justify-center gap-2 rounded-[6px] border px-4 py-3 text-sm font-medium ring-focus transition-[background-color,border-color,transform] duration-[var(--dur-base)] ease-[var(--ease-standard)] active:scale-[0.99] motion-reduce:active:scale-100 disabled:opacity-60 ${
+        className={`inline-flex items-center justify-center gap-2 rounded-lg border px-4 py-3 text-sm font-medium ring-focus transition-[background-color,border-color,transform] duration-[var(--dur-base)] ease-[var(--ease-standard)] active:scale-[0.99] motion-reduce:active:scale-100 disabled:opacity-60 ${
           active
             ? 'border-flag-gold bg-flag-gold/15 text-ink'
-            : 'border-line/70 text-ink/70 hover:border-ink/40 hover:text-ink'
+            : 'border-line/70 text-ink/65 hover:border-ink/40 hover:text-ink'
         }`}
       >
         {active ? <PinOff size={16} aria-hidden /> : <Pin size={16} aria-hidden />}

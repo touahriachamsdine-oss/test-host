@@ -34,7 +34,7 @@ export function SaveButton({ id }: { id: string }) {
         type="button"
         onClick={handleClick}
         aria-label={saved ? t('savedAria') : t('saveAria')}
-        className={`inline-flex w-full items-center justify-center gap-2 rounded-[6px] border px-6 py-3 text-sm font-medium ring-focus transition-[background-color,border-color,transform] duration-[var(--dur-base)] ease-[var(--ease-standard)] active:scale-[0.99] motion-reduce:active:scale-100 sm:w-auto ${
+        className={`inline-flex w-full items-center justify-center gap-2 rounded-lg border px-6 py-3 text-sm font-medium ring-focus transition-[background-color,border-color,transform] duration-[var(--dur-base)] ease-[var(--ease-standard)] active:scale-[0.99] motion-reduce:active:scale-100 sm:w-auto ${
           saved
             ? 'border-ink bg-ink text-paper'
             : 'border-signal bg-signal text-paper hover:bg-signal/90'

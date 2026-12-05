@@ -81,7 +81,7 @@ function MySubmissionsInner({ actorId }: { actorId: string }) {
               </span>
               <Link
                 href={`/admin/submit?id=${encodeURIComponent(s.id)}`}
-                className="rounded-md border border-line px-2.5 py-1 text-xs text-ink/85 transition-colors hover:border-signal hover:text-accent-soft"
+                className="rounded-lg border border-line px-2.5 py-1 text-xs text-ink/65 transition-colors hover:border-signal hover:text-accent-soft"
               >
                 {t('submit.editButton')}
               </Link>

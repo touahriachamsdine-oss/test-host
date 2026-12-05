@@ -51,13 +51,13 @@ export default async function AnalyticsPage() {
   return (
     <section className="mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-6">
       <header className="pb-5">
-        <p dir="ltr" className="font-mono text-sm leading-5 text-ink/50">
+        <p dir="ltr" className="font-mono text-sm leading-5 text-ink/45">
           {t('publication')}
         </p>
         <h1 className="mt-2 text-[32px] font-semibold leading-10 tracking-tight text-ink">
           {domainsT('title')}
         </h1>
-        <p className="mt-2 max-w-2xl text-sm leading-5 text-ink/60">{domainsT('subtitle')}</p>
+        <p className="mt-2 max-w-2xl text-sm leading-5 text-ink/65">{domainsT('subtitle')}</p>
       </header>
 
       <InsightsGrid className="mt-8">

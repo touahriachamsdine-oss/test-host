@@ -11,7 +11,7 @@ export default async function NotFound() {
           {t('title')}
         </h1>
       </header>
-      <p className="mt-6 max-w-xl text-base leading-[26px] text-ink/70">{t('text')}</p>
+      <p className="mt-6 max-w-xl text-base leading-6 text-ink/65">{t('text')}</p>
       <Link
         href="/"
         className="mt-6 inline-block text-sm text-signal underline underline-offset-2"

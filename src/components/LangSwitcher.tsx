@@ -15,11 +15,11 @@ export function LangSwitcher() {
   const t = useTranslations('LangSwitcher');
 
   return (
-    <div className="ms-1 flex h-11 items-center gap-1 rounded-md border border-transparent px-2 transition-colors duration-[var(--dur-base)] ease-[var(--ease-standard)] hover:border-line/70 hover:bg-line/10 motion-reduce:transition-none">
-      <Globe size={14} className="text-ink/40" aria-hidden />
+    <div className="ms-1 flex h-11 items-center gap-1 rounded-lg border border-transparent px-2 transition-colors duration-[var(--dur-base)] ease-[var(--ease-standard)] hover:border-line/70 hover:bg-line/10 motion-reduce:transition-none">
+      <Globe size={14} className="text-ink/45" aria-hidden />
       <select
         aria-label={t('ariaLabel')}
-        className="ring-focus bg-transparent text-sm font-medium text-ink/70 focus:outline-none"
+        className="ring-focus bg-transparent text-sm font-medium text-ink/65 focus:outline-none"
         value={locale}
         onChange={(e) => {
           const next = e.target.value;

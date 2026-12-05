@@ -31,8 +31,8 @@ export async function generateMetadata({
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="mt-6 break-inside-avoid">
-      <h2 className="text-xs font-medium uppercase tracking-wide text-ink/50">{title}</h2>
-      <div className="mt-1.5 text-[15px] leading-[24px] text-ink/85">{children}</div>
+      <h2 className="text-xs font-medium text-ink/45">{title}</h2>
+      <div className="mt-1.5 text-[15px] leading-6 text-ink/65">{children}</div>
     </section>
   );
 }
@@ -79,7 +79,7 @@ export default async function BriefPage({ params }: { params: Promise<{ id: stri
       <div className="flex items-center justify-between gap-3 print:hidden">
         <Link
           href={`/startup/${startup.id}`}
-          className="inline-flex items-center gap-1.5 rounded-[3px] text-sm text-ink/60 underline underline-offset-2 ring-focus hover:text-ink"
+          className="inline-flex items-center gap-1.5 rounded text-sm text-ink/65 underline underline-offset-2 ring-focus hover:text-ink"
         >
           <span aria-hidden>←</span>
           {briefT('back')}
@@ -88,11 +88,11 @@ export default async function BriefPage({ params }: { params: Promise<{ id: stri
       </div>
 
       <header className="mt-8 border-b border-line/60 pb-5">
-        <p className="font-mono text-xs uppercase tracking-[0.12em] text-signal">{briefT('title')}</p>
+        <p className="font-mono text-xs  text-signal">{briefT('title')}</p>
         <h1 className="mt-2 text-[30px] font-semibold leading-9 tracking-tight text-ink">
           {startup.name}
         </h1>
-        <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ink/60">
+        <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ink/65">
           <span dir="ltr" className="font-mono font-medium text-signal">
             {code}
           </span>
@@ -105,15 +105,15 @@ export default async function BriefPage({ params }: { params: Promise<{ id: stri
             </>
           )}
           {sourceKind !== 'curated' && (
-            <span className="rounded-[2px] border border-line/60 px-1.5 font-mono text-[10px] uppercase leading-4 tracking-wide text-ink/50">
+            <span className="rounded border border-line/60 px-1.5 font-mono text-[10px] leading-4 text-ink/45">
               {sourceT(sourceKind)}
             </span>
           )}
         </p>
-        <p className="mt-2 text-sm leading-6 text-ink/70">{briefT('subtitle')}</p>
+        <p className="mt-2 text-sm leading-6 text-ink/65">{briefT('subtitle')}</p>
       </header>
 
-      <p className="mt-5 text-base leading-[26px] text-ink/85">{startup.shortDescription}</p>
+      <p className="mt-5 text-base leading-6 text-ink/65">{startup.shortDescription}</p>
 
       <dl className="mt-6 border-t border-line/40">
         {fields.map((field) => (
@@ -121,7 +121,7 @@ export default async function BriefPage({ params }: { params: Promise<{ id: stri
             key={field.label}
             className="grid grid-cols-[8rem_1fr] gap-3 border-b border-line/40 py-2 text-sm"
           >
-            <dt className="text-ink/50">{field.label}</dt>
+            <dt className="text-ink/45">{field.label}</dt>
             <dd className="text-ink">{field.value}</dd>
           </div>
         ))}
@@ -185,10 +185,10 @@ export default async function BriefPage({ params }: { params: Promise<{ id: stri
 
       {typeof startup.difficultyScore === 'number' && (
         <section className="mt-6 break-inside-avoid">
-          <h2 className="text-xs font-medium uppercase tracking-wide text-ink/50">
+          <h2 className="text-xs font-medium text-ink/45">
             {t('difficultyLabel')}
           </h2>
-          <div className="mt-2 rounded-[10px] border border-line/50 p-4 print:border-0 print:p-0">
+          <div className="mt-2 rounded-xl border border-line/50 p-4 print:border-0 print:p-0">
             <DifficultyMeter
               score={startup.difficultyScore}
               breakdown={startup.difficultyBreakdown}
@@ -212,7 +212,7 @@ export default async function BriefPage({ params }: { params: Promise<{ id: stri
         </section>
       )}
 
-      <footer className="mt-8 border-t border-line/60 pt-4 text-xs leading-5 text-ink/50">
+      <footer className="mt-8 border-t border-line/60 pt-4 text-xs leading-5 text-ink/45">
         {source && (
           <p className="break-all">
             {t('sourceLabel')}: {source}

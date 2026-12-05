@@ -79,11 +79,11 @@ export function ProfileForm({ profile }: { profile: ProfileData }) {
 
   const inputClass =
     'ring-focus mt-1 w-full rounded-lg border border-line/60 bg-paper px-3 py-2 text-sm text-ink';
-  const labelClass = 'block text-xs font-medium uppercase tracking-wide text-ink/50';
+  const labelClass = 'block text-xs font-medium text-ink/45';
 
   return (
     <form onSubmit={submit} className="mt-8 max-w-xl space-y-4">
-      <div className="rounded-xl border border-line/50 bg-surface/40 p-3 text-sm text-ink/70">
+      <div className="rounded-xl border border-line/50 bg-surface/40 p-3 text-sm text-ink/65">
         <span className={labelClass}>{t('nameLabel')}</span>
         <p className="mt-1 font-medium text-ink">{profile.name}</p>
       </div>
@@ -172,7 +172,7 @@ export function ProfileForm({ profile }: { profile: ProfileData }) {
         />
       </label>
 
-      <label className="flex items-start gap-3 rounded-xl border border-line/50 p-3 text-sm text-ink/75">
+      <label className="flex items-start gap-3 rounded-xl border border-line/50 p-3 text-sm text-ink/65">
         <input
           type="checkbox"
           checked={digestOptIn}
@@ -181,7 +181,7 @@ export function ProfileForm({ profile }: { profile: ProfileData }) {
         />
         <span>
           <span className="font-medium text-ink">{t('digestLabel')}</span>
-          <span className="mt-0.5 block text-xs leading-5 text-ink/55">{t('digestHint')}</span>
+          <span className="mt-0.5 block text-xs leading-5 text-ink/65">{t('digestHint')}</span>
         </span>
       </label>
 
@@ -189,7 +189,7 @@ export function ProfileForm({ profile }: { profile: ProfileData }) {
         <button
           type="submit"
           disabled={busy}
-          className="ring-focus rounded-[3px] bg-signal px-4 py-2 text-sm font-medium text-paper disabled:opacity-60"
+          className="ring-focus rounded bg-signal px-4 py-2 text-sm font-medium text-paper disabled:opacity-60"
         >
           {busy ? t('saving') : t('save')}
         </button>

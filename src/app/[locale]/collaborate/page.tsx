@@ -23,15 +23,15 @@ function ProjectItem({
   meta: string;
 }) {
   return (
-    <li className="rounded-[10px] border border-line/50 p-4">
+    <li className="rounded-xl border border-line/50 p-4">
       <Link
         href={`/startup/${project.id}`}
         className="text-base font-medium text-ink underline-offset-2 hover:text-signal hover:underline"
       >
         {project.name}
       </Link>
-      <p className="mt-1 line-clamp-2 text-sm leading-5 text-ink/60">{project.shortDescription}</p>
-      <p className="mt-2 font-mono text-xs uppercase tracking-wide text-ink/45">{meta}</p>
+      <p className="mt-1 line-clamp-2 text-sm leading-5 text-ink/65">{project.shortDescription}</p>
+      <p className="mt-2 font-mono text-xs text-ink/45">{meta}</p>
     </li>
   );
 }
@@ -50,7 +50,7 @@ export default async function CollaboratePage() {
           <h1 className="text-[32px] font-semibold leading-10 tracking-tight text-ink">
             {t('title')}
           </h1>
-          <p className="mt-2 max-w-xl text-base leading-[26px] text-ink/70">{t('subtitle')}</p>
+          <p className="mt-2 max-w-xl text-base leading-6 text-ink/65">{t('subtitle')}</p>
         </header>
 
         <div className="mt-8 rounded-2xl border border-line/60 p-6 sm:p-8">
@@ -62,13 +62,13 @@ export default async function CollaboratePage() {
           <div className="mt-6 flex flex-col gap-2 sm:flex-row">
             <Link
               href={`/login${query}`}
-              className="ring-focus inline-flex h-11 items-center justify-center rounded-[6px] bg-signal px-5 text-sm font-medium text-paper hover:bg-signal/90"
+              className="ring-focus inline-flex h-11 items-center justify-center rounded-lg bg-signal px-5 text-sm font-medium text-paper hover:bg-signal/90"
             >
               {t('signIn')}
             </Link>
             <Link
               href={`/register${query}`}
-              className="ring-focus inline-flex h-11 items-center justify-center rounded-[6px] border border-line/70 px-5 text-sm font-medium text-ink hover:bg-line/20"
+              className="ring-focus inline-flex h-11 items-center justify-center rounded-lg border border-line/70 px-5 text-sm font-medium text-ink hover:bg-line/20"
             >
               {t('register')}
             </Link>
@@ -90,16 +90,16 @@ export default async function CollaboratePage() {
         <h1 className="text-[32px] font-semibold leading-10 tracking-tight text-ink">
           {t('title')}
         </h1>
-        <p className="mt-2 max-w-2xl text-base leading-[26px] text-ink/70">{t('subtitle')}</p>
+        <p className="mt-2 max-w-2xl text-base leading-6 text-ink/65">{t('subtitle')}</p>
       </header>
 
       <div className="mt-8 grid gap-8 lg:grid-cols-2">
         <section>
-          <h2 className="text-sm font-medium uppercase tracking-wide text-ink/50">
+          <h2 className="text-sm font-medium text-ink/45">
             {t('yourProjects')}
           </h2>
           {interests.length === 0 ? (
-            <p className="mt-3 rounded-[10px] border border-line/50 p-4 text-sm leading-6 text-ink/60">
+            <p className="mt-3 rounded-xl border border-line/50 p-4 text-sm leading-6 text-ink/65">
               {t('yourProjectsEmpty')}
             </p>
           ) : (
@@ -116,17 +116,17 @@ export default async function CollaboratePage() {
         </section>
 
         <section>
-          <h2 className="text-sm font-medium uppercase tracking-wide text-ink/50">
+          <h2 className="text-sm font-medium text-ink/45">
             {profile?.collegeId
               ? t('collegeBoard', { college: collegeLabel(profile.collegeId, locale) })
               : t('collegeBoardGeneric')}
           </h2>
           {!profile?.collegeId ? (
-            <p className="mt-3 rounded-[10px] border border-line/50 p-4 text-sm leading-6 text-ink/60">
+            <p className="mt-3 rounded-xl border border-line/50 p-4 text-sm leading-6 text-ink/65">
               {t('noCollege')}
             </p>
           ) : board.length === 0 ? (
-            <p className="mt-3 rounded-[10px] border border-line/50 p-4 text-sm leading-6 text-ink/60">
+            <p className="mt-3 rounded-xl border border-line/50 p-4 text-sm leading-6 text-ink/65">
               {t('collegeBoardEmpty')}
             </p>
           ) : (

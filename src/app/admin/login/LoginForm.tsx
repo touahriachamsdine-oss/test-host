@@ -56,7 +56,7 @@ function LoginFormInner() {
 
   return (
     <div className="w-full max-w-md">
-      <div className="rounded-2xl border border-line bg-surface p-8 shadow-xl">
+      <div className="rounded-2xl border border-line bg-surface p-8 shadow-sm">
         <div className="mb-6 flex flex-col items-center text-center">
           <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-signal text-on-signal">
             <ShieldCheck size={26} aria-hidden />

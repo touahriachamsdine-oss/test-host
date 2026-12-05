@@ -22,7 +22,7 @@ export default async function RegisterPage() {
       </div>
       <Link
         href="/"
-        className="mt-6 inline-flex items-center gap-2 text-sm text-ink/60 underline underline-offset-2 ring-focus transition-colors duration-[var(--dur-base)] ease-[var(--ease-standard)] hover:text-ink motion-reduce:transition-none"
+        className="mt-6 inline-flex items-center gap-2 text-sm text-ink/65 underline underline-offset-2 ring-focus transition-colors duration-[var(--dur-base)] ease-[var(--ease-standard)] hover:text-ink motion-reduce:transition-none"
       >
         <span aria-hidden>←</span>
         {t('backHome')}

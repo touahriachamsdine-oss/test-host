@@ -30,13 +30,13 @@ export function InsightTile({
       className={`panel-glass tile-hover grid-guard flex flex-col gap-1.5 p-4 sm:p-5 ${className ?? ''}`}
     >
       {marker ? (
-        <span aria-hidden className={`h-2.5 w-2.5 rounded-[2px] border ${markerClass[marker]}`} />
+        <span aria-hidden className={`h-2.5 w-2.5 rounded border ${markerClass[marker]}`} />
       ) : null}
-      <p className="text-xs leading-4 text-ink/60">{label}</p>
+      <p className="text-xs leading-4 text-ink/65">{label}</p>
       <p dir="ltr" className="whitespace-nowrap font-mono text-xl leading-7 tabular-nums text-signal">
         {value}
       </p>
-      {note ? <p className="mt-auto text-xs leading-4 text-ink/50">{note}</p> : null}
+      {note ? <p className="mt-auto text-xs leading-4 text-ink/45">{note}</p> : null}
     </div>
   );
 }

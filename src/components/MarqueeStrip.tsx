@@ -16,15 +16,15 @@ export async function MarqueeStrip() {
           <Link
             key={domain.slug}
             href={`/domain/${domain.slug}`}
-            className="ring-focus group inline-flex items-baseline gap-1.5 rounded-[2px]"
+            className="ring-focus group inline-flex items-baseline gap-1.5 rounded"
           >
             <span
               dir="ltr"
-              className="font-mono text-xs leading-5 tabular-nums text-ink/45 transition-colors group-hover:text-ink/70"
+              className="font-mono text-xs leading-5 tabular-nums text-ink/45 transition-colors group-hover:text-ink/65"
             >
               {domain.code}
             </span>
-            <span className="text-xs leading-5 text-ink/55 transition-colors group-hover:text-ink/80">
+            <span className="text-xs leading-5 text-ink/65 transition-colors group-hover:text-ink/65">
               {names(domain.slug)}
             </span>
           </Link>

@@ -20,12 +20,12 @@ export function SavedList({ startups }: { startups: Startup[] }) {
         <h1 className="text-[32px] font-semibold leading-10 tracking-tight text-ink">
           {t('title')}
         </h1>
-        <p className="mt-1 text-sm text-ink/60">{t('subtitle')}</p>
+        <p className="mt-1 text-sm text-ink/65">{t('subtitle')}</p>
       </header>
 
       {rows.length === 0 ? (
         <div className="py-16">
-          <p className="max-w-xl text-base text-ink/70">{t('emptyText')}</p>
+          <p className="max-w-xl text-base text-ink/65">{t('emptyText')}</p>
           <Link
             href="/browse"
             className="mt-3 inline-block text-sm text-signal underline underline-offset-2"
@@ -35,11 +35,11 @@ export function SavedList({ startups }: { startups: Startup[] }) {
         </div>
       ) : (
         <>
-          <p className="mt-6 text-sm text-ink/60">{t('count', { count: rows.length })}</p>
+          <p className="mt-6 text-sm text-ink/65">{t('count', { count: rows.length })}</p>
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- file download, not a page */}
           <a
             href="/api/me/saved/export"
-            className="mt-2 inline-flex items-center gap-1.5 rounded-[3px] text-sm text-signal underline underline-offset-2 ring-focus hover:text-ink"
+            className="mt-2 inline-flex items-center gap-1.5 rounded text-sm text-signal underline underline-offset-2 ring-focus hover:text-ink"
           >
             {t('exportCsv')}
           </a>

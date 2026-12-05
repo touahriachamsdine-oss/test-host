@@ -58,7 +58,7 @@ export function Navbar() {
         <button
           type="button"
           onClick={() => signOut({ callbackUrl: '/' })}
-          className="ring-focus rounded-md px-3 py-2 text-sm text-ink/70 transition-colors duration-[var(--dur-base)] ease-[var(--ease-standard)] hover:bg-line/20 hover:text-ink motion-reduce:transition-none"
+          className="ring-focus rounded-lg px-3 py-2 text-sm text-ink/65 transition-colors duration-[var(--dur-base)] ease-[var(--ease-standard)] hover:bg-line/20 hover:text-ink motion-reduce:transition-none"
         >
           {t('signOut')}
         </button>
@@ -66,7 +66,7 @@ export function Navbar() {
     ) : (
       <Link
         href="/login"
-        className="ring-focus rounded-md px-3 py-2 text-sm text-ink/60 transition-colors duration-[var(--dur-base)] ease-[var(--ease-standard)] hover:bg-line/20 hover:text-ink motion-reduce:transition-none"
+        className="ring-focus rounded-lg px-3 py-2 text-sm text-ink/65 transition-colors duration-[var(--dur-base)] ease-[var(--ease-standard)] hover:bg-line/20 hover:text-ink motion-reduce:transition-none"
       >
         {t('signIn')}
       </Link>
@@ -80,9 +80,9 @@ export function Navbar() {
     >
       <div className="relative mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
         <Link href="/" className="ring-focus flex min-w-0 items-baseline gap-1.5">
-          <span className="text-base font-medium tracking-tight text-ink">{t('brand')}</span>
-          <span className="font-mono text-sm font-medium text-ink/50">{t('brandTag')}</span>
-          <span className="hidden font-mono text-sm font-medium tabular-nums text-ink/40 sm:inline">
+          <span className="text-base font-medium  text-ink">{t('brand')}</span>
+          <span className="font-mono text-sm font-medium text-ink/45">{t('brandTag')}</span>
+          <span className="hidden font-mono text-sm font-medium tabular-nums text-ink/45 sm:inline">
             {t('edition')}
           </span>
         </Link>
@@ -97,10 +97,10 @@ export function Navbar() {
               key={link.href}
               href={link.href}
               aria-current={link.active ? 'page' : undefined}
-              className={`ring-focus rounded-[3px] border-b-2 px-2.5 py-1.5 text-sm transition-colors duration-[var(--dur-base)] ease-[var(--ease-standard)] motion-reduce:transition-none ${
+              className={`ring-focus rounded border-b-2 px-2.5 py-1.5 text-sm transition-colors duration-[var(--dur-base)] ease-[var(--ease-standard)] motion-reduce:transition-none ${
                 link.active
                   ? 'border-ink font-medium text-ink'
-                  : 'border-transparent text-ink/55 hover:text-ink'
+                  : 'border-transparent text-ink/65 hover:text-ink'
               }`}
             >
               {link.label}
@@ -117,7 +117,7 @@ export function Navbar() {
           aria-controls="nav-menu"
           aria-label={open ? t('closeMenu') : t('openMenu')}
           onClick={() => setOpen((value) => !value)}
-          className="ring-focus inline-flex h-11 w-11 items-center justify-center rounded-md text-ink/70 transition-colors duration-[var(--dur-base)] ease-[var(--ease-standard)] hover:bg-line/20 hover:text-ink motion-reduce:transition-none lg:hidden"
+          className="ring-focus inline-flex h-11 w-11 items-center justify-center rounded-lg text-ink/65 transition-colors duration-[var(--dur-base)] ease-[var(--ease-standard)] hover:bg-line/20 hover:text-ink motion-reduce:transition-none lg:hidden"
         >
           {open ? <X size={20} aria-hidden /> : <Menu size={20} aria-hidden />}
         </button>
@@ -140,7 +140,7 @@ export function Navbar() {
                 href={link.href}
                 aria-current={link.active ? 'page' : undefined}
                 onClick={() => setOpen(false)}
-                className={`ring-focus rounded-[3px] px-3 py-2.5 text-sm transition-colors duration-[var(--dur-base)] ease-[var(--ease-standard)] motion-reduce:transition-none ${
+                className={`ring-focus rounded px-3 py-2.5 text-sm transition-colors duration-[var(--dur-base)] ease-[var(--ease-standard)] motion-reduce:transition-none ${
                   link.active
                     ? 'bg-surface font-medium text-ink'
                     : 'text-ink/65 hover:text-ink'

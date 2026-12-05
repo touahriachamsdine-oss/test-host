@@ -18,10 +18,10 @@ export default async function OfflinePage({ params }: { params: Promise<{ locale
         <WifiOff size={26} aria-hidden />
       </span>
       <h1 className="mt-6 text-2xl font-semibold tracking-tight text-ink">{t('title')}</h1>
-      <p className="mt-3 text-sm leading-6 text-ink/60">{t('text')}</p>
+      <p className="mt-3 text-sm leading-6 text-ink/65">{t('text')}</p>
       <Link
         href="/"
-        className="ring-focus mt-6 inline-flex rounded-[3px] bg-signal px-4 py-2 text-sm font-medium text-paper"
+        className="ring-focus mt-6 inline-flex rounded bg-signal px-4 py-2 text-sm font-medium text-paper"
       >
         {t('home')}
       </Link>

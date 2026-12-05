@@ -11,19 +11,19 @@ const priorityOptions = ['A', 'B', 'C'] as const;
 const priorityMark: Record<string, { active: string; idle: string }> = {
   A: {
     active: 'border-signal bg-signal text-paper',
-    idle: 'border-ink/40 text-ink/60'
+    idle: 'border-ink/40 text-ink/65'
   },
   B: {
     active: 'border-flag-gold bg-flag-gold text-paper',
-    idle: 'border-ink/40 text-ink/60'
+    idle: 'border-ink/40 text-ink/65'
   },
   C: {
     active: 'border-ink bg-ink text-paper',
-    idle: 'border-ink/40 text-ink/60'
+    idle: 'border-ink/40 text-ink/65'
   }
 };
 
-const sectionLabel = 'text-xs font-medium text-ink/60';
+const sectionLabel = 'text-xs font-medium text-ink/65';
 
 export function FilterPanel({ filters }: { filters: StartupFilterState }) {
   const t = useTranslations('Filters');
@@ -52,22 +52,22 @@ export function FilterPanel({ filters }: { filters: StartupFilterState }) {
           onChange={(e) => setCountryQuery(e.target.value)}
           placeholder={t('searchCountries')}
           aria-label={t('searchCountries')}
-          className="mt-3 w-full rounded-[6px] field-glass ring-focus px-2.5 py-1.5 text-sm text-ink placeholder:text-ink/40 transition-[border-color,box-shadow] duration-[var(--dur-base)] ease-[var(--ease-standard)]"
+          className="mt-3 w-full rounded-lg field-glass ring-focus px-2.5 py-1.5 text-sm text-ink placeholder:text-ink/45 transition-[border-color,box-shadow] duration-[var(--dur-base)] ease-[var(--ease-standard)]"
         />
         <div className="mt-3 flex flex-col gap-2">
           {visibleCountries.length === 0 && (
-            <p className="text-sm text-ink/40">{t('noCountries')}</p>
+            <p className="text-sm text-ink/45">{t('noCountries')}</p>
           )}
           {visibleCountries.map((country) => (
             <label
               key={country}
-              className="flex cursor-pointer items-center gap-2.5 text-sm text-ink/80"
+              className="flex cursor-pointer items-center gap-2.5 text-sm text-ink/65"
             >
               <input
                 type="checkbox"
                 checked={filters.countries.includes(country)}
                 onChange={() => filters.toggleCountry(country)}
-                className="h-3.5 w-3.5 shrink-0 rounded-[2px] border border-ink/40 accent-signal"
+                className="h-3.5 w-3.5 shrink-0 rounded border border-ink/40 accent-signal"
               />
               {country}
             </label>
@@ -88,7 +88,7 @@ export function FilterPanel({ filters }: { filters: StartupFilterState }) {
                 aria-pressed={active}
                 aria-label={priorityT(p)}
                 onClick={() => filters.togglePriority(p)}
-                className={`flex h-5 w-5 items-center justify-center rounded-[3px] border font-mono text-[10px] transition-colors duration-100 ${style}`}
+                className={`flex h-5 w-5 items-center justify-center rounded border font-mono text-[10px] transition-colors duration-100 ${style}`}
               >
                 {p}
               </button>
@@ -100,7 +100,7 @@ export function FilterPanel({ filters }: { filters: StartupFilterState }) {
       <fieldset>
         <legend className={sectionLabel}>{t('years')}</legend>
         <div dir="ltr" className="mt-3">
-          <div className="mb-3 flex items-center justify-between font-mono text-sm text-ink/80">
+          <div className="mb-3 flex items-center justify-between font-mono text-sm text-ink/65">
             <span>{fmt.format(filters.yearRange.min)}</span>
             <span>{fmt.format(filters.yearRange.max)}</span>
           </div>

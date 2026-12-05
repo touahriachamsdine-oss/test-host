@@ -82,7 +82,7 @@ function DashboardCardsInner({
     { label: t('dashboard.cardRejected'), value: stats.totals.rejected, icon: FileWarning, color: 'text-red-400' },
     { label: t('dashboard.cardDuplicates'), value: stats.totals.duplicates, icon: Copy, color: 'text-accent-soft' },
     { label: t('dashboard.cardProgress'), value: `${stats.totals.progressPct}%`, icon: Percent, color: 'text-accent-soft' },
-    { label: t('dashboard.cardTotal'), value: stats.totals.total, icon: Activity, color: 'text-ink/85' }
+    { label: t('dashboard.cardTotal'), value: stats.totals.total, icon: Activity, color: 'text-ink/65' }
   ];
 
   const byDomain = domainNames.map((d) => ({
@@ -109,12 +109,12 @@ function DashboardCardsInner({
 
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="admin-card">
-          <h2 className="mb-4 text-sm font-semibold uppercase tracking-wider text-ink/85">
+          <h2 className="mb-4 text-sm font-semibold text-ink/65">
             {t('dashboard.byDomainTitle')}
           </h2>
           <table className="w-full text-sm">
             <thead>
-              <tr className="text-left text-xs uppercase tracking-wider text-muted/70">
+              <tr className="text-left text-xs text-muted/70">
                 <th className="pb-2">{t('dashboard.colDomain')}</th>
                 <th className="pb-2">{t('dashboard.colTotal')}</th>
                 <th className="pb-2">{t('dashboard.colValidated')}</th>
@@ -127,7 +127,7 @@ function DashboardCardsInner({
               {byDomain.map((d) => (
                 <tr key={d.domain} className="border-t border-line">
                   <td className="py-2 font-medium text-ink">{d.name}</td>
-                  <td className="py-2 text-ink/85">{d.total}</td>
+                  <td className="py-2 text-ink/65">{d.total}</td>
                   <td className="py-2 text-accent-soft">{d.validated}</td>
                   <td className="py-2 text-flag-gold">{d.pending}</td>
                   <td className="py-2 text-red-400">{d.rejected}</td>
@@ -139,12 +139,12 @@ function DashboardCardsInner({
         </div>
 
         <div className="admin-card">
-          <h2 className="mb-4 text-sm font-semibold uppercase tracking-wider text-ink/85">
+          <h2 className="mb-4 text-sm font-semibold text-ink/65">
             {t('dashboard.byTeamTitle')}
           </h2>
           <table className="w-full text-sm">
             <thead>
-              <tr className="text-left text-xs uppercase tracking-wider text-muted/70">
+              <tr className="text-left text-xs text-muted/70">
                 <th className="pb-2">{t('dashboard.colTeam')}</th>
                 <th className="pb-2">{t('dashboard.colSubmissions')}</th>
                 <th className="pb-2">{t('dashboard.colValidated')}</th>
@@ -158,7 +158,7 @@ function DashboardCardsInner({
                     {team.userEmail ?? t('dashboard.unassigned')}
                     {team.teamDomain ? <span className="ml-2 text-xs text-muted/70">{team.teamDomain}</span> : null}
                   </td>
-                  <td className="py-2 text-ink/85">{team.total}</td>
+                  <td className="py-2 text-ink/65">{team.total}</td>
                   <td className="py-2 text-accent-soft">{team.validated}</td>
                   <td className="py-2 text-flag-gold">{team.pending}</td>
                 </tr>
@@ -169,7 +169,7 @@ function DashboardCardsInner({
       </div>
 
       <div className="admin-card">
-        <h2 className="mb-1 text-sm font-semibold uppercase tracking-wider text-ink/85">
+        <h2 className="mb-1 text-sm font-semibold text-ink/65">
           {t('dashboard.teamQuotasTitle')}
         </h2>
         <p className="mb-4 text-xs text-muted/70">
@@ -183,7 +183,7 @@ function DashboardCardsInner({
                 <span className="w-10 shrink-0 font-mono text-xs text-muted/70">{team.code}</span>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-baseline justify-between gap-2 text-xs">
-                    <span className="truncate text-ink/85">{team.name}</span>
+                    <span className="truncate text-ink/65">{team.name}</span>
                     <span className="shrink-0 text-muted/70">
                       {team.submissions}/{team.quota}
                     </span>

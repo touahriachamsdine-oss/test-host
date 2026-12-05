@@ -219,7 +219,7 @@ const startPhase = (trigger: BlurTextTrigger): Phase =>
 
 const BlurText = ({
   text = '',
-  as: Tag = 'p',
+  as: Tag = 'span',
   delay = 200,
   className = '',
   animateBy = 'words',
@@ -242,7 +242,7 @@ const BlurText = ({
   fromColor,
   focusOnHover = false
 }: BlurTextProps) => {
-  const ref = useRef<HTMLParagraphElement>(null);
+  const ref = useRef<HTMLElement>(null);
   const [phase, setPhase] = useState<Phase>(() => startPhase(trigger));
   const firstPhase = useRef(phase).current;
   const [focusWord, setFocusWord] = useState(-1);

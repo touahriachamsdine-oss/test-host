@@ -69,19 +69,19 @@ export function ComparePicker({ a, b }: { a: string | null; b: string | null }) 
 
   return (
     <div className="mt-6 max-w-2xl">
-      <div className="flex items-center gap-2 text-xs text-ink/50">
+      <div className="flex items-center gap-2 text-xs text-ink/45">
         <span>{t('addingSlot', { slot: slot === 'a' ? 'A' : 'B' })}</span>
       </div>
 
       <label className="mt-1.5 flex items-center gap-2 rounded-xl border border-line/60 bg-paper px-3 py-2">
-        <Search size={15} aria-hidden className="text-ink/40" />
+        <Search size={15} aria-hidden className="text-ink/45" />
         <input
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder={t('searchPlaceholder')}
-          className="w-full bg-transparent text-sm text-ink outline-none placeholder:text-ink/35"
+          className="w-full bg-transparent text-sm text-ink outline-none placeholder:text-ink/45"
         />
-        {loading && <span className="text-xs text-ink/40">…</span>}
+        {loading && <span className="text-xs text-ink/45">…</span>}
       </label>
 
       {results.length > 0 && (
@@ -106,7 +106,7 @@ export function ComparePicker({ a, b }: { a: string | null; b: string | null }) 
           <button
             type="button"
             onClick={() => clear('a')}
-            className="inline-flex items-center gap-1 rounded-full border border-line/60 px-2.5 py-1 text-ink/60 hover:text-ink"
+            className="inline-flex items-center gap-1 rounded-full border border-line/60 px-2.5 py-1 text-ink/65 hover:text-ink"
           >
             {t('removeA')} <X size={11} aria-hidden />
           </button>
@@ -115,7 +115,7 @@ export function ComparePicker({ a, b }: { a: string | null; b: string | null }) 
           <button
             type="button"
             onClick={() => clear('b')}
-            className="inline-flex items-center gap-1 rounded-full border border-line/60 px-2.5 py-1 text-ink/60 hover:text-ink"
+            className="inline-flex items-center gap-1 rounded-full border border-line/60 px-2.5 py-1 text-ink/65 hover:text-ink"
           >
             {t('removeB')} <X size={11} aria-hidden />
           </button>

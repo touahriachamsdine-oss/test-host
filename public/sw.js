@@ -1,4 +1,4 @@
-const CACHE = 'sidz-v1';
+const CACHE = 'sidz-v2';
 const OFFLINE_URL = '/offline';
 const PRECACHE = [OFFLINE_URL, '/icon.svg', '/manifest.webmanifest'];
 
@@ -47,15 +47,13 @@ self.addEventListener('fetch', (event) => {
 
   if (url.pathname.startsWith('/_next/static/') || url.pathname.startsWith('/icon.svg')) {
     event.respondWith(
-      caches.match(request).then(
-        (cached) =>
-          cached ||
-          fetch(request).then((response) => {
-            const copy = response.clone();
-            caches.open(CACHE).then((cache) => cache.put(request, copy)).catch(() => undefined);
-            return response;
-          })
-      )
+      fetch(request)
+        .then((response) => {
+          const copy = response.clone();
+          caches.open(CACHE).then((cache) => cache.put(request, copy)).catch(() => undefined);
+          return response;
+        })
+        .catch(() => caches.match(request))
     );
   }
 });

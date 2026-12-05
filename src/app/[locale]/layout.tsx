@@ -10,6 +10,8 @@ import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { PageTracker } from '@/components/PageTracker';
 import { ServiceWorker } from '@/components/ServiceWorker';
+import { SiteBackground } from '@/components/SiteBackground';
+import { CustomCursor } from '@/components/CustomCursor';
 import '../../globals.css';
 
 const plex = IBM_Plex_Sans({
@@ -72,12 +74,16 @@ export default async function LocaleLayout({
         </a>
         <NextIntlClientProvider>
           <SessionProvider>
-            <Navbar />
-            <PageTracker />
-            <main id="main-content" tabIndex={-1}>
-              {children}
-            </main>
-            <Footer />
+            <SiteBackground />
+            <div className="relative z-10">
+              <Navbar />
+              <PageTracker />
+              <main id="main-content" tabIndex={-1}>
+                {children}
+              </main>
+              <Footer />
+            </div>
+            <CustomCursor />
             <ServiceWorker />
           </SessionProvider>
         </NextIntlClientProvider>

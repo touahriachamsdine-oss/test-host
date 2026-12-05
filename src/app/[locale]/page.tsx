@@ -50,8 +50,8 @@ export default async function HomePage() {
       {easy.rows.length > 0 && (
         <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
           <Reveal className="mt-6 flex flex-wrap items-baseline justify-between gap-2 pb-4">
-            <h2 className="text-[22px] font-semibold leading-[30px] text-ink">{goodT('title')}</h2>
-            <p className="max-w-lg text-sm text-ink/60">{goodT('subtitle')}</p>
+            <h2 className="text-[22px] font-semibold leading-8 text-ink">{goodT('title')}</h2>
+            <p className="max-w-lg text-sm text-ink/65">{goodT('subtitle')}</p>
           </Reveal>
 
           <ResultsGrid preset="ledger" className="mt-8">
@@ -67,10 +67,10 @@ export default async function HomePage() {
           <Reveal className="mt-6">
             <Link
               href="/browse?buildable=easy"
-              className="inline-flex items-center gap-2 rounded-[3px] text-sm text-signal underline underline-offset-2 ring-focus"
+              className="inline-flex items-center gap-2 rounded text-sm text-signal underline underline-offset-2 ring-focus"
             >
               {goodT('cta')}
-              <span aria-hidden>â†’</span>
+              <span aria-hidden>→</span>
             </Link>
           </Reveal>
         </section>
@@ -78,8 +78,8 @@ export default async function HomePage() {
 
       <section id="domains" className="mx-auto max-w-6xl scroll-mt-20 px-4 pb-16 sm:px-6">
         <Reveal className="mt-6 flex flex-wrap items-baseline justify-between gap-2 pb-4">
-          <h2 className="text-[22px] font-semibold leading-[30px] text-ink">{t('title')}</h2>
-          <p className="text-sm text-ink/60">{t('subtitle')}</p>
+          <h2 className="text-[22px] font-semibold leading-8 text-ink">{t('title')}</h2>
+          <p className="text-sm text-ink/65">{t('subtitle')}</p>
         </Reveal>
 
         <ResultsGrid preset="domains" className="mt-8">
@@ -91,10 +91,10 @@ export default async function HomePage() {
         {recent.length > 0 && (
           <div className="mt-16">
             <Reveal className="flex flex-wrap items-baseline justify-between gap-2 pb-4" delay={80}>
-              <h2 className="text-[22px] font-semibold leading-[30px] text-ink">
+              <h2 className="text-[22px] font-semibold leading-8 text-ink">
                 {browseT('title')}
               </h2>
-              <p className="text-sm text-ink/60">{browseT('subtitle')}</p>
+              <p className="text-sm text-ink/65">{browseT('subtitle')}</p>
             </Reveal>
 
             <ResultsGrid preset="ledger" className="mt-8">
@@ -106,10 +106,10 @@ export default async function HomePage() {
             <Reveal className="mt-6">
               <Link
                 href="/browse"
-                className="inline-flex items-center gap-2 rounded-[3px] text-sm text-signal underline underline-offset-2 ring-focus"
+                className="inline-flex items-center gap-2 rounded text-sm text-signal underline underline-offset-2 ring-focus"
               >
                 {browseT('title')}
-                <span aria-hidden>â†’</span>
+                <span aria-hidden>→</span>
               </Link>
             </Reveal>
           </div>
@@ -132,12 +132,12 @@ export default async function HomePage() {
                 {card.title}
                 <span
                   aria-hidden
-                  className="flip-rtl font-mono text-ink/35 transition-colors group-hover:text-ink/70"
+                  className="flip-rtl font-mono text-ink/45 transition-colors group-hover:text-ink/65"
                 >
-                  â†’
+                  →
                 </span>
               </span>
-              <span className="mt-1 line-clamp-2 block text-xs leading-5 text-ink/55">
+              <span className="mt-1 line-clamp-2 block text-xs leading-5 text-ink/65">
                 {card.text}
               </span>
             </Link>

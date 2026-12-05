@@ -32,13 +32,13 @@ export function GridHeader({
     <div role="grid" dir={dir} className={className}>
       <div
         role="row"
-        className={`grid-guard hidden bg-paper/80 px-1 py-2 backdrop-blur-sm shadow-[0_1px_0_0_var(--line)] lg:sticky lg:top-14 lg:z-20 lg:grid ${gridClass('ledger', viewport)}`}
+        className={`grid-guard hidden bg-paper px-1 py-2  shadow-[0_1px_0_0_var(--line)] lg:sticky lg:top-14 lg:z-20 lg:grid ${gridClass('ledger', viewport)}`}
       >
         {columns.map((column) => (
           <div
             key={column.key}
             role="columnheader"
-            className={`grid-guard px-1 py-1 text-[11px] font-medium uppercase tracking-wider text-ink/50 ${column.className ?? ''}`}
+            className={`grid-guard px-1 py-1 text-[11px] font-medium text-ink/45 ${column.className ?? ''}`}
           >
             {column.label}
           </div>

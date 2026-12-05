@@ -22,7 +22,7 @@ export function StatsStrip({
     >
       {items.map((item, i) => (
         <div key={`${i}-${item.label}`} role="listitem">
-          <p className="text-sm leading-5 text-ink/55">{item.label}</p>
+          <p className="text-sm leading-5 text-ink/65">{item.label}</p>
           <p
             dir="ltr"
             className={`mt-1 font-mono text-2xl leading-8 tabular-nums ${

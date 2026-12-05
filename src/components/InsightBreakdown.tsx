@@ -33,7 +33,7 @@ export function InsightBreakdown({
               {row.count}
             </span>
           </span>
-          <span className="truncate text-sm leading-5 text-ink/80">{row.name}</span>
+          <span className="truncate text-sm leading-5 text-ink/65">{row.name}</span>
           <span aria-hidden className="h-px w-full bg-line">
             <span
               data-breakdown-bar

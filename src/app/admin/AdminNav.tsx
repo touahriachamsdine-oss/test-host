@@ -98,7 +98,7 @@ function AdminNavInner({
               className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
                 isActive(item.href)
                   ? 'bg-signal text-on-signal'
-                  : 'text-ink/85 hover:bg-line/60 hover:text-white'
+                  : 'text-ink/65 hover:bg-line/60 hover:text-white'
               }`}
             >
               <item.icon size={18} aria-hidden />
@@ -123,7 +123,7 @@ function AdminNavInner({
         <div className="mt-3 flex items-center gap-2">
           <Link
             href="/"
-            className="flex flex-1 items-center justify-center gap-2 rounded-lg border border-line px-3 py-2 text-xs font-medium text-ink/85 hover:bg-line/60"
+            className="flex flex-1 items-center justify-center gap-2 rounded-lg border border-line px-3 py-2 text-xs font-medium text-ink/65 hover:bg-line/60"
           >
             <Globe size={14} aria-hidden />
             {t('nav.publicSite')}

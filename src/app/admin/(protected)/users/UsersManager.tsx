@@ -121,7 +121,7 @@ function UsersManagerInner() {
       )}
 
       <form onSubmit={createUser} className="mt-6 admin-card space-y-4">
-        <h2 className="text-sm font-semibold uppercase tracking-wider text-ink/85">
+        <h2 className="text-sm font-semibold text-ink/65">
           {t('users.inviteTitle')}
         </h2>
         <div className="grid gap-4 md:grid-cols-2">
@@ -168,7 +168,7 @@ function UsersManagerInner() {
         <div className="mt-6 admin-card">
           <table className="w-full text-sm">
             <thead>
-              <tr className="text-left text-xs uppercase tracking-wider text-muted/70">
+              <tr className="text-left text-xs text-muted/70">
                 <th className="pb-2">{t('users.colName')}</th>
                 <th className="pb-2">{t('users.colEmail')}</th>
                 <th className="pb-2">{t('users.colRole')}</th>
@@ -177,14 +177,14 @@ function UsersManagerInner() {
             </thead>
             <tbody>
               {users.map((u) => (
-                <tr key={u.id} className="border-t border-line text-ink/85">
+                <tr key={u.id} className="border-t border-line text-ink/65">
                   <td className="py-2.5 font-medium text-white">{u.name}</td>
                   <td className="py-2.5">{u.email}</td>
                   <td className="py-2.5">
                     <select
                       value={u.role}
                       onChange={(e) => changeRole(u, e.target.value as AdminUserRow['role'], e.target.value === 'team' ? u.teamDomain : null)}
-                      className="rounded-md border border-line bg-paper px-2 py-1 text-xs text-ink"
+                      className="rounded-lg border border-line bg-paper px-2 py-1 text-xs text-ink"
                     >
                       <option value="team">{roleLabel('team')}</option>
                       <option value="reviewer">{roleLabel('reviewer')}</option>
@@ -196,7 +196,7 @@ function UsersManagerInner() {
                       <select
                         value={u.teamDomain ?? ''}
                         onChange={(e) => changeRole(u, 'team', e.target.value)}
-                        className="rounded-md border border-line bg-paper px-2 py-1 text-xs text-ink"
+                        className="rounded-lg border border-line bg-paper px-2 py-1 text-xs text-ink"
                       >
                         {DOMAINS.map((d) => (
                           <option key={d.slug} value={d.slug}>{d.slug}</option>

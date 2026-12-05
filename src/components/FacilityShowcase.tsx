@@ -22,8 +22,8 @@ export async function FacilityShowcase() {
   return (
     <section aria-label={t('title')} className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="text-[22px] font-medium leading-[30px] text-ink">{t('title')}</h2>
-        <p className="max-w-md text-sm text-ink/55">{t('subtitle')}</p>
+        <h2 className="text-[22px] font-medium leading-8 text-ink">{t('title')}</h2>
+        <p className="max-w-md text-sm text-ink/65">{t('subtitle')}</p>
       </div>
 
       <div className="mt-6 divide-y divide-line border-y border-line">
@@ -41,12 +41,12 @@ export async function FacilityShowcase() {
                 {facility.code}
               </span>
               <h3 className="flex items-center gap-2 text-sm font-medium leading-5 text-ink">
-                <Icon size={16} strokeWidth={1.5} className="text-ink/40" aria-hidden />
+                <Icon size={16} strokeWidth={1.5} className="text-ink/45" aria-hidden />
                 {names(facility.slug)}
               </h3>
               <div className="sm:col-start-3">
                 <p className="text-xs leading-5 text-ink/45">{taglines(facility.slug)}</p>
-                <p className="mt-1 text-[13px] leading-[19px] text-ink/60">
+                <p className="mt-1 text-[13px] leading-5 text-ink/65">
                   {descriptions(facility.slug)}
                 </p>
               </div>

@@ -38,17 +38,15 @@ export async function Hero({
       ? 'bg-signal text-on-signal'
       : feature?.priority === 'B'
         ? 'bg-flag-gold text-paper'
-        : 'border border-line bg-surface text-ink/70';
+        : 'border border-line bg-surface text-ink/65';
 
   return (
     <section className="mx-auto max-w-6xl px-4 pt-10 sm:px-6 sm:pt-14">
-      <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+      <div className={`grid items-center gap-10 ${feature ? 'lg:grid-cols-[1.05fr_0.95fr] lg:gap-16' : ''}`}>
         <div>
-          <AnimatedContent distance={12} duration={0.45} ease="power3.out" initialOpacity={0} once trigger="mount">
-            <p dir="ltr" className="font-mono text-xs leading-5 text-ink/45">
-              {t('publication')}
-            </p>
-          </AnimatedContent>
+          <p dir="ltr" className="font-mono text-xs leading-5 text-ink/45">
+            {t('publication')}
+          </p>
           <h1 className="mt-5 max-w-2xl text-[34px] font-medium leading-[1.12] tracking-[-0.02em] text-ink sm:text-[44px]">
             <BlurText
               as="span"
@@ -75,9 +73,7 @@ export async function Hero({
               />
             </span>
           </h1>
-          <AnimatedContent distance={16} duration={0.5} delay={0.15} ease="power3.out" initialOpacity={0} once trigger="mount">
-            <p className="mt-4 max-w-xl text-base leading-7 text-ink/65">{t('subtitle')}</p>
-          </AnimatedContent>
+          <p className="mt-4 max-w-xl text-base leading-7 text-ink/65">{t('subtitle')}</p>
 
           <form action={browsePath} method="get" className="mt-8 max-w-xl">
             <div className="flex flex-col gap-2 sm:flex-row">
@@ -85,7 +81,7 @@ export async function Hero({
                 <Search
                   size={16}
                   strokeWidth={1.5}
-                  className="absolute start-3 top-1/2 -translate-y-1/2 text-ink/40"
+                  className="absolute start-3 top-1/2 -translate-y-1/2 text-ink/45"
                   aria-hidden
                 />
                 <input
@@ -93,7 +89,7 @@ export async function Hero({
                   name="q"
                   placeholder={t('searchPlaceholder')}
                   aria-label={t('searchPlaceholder')}
-                  className="h-11 w-full rounded-lg field-glass ps-9 pe-3 text-sm text-ink placeholder:text-ink/40"
+                  className="h-11 w-full rounded-lg field-glass ps-9 pe-3 text-sm text-ink placeholder:text-ink/45"
                 />
               </label>
               <button
@@ -107,7 +103,7 @@ export async function Hero({
 
           <Link
             href="/browse"
-            className="mt-3 inline-flex items-center gap-1 text-sm text-ink/55 underline-offset-4 hover:text-ink hover:underline"
+            className="mt-3 inline-flex items-center gap-1 text-sm text-ink/65 underline-offset-4 hover:text-ink hover:underline"
           >
             {t('browseAll')}
             <span aria-hidden className="flip-rtl">
@@ -122,13 +118,13 @@ export async function Hero({
             <div className="flex items-center justify-between gap-3">
               <span
                 dir="ltr"
-                className="rounded-[4px] border border-line px-2 py-1 font-mono text-[11px] leading-4 tabular-nums text-ink/70"
+                className="rounded border border-line px-2 py-1 font-mono text-[11px] leading-4 tabular-nums text-ink/65"
               >
                 {referenceCode(feature.domain, feature.refNo)}
               </span>
               <Link
                 href="/policy"
-                className="ring-focus inline-flex items-center gap-2 rounded-[2px] text-xs text-ink/45 transition-colors duration-[var(--dur-base)] ease-[var(--ease-standard)] hover:text-ink"
+                className="ring-focus inline-flex items-center gap-2 rounded text-xs text-ink/45 transition-colors duration-[var(--dur-base)] ease-[var(--ease-standard)] hover:text-ink"
               >
                 <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-accent" />
                 {cardT('verifiedBadge')}
@@ -143,21 +139,21 @@ export async function Hero({
 
             <dl className="mt-5 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 border-t border-line pt-4 text-xs">
               <dt className="text-ink/45">{detailT('technologyLabel')}</dt>
-              <dd className="text-ink/75">{feature.technology}</dd>
+              <dd className="text-ink/65">{feature.technology}</dd>
               {location ? (
                 <>
                   <dt className="text-ink/45">{detailT('locationLabel')}</dt>
-                  <dd className="text-ink/75">{location}</dd>
+                  <dd className="text-ink/65">{location}</dd>
                 </>
               ) : null}
               <dt className="text-ink/45">{detailT('yearLabel')}</dt>
-              <dd className="font-mono tabular-nums text-ink/75">{feature.yearFounded}</dd>
+              <dd className="font-mono tabular-nums text-ink/65">{feature.yearFounded}</dd>
             </dl>
 
             <div className="mt-5 flex items-center justify-between gap-3 border-t border-line pt-4">
-              <span className="inline-flex items-center gap-2 font-mono text-[11px] leading-4 text-ink/40">
+              <span className="inline-flex items-center gap-2 font-mono text-[11px] leading-4 text-ink/45">
                 <span
-                  className={`inline-flex h-4 w-4 items-center justify-center rounded-[3px] text-[9px] font-medium ${priorityClass}`}
+                  className={`inline-flex h-4 w-4 items-center justify-center rounded text-[9px] font-medium ${priorityClass}`}
                 >
                   {feature.priority}
                 </span>
@@ -165,7 +161,7 @@ export async function Hero({
               </span>
               <Link
                 href={`/startup/${feature.id}`}
-                className="inline-flex items-center gap-1 text-sm text-ink/60 hover:text-ink"
+                className="inline-flex items-center gap-1 text-sm text-ink/65 hover:text-ink"
               >
                 {cardT('viewDetails')}
                 <span aria-hidden className="flip-rtl">

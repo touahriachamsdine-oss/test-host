@@ -16,10 +16,10 @@ function PanelShell({ children, wide = false }: { children: React.ReactNode; wid
 }
 
 function fieldClass() {
-  return 'mt-1 w-full rounded-[6px] field-glass ring-focus ps-3 pe-3 py-2.5 text-base text-ink transition-[border-color,box-shadow] duration-[var(--dur-base)] ease-[var(--ease-standard)] placeholder:text-ink/40';
+  return 'mt-1 w-full rounded-lg field-glass ring-focus ps-3 pe-3 py-2.5 text-base text-ink transition-[border-color,box-shadow] duration-[var(--dur-base)] ease-[var(--ease-standard)] placeholder:text-ink/45';
 }
 
-const labelClass = 'text-sm font-medium text-ink/80';
+const labelClass = 'text-sm font-medium text-ink/65';
 
 export function LoginForm({ callbackUrl = '/' }: { callbackUrl?: string }) {
   const t = useTranslations('Auth');
@@ -58,15 +58,15 @@ export function LoginForm({ callbackUrl = '/' }: { callbackUrl?: string }) {
         </span>
         <div className="min-w-0">
           <span className="sr-only">{t('signInAccountAlt')}</span>
-          <h1 className="text-xl font-semibold leading-7 tracking-tight text-ink">
+          <h1 className="text-xl font-semibold leading-7  text-ink">
             {t('loginTitle')}
           </h1>
-          <p className="mt-0.5 text-sm leading-5 text-ink/60">{t('loginSubtitle')}</p>
+          <p className="mt-0.5 text-sm leading-5 text-ink/65">{t('loginSubtitle')}</p>
         </div>
       </div>
 
       {error && (
-        <p role="alert" className="mb-4 rounded-[6px] border border-flag-gold/40 bg-flag-gold/10 px-3 py-2.5 text-sm text-ink">
+        <p role="alert" className="mb-4 rounded-lg border border-flag-gold/40 bg-flag-gold/10 px-3 py-2.5 text-sm text-ink">
           {error}
         </p>
       )}
@@ -97,13 +97,13 @@ export function LoginForm({ callbackUrl = '/' }: { callbackUrl?: string }) {
         <button
           type="submit"
           disabled={submitting}
-          className="h-11 w-full rounded-[6px] bg-signal text-sm font-medium text-paper ring-focus transition-[background-color,transform] duration-[var(--dur-base)] ease-[var(--ease-standard)] hover:bg-signal/90 active:scale-[0.99] motion-reduce:active:scale-100 disabled:cursor-not-allowed disabled:opacity-60"
+          className="h-11 w-full rounded-lg bg-signal text-sm font-medium text-paper ring-focus transition-[background-color,transform] duration-[var(--dur-base)] ease-[var(--ease-standard)] hover:bg-signal/90 active:scale-[0.99] motion-reduce:active:scale-100 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {submitting ? t('submitting') : t('submit')}
         </button>
       </form>
 
-      <p className="mt-5 text-center text-sm text-ink/60">
+      <p className="mt-5 text-center text-sm text-ink/65">
         {t('noAccount')}{' '}
         <Link
           href="/register"
@@ -214,17 +214,17 @@ export function RegisterForm({ callbackUrl = '/saved' }: { callbackUrl?: string 
         </span>
         <div className="min-w-0">
           <span className="sr-only">{t('signInAccountAlt')}</span>
-          <h1 className="text-xl font-semibold leading-7 tracking-tight text-ink">
+          <h1 className="text-xl font-semibold leading-7  text-ink">
             {t('createAccountLong')}
           </h1>
-          <p className="mt-0.5 text-sm leading-5 text-ink/60">{t('registerSubtitle')}</p>
+          <p className="mt-0.5 text-sm leading-5 text-ink/65">{t('registerSubtitle')}</p>
         </div>
       </div>
 
       {error && (
         <p
           role="alert"
-          className="mb-4 rounded-[6px] border border-flag-gold/40 bg-flag-gold/10 px-3 py-2.5 text-sm text-ink"
+          className="mb-4 rounded-lg border border-flag-gold/40 bg-flag-gold/10 px-3 py-2.5 text-sm text-ink"
         >
           {error}
           {emailTaken && (
@@ -274,11 +274,11 @@ export function RegisterForm({ callbackUrl = '/saved' }: { callbackUrl?: string 
             onChange={(e) => setPassword(e.target.value)}
             className={fieldClass()}
           />
-          <span className="mt-1 block text-xs leading-4 text-ink/50">{t('passwordHint')}</span>
+          <span className="mt-1 block text-xs leading-4 text-ink/45">{t('passwordHint')}</span>
         </label>
 
-        <fieldset className="rounded-[8px] border border-line/50 p-3">
-          <legend className="px-1 text-xs font-medium uppercase tracking-wide text-ink/50">
+        <fieldset className="rounded-lg border border-line/50 p-3">
+          <legend className="px-1 text-xs font-medium text-ink/45">
             {t('roleLabel')}
           </legend>
           <div className="mt-1 grid grid-cols-2 gap-2">
@@ -290,10 +290,10 @@ export function RegisterForm({ callbackUrl = '/saved' }: { callbackUrl?: string 
                   type="button"
                   aria-pressed={active}
                   onClick={() => setRoleType(role)}
-                  className={`flex items-center justify-center gap-2 rounded-[6px] border px-3 py-2 text-sm transition-colors duration-[var(--dur-base)] ease-[var(--ease-standard)] ${
+                  className={`flex items-center justify-center gap-2 rounded-lg border px-3 py-2 text-sm transition-colors duration-[var(--dur-base)] ease-[var(--ease-standard)] ${
                     active
                       ? 'border-signal bg-signal/10 font-medium text-ink'
-                      : 'border-line/60 text-ink/60 hover:text-ink'
+                      : 'border-line/60 text-ink/65 hover:text-ink'
                   }`}
                 >
                   {role === 'student' ? (
@@ -391,13 +391,13 @@ export function RegisterForm({ callbackUrl = '/saved' }: { callbackUrl?: string 
         <button
           type="submit"
           disabled={submitting}
-          className="h-11 w-full rounded-[6px] bg-signal text-sm font-medium text-paper ring-focus transition-[background-color,transform] duration-[var(--dur-base)] ease-[var(--ease-standard)] hover:bg-signal/90 active:scale-[0.99] motion-reduce:active:scale-100 disabled:cursor-not-allowed disabled:opacity-60"
+          className="h-11 w-full rounded-lg bg-signal text-sm font-medium text-paper ring-focus transition-[background-color,transform] duration-[var(--dur-base)] ease-[var(--ease-standard)] hover:bg-signal/90 active:scale-[0.99] motion-reduce:active:scale-100 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {submitting ? t('submitting') : t('createAccount')}
         </button>
       </form>
 
-      <p className="mt-5 text-center text-sm text-ink/60">
+      <p className="mt-5 text-center text-sm text-ink/65">
         {t('haveAccount')}{' '}
         <Link
           href="/login"

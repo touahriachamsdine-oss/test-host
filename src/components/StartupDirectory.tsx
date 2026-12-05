@@ -34,8 +34,8 @@ function buildQuery(params: DirectoryParams, page?: number): string {
 }
 
 const control =
-  'ring-focus w-full rounded-[6px] field-glass px-2.5 py-1.5 text-sm text-ink placeholder:text-ink/40 transition-[border-color,box-shadow] duration-[var(--dur-base)] ease-[var(--ease-standard)]';
-const label = 'text-xs font-medium text-ink/60';
+  'ring-focus w-full rounded-lg field-glass px-2.5 py-1.5 text-sm text-ink placeholder:text-ink/45 transition-[border-color,box-shadow] duration-[var(--dur-base)] ease-[var(--ease-standard)]';
+const label = 'text-xs font-medium text-ink/65';
 
 export async function StartupDirectory({
   startups,
@@ -68,7 +68,7 @@ export async function StartupDirectory({
 
   return (
     <div className="mt-6">
-      <form action={basePath} method="get" className="rounded-[10px] border border-line/50 p-3 sm:p-4">
+      <form action={basePath} method="get" className="rounded-xl border border-line/50 p-3 sm:p-4">
         {lockedDomain && <input type="hidden" name="domain" value={params.domain} />}
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <div className="sm:col-span-2">
@@ -176,27 +176,27 @@ export async function StartupDirectory({
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <button
             type="submit"
-            className="ring-focus rounded-[3px] border border-signal bg-signal px-3 py-1.5 text-sm font-medium text-paper transition-transform duration-[var(--dur-base)] ease-[var(--ease-standard)] active:scale-[0.99] motion-reduce:active:scale-100"
+            className="ring-focus rounded border border-signal bg-signal px-3 py-1.5 text-sm font-medium text-paper transition-transform duration-[var(--dur-base)] ease-[var(--ease-standard)] active:scale-[0.99] motion-reduce:active:scale-100"
           >
             {t('searchButton')}
           </button>
           <Link
             href={basePath}
-            className="ring-focus rounded-[3px] px-2 py-1.5 text-sm text-ink/60 underline underline-offset-2 hover:text-ink"
+            className="ring-focus rounded px-2 py-1.5 text-sm text-ink/65 underline underline-offset-2 hover:text-ink"
           >
             {t('clear')}
           </Link>
 
           <label
             htmlFor="dir-sort"
-            className="ms-auto flex items-center gap-2 text-xs font-medium text-ink/60"
+            className="ms-auto flex items-center gap-2 text-xs font-medium text-ink/65"
           >
             {sortT('label')}
             <select
               id="dir-sort"
               name="sort"
               defaultValue={params.sort || 'default'}
-              className="ring-focus rounded-[6px] field-glass px-2 py-1 text-xs text-ink"
+              className="ring-focus rounded-lg field-glass px-2 py-1 text-xs text-ink"
             >
               <option value="default">{sortT('default')}</option>
               <option value="newest">{sortT('newest')}</option>
@@ -208,14 +208,14 @@ export async function StartupDirectory({
         </div>
       </form>
 
-      <p className="mt-6 font-mono text-xs uppercase tracking-wide text-ink/50">
+      <p className="mt-6 font-mono text-xs text-ink/45">
         {t('results', { count: total })}
       </p>
 
       {startups.length === 0 ? (
-        <div className="mt-6 rounded-[10px] border border-line/50 p-8 text-center">
+        <div className="mt-6 rounded-xl border border-line/50 p-8 text-center">
           <p className="text-base font-medium text-ink">{t('emptyTitle')}</p>
-          <p className="mt-1 text-sm text-ink/60">{t('emptyText')}</p>
+          <p className="mt-1 text-sm text-ink/65">{t('emptyText')}</p>
         </div>
       ) : (
         <ResultsGrid preset="directory" className="mt-4">
@@ -230,29 +230,29 @@ export async function StartupDirectory({
           {page > 1 ? (
             <Link
               href={`${basePath}${buildQuery(params, page - 1)}`}
-              className="ring-focus rounded-[3px] border border-line/60 px-3 py-1.5 text-sm text-ink/70 hover:text-ink"
+              className="ring-focus rounded border border-line/60 px-3 py-1.5 text-sm text-ink/65 hover:text-ink"
             >
               <span aria-hidden>←</span> {t('previous')}
             </Link>
           ) : (
-            <span aria-hidden className="px-3 py-1.5 text-sm text-ink/25">
+            <span aria-hidden className="px-3 py-1.5 text-sm text-ink/45">
               <span aria-hidden>←</span> {t('previous')}
             </span>
           )}
 
-          <span dir="ltr" className="font-mono text-xs tabular-nums text-ink/50">
+          <span dir="ltr" className="font-mono text-xs tabular-nums text-ink/45">
             {t('page', { page, total: pageCount })}
           </span>
 
           {page < pageCount ? (
             <Link
               href={`${basePath}${buildQuery(params, page + 1)}`}
-              className="ring-focus rounded-[3px] border border-line/60 px-3 py-1.5 text-sm text-ink/70 hover:text-ink"
+              className="ring-focus rounded border border-line/60 px-3 py-1.5 text-sm text-ink/65 hover:text-ink"
             >
               {t('next')} <span aria-hidden>→</span>
             </Link>
           ) : (
-            <span aria-hidden className="px-3 py-1.5 text-sm text-ink/25">
+            <span aria-hidden className="px-3 py-1.5 text-sm text-ink/45">
               {t('next')} <span aria-hidden>→</span>
             </span>
           )}

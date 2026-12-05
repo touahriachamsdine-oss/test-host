@@ -76,7 +76,7 @@ function DomainManagerInner({ domains }: { domains: DomainRow[] }) {
       )}
       <table className="w-full text-sm">
         <thead>
-          <tr className="text-left text-xs uppercase tracking-wider text-muted/70">
+          <tr className="text-left text-xs text-muted/70">
             <th className="px-4 py-3">{t('domains.colDomain')}</th>
             <th className="px-4 py-3">{t('domains.colArabic')}</th>
             <th className="px-4 py-3">{t('domains.colStartups')}</th>
@@ -90,10 +90,10 @@ function DomainManagerInner({ domains }: { domains: DomainRow[] }) {
                 <p className="font-medium text-ink">{row.labelEn}</p>
                 <p className="font-mono text-xs text-muted/70">{row.slug}</p>
               </td>
-              <td className="px-4 py-3 align-top text-ink/85" dir="rtl" lang="ar">
+              <td className="px-4 py-3 align-top text-ink/65" dir="rtl" lang="ar">
                 {row.labelAr}
               </td>
-              <td className="px-4 py-3 align-top text-ink/85">{row.startupCount}</td>
+              <td className="px-4 py-3 align-top text-ink/65">{row.startupCount}</td>
               <td className="px-4 py-3 align-top">
                 <div className="flex flex-wrap items-center gap-2">
                   <select
@@ -101,7 +101,7 @@ function DomainManagerInner({ domains }: { domains: DomainRow[] }) {
                     onChange={(e) =>
                       patch(row, 'validationStatus', e.target.value as DomainRow['validationStatus'])
                     }
-                    className="rounded-md border border-line bg-paper px-2 py-1 text-xs text-ink"
+                    className="rounded-lg border border-line bg-paper px-2 py-1 text-xs text-ink"
                   >
                     {(Object.keys(STATUS_KEYS) as DomainRow['validationStatus'][]).map((s) => (
                     <option key={s} value={s}>
@@ -112,7 +112,7 @@ function DomainManagerInner({ domains }: { domains: DomainRow[] }) {
                   <select
                     value={row.priorityTier ?? ''}
                     onChange={(e) => patch(row, 'priorityTier', e.target.value === '' ? null : (e.target.value as 'A' | 'B' | 'C'))}
-                    className="rounded-md border border-line bg-paper px-2 py-1 text-xs text-ink"
+                    className="rounded-lg border border-line bg-paper px-2 py-1 text-xs text-ink"
                   >
                     <option value="">{t('domains.noTier')}</option>
                     <option value="A">A</option>

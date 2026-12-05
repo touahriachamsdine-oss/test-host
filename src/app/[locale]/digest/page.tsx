@@ -39,13 +39,13 @@ export default async function DigestPage({ params }: { params: Promise<{ locale:
         <Mail size={18} aria-hidden />
       </span>
       <h1 className="mt-4 text-2xl font-semibold tracking-tight text-ink">{t('title')}</h1>
-      <p className="mt-2 max-w-2xl text-sm leading-6 text-ink/60">{t('subtitle')}</p>
+      <p className="mt-2 max-w-2xl text-sm leading-6 text-ink/65">{t('subtitle')}</p>
 
       <div className="mt-6 rounded-xl border border-line/60 bg-surface/30 px-4 py-3 text-sm">
         {profile.digestOptIn ? (
-          <p className="text-ink/70">{t('optInOn')}</p>
+          <p className="text-ink/65">{t('optInOn')}</p>
         ) : (
-          <p className="flex flex-wrap items-center gap-2 text-ink/70">
+          <p className="flex flex-wrap items-center gap-2 text-ink/65">
             {t('optInOff')}
             <Link href="/profile" className="font-medium text-signal underline underline-offset-2">
               {t('turnOn')}
@@ -57,7 +57,7 @@ export default async function DigestPage({ params }: { params: Promise<{ locale:
       <div className="mt-10">
         <h2 className="text-sm font-medium text-ink">{t('projectsTitle')}</h2>
         {preview.projects.length === 0 ? (
-          <p className="mt-3 rounded-xl border border-line/50 px-4 py-5 text-sm text-ink/55">
+          <p className="mt-3 rounded-xl border border-line/50 px-4 py-5 text-sm text-ink/65">
             {t('projectsEmpty')}
           </p>
         ) : (
@@ -90,10 +90,10 @@ export default async function DigestPage({ params }: { params: Promise<{ locale:
               >
                 {project.name}
               </Link>
-              <p className="mt-1 line-clamp-2 text-xs leading-5 text-ink/55">
+              <p className="mt-1 line-clamp-2 text-xs leading-5 text-ink/65">
                 {project.shortDescription}
               </p>
-              <p className="mt-1 text-[11px] uppercase tracking-wide text-ink/40">
+              <p className="mt-1 text-[11px] text-ink/45">
                 {domainName(project.domain)} · {project.country}
               </p>
             </li>

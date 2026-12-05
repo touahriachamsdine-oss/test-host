@@ -51,7 +51,7 @@ export default async function AdminReportsPage({
             className={
               value === status
                 ? 'rounded-full border border-accent/60 bg-accent/15 px-3 py-1 text-xs font-medium text-accent-soft'
-                : 'rounded-full border border-line px-3 py-1 text-xs text-ink/85 hover:border-line'
+                : 'rounded-full border border-line px-3 py-1 text-xs text-ink/65 hover:border-line'
             }
           >
             {t(`reportsPage.filter_${value}`)}
@@ -66,7 +66,7 @@ export default async function AdminReportsPage({
       ) : (
         <div className="mt-6 overflow-x-auto rounded-lg border border-line">
           <table className="w-full min-w-[900px] text-sm">
-            <thead className="bg-surface/80 text-xs uppercase tracking-wide text-muted">
+            <thead className="bg-surface/80 text-xs text-muted">
               <tr>
                 <th className="px-4 py-3 text-start">{t('reportsPage.colDate')}</th>
                 <th className="px-4 py-3 text-start">{t('reportsPage.colProject')}</th>
@@ -91,10 +91,10 @@ export default async function AdminReportsPage({
                     </Link>
                     <span className="mt-0.5 block text-xs text-muted/70">{report.startupId}</span>
                   </td>
-                  <td className="whitespace-nowrap px-4 py-3 text-ink/85">
+                  <td className="whitespace-nowrap px-4 py-3 text-ink/65">
                     {t(`reportsPage.${REASON_KEY[report.reason] ?? 'reasonOther'}`)}
                   </td>
-                  <td className="max-w-xs px-4 py-3 text-ink/85">{report.note ?? '—'}</td>
+                  <td className="max-w-xs px-4 py-3 text-ink/65">{report.note ?? '—'}</td>
                   <td className="px-4 py-3 text-xs text-muted">
                     {report.reporterName ?? t('reportsPage.anonymous')}
                     {report.reporterEmail && (

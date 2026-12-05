@@ -22,10 +22,10 @@ export async function Footer() {
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
         <div className="max-w-sm">
           <p className="flex items-baseline gap-1.5">
-            <span className="text-base font-medium tracking-tight text-ink">{nav('brand')}</span>
-            <span className="font-mono text-sm font-medium text-ink/50">{nav('brandTag')}</span>
+            <span className="text-base font-medium  text-ink">{nav('brand')}</span>
+            <span className="font-mono text-sm font-medium text-ink/45">{nav('brandTag')}</span>
           </p>
-          <p className="mt-2 text-sm leading-6 text-ink/55">{t('tagline')}</p>
+          <p className="mt-2 text-sm leading-6 text-ink/65">{t('tagline')}</p>
         </div>
 
         <nav aria-label="Footer" className="flex flex-col gap-2 text-sm">
@@ -34,7 +34,7 @@ export async function Footer() {
             <Link
               key={item.href}
               href={item.href}
-              className="ring-focus w-fit rounded-[2px] text-ink/55 transition-colors duration-[var(--dur-fast)] ease-[var(--ease-standard)] hover:text-ink"
+              className="ring-focus w-fit rounded text-ink/65 transition-colors duration-[var(--dur-fast)] ease-[var(--ease-standard)] hover:text-ink"
             >
               {item.label}
             </Link>
@@ -45,7 +45,7 @@ export async function Footer() {
           <span className="text-sm font-medium text-ink">{t('legalTitle')}</span>
           <Link
             href="/policy"
-            className="ring-focus w-fit rounded-[2px] text-ink/55 transition-colors duration-[var(--dur-fast)] ease-[var(--ease-standard)] hover:text-ink"
+            className="ring-focus w-fit rounded text-ink/65 transition-colors duration-[var(--dur-fast)] ease-[var(--ease-standard)] hover:text-ink"
           >
             {t('policy')}
           </Link>
@@ -53,18 +53,18 @@ export async function Footer() {
       </div>
 
       <div className="border-t border-line">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-4 text-xs text-ink/40 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-4 text-xs text-ink/45 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p>
             © {new Date().getFullYear()} {nav('brand')} {nav('brandTag')} — {t('rights')}
           </p>
           <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
             <span>{nav('edition')}</span>
             <span aria-hidden>·</span>
-            <Link href="/data" className="ring-focus rounded-[2px] hover:text-ink">
+            <Link href="/data" className="ring-focus rounded hover:text-ink">
               {dataT('versionLabel')} {DATASET_VERSION}
             </Link>
             <span aria-hidden>·</span>
-            <Link href="/policy" className="ring-focus rounded-[2px] hover:text-ink">
+            <Link href="/policy" className="ring-focus rounded hover:text-ink">
               {dataT('licenseLabel')} {DATASET_LICENSE}
             </Link>
           </p>

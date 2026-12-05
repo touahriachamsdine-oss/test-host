@@ -240,7 +240,7 @@ function TranslationsManagerInner({
                     <button
                       type="button"
                       onClick={() => setOpen(null)}
-                      className="rounded-md border border-line px-2 py-1 text-xs text-ink/85 hover:border-line"
+                      className="rounded-lg border border-line px-2 py-1 text-xs text-ink/65 hover:border-line"
                     >
                       <X size={14} aria-hidden />
                       {t('translations.cancel')}
@@ -248,7 +248,7 @@ function TranslationsManagerInner({
                   </div>
 
                   <div className="mt-3 rounded-lg border border-line bg-paper/60 px-4 py-3 text-xs text-muted">
-                    <p className="mb-1 font-semibold text-ink/85">{t('translations.sourceLabel')}</p>
+                    <p className="mb-1 font-semibold text-ink/65">{t('translations.sourceLabel')}</p>
                     <p><span className="text-muted/70">{t('submit.nameLabel')} </span>{open.startup.name}</p>
                     <p><span className="text-muted/70">{t('submit.countryLabel')} </span>{open.startup.country}</p>
                     <p><span className="text-muted/70">{t('submit.subDomainLabel')} </span>{open.startup.subDomain ?? '—'}</p>

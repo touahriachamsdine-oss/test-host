@@ -44,16 +44,16 @@ export function DifficultyMeter({ score, breakdown, labels }: DifficultyMeterPro
   return (
     <div>
       <div className="flex items-center gap-3">
-        <span className={`rounded-[3px] px-2 py-1 font-mono text-sm font-semibold ${apexTextColors[tier]} ${apexColors[tier]}`}>
+        <span className={`rounded px-2 py-1 font-mono text-sm font-semibold ${apexTextColors[tier]} ${apexColors[tier]}`}>
           {score}/100
         </span>
-        <span className="text-sm font-medium text-ink/70">{labels.tier}</span>
+        <span className="text-sm font-medium text-ink/65">{labels.tier}</span>
       </div>
       {axes.length > 0 && (
         <div className="mt-4 grid max-w-md grid-cols-1 gap-2 sm:grid-cols-2">
           {axes.map(([key, value]) => (
             <div key={key}>
-              <div className="mb-1 flex items-center justify-between text-xs text-ink/60">
+              <div className="mb-1 flex items-center justify-between text-xs text-ink/65">
                 <span>{labels.axes[key]}</span>
                 <span dir="ltr" className="font-mono">{value}%</span>
               </div>

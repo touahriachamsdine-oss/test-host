@@ -67,7 +67,7 @@ export default async function AdminPinsPage() {
       ) : (
         <div className="mt-6 overflow-x-auto rounded-lg border border-line">
           <table className="w-full min-w-[720px] text-sm">
-            <thead className="bg-surface/80 text-xs uppercase tracking-wide text-muted">
+            <thead className="bg-surface/80 text-xs text-muted">
               <tr>
                 <th className="px-4 py-3 text-start font-medium">{t('pinsPage.project')}</th>
                 <th className="px-4 py-3 text-start font-medium">{t('pinsPage.domain')}</th>
@@ -91,7 +91,7 @@ export default async function AdminPinsPage() {
                     {project.domain}
                   </td>
                   <td className="px-4 py-3 text-end font-mono tabular-nums text-white">{project.pins}</td>
-                  <td className="px-4 py-3 text-ink/85">
+                  <td className="px-4 py-3 text-ink/65">
                     <ul className="flex flex-col gap-1">
                       {(byProject.get(project.id) ?? []).map((member, index) => (
                         <li key={`${member.name}-${index}`} className="text-xs">

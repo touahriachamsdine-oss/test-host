@@ -67,7 +67,7 @@ export default async function ComparePage({
   return (
     <section className="mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-6">
       <h1 className="text-2xl font-semibold tracking-tight text-ink">{t('title')}</h1>
-      <p className="mt-2 max-w-2xl text-sm leading-6 text-ink/60">{t('subtitle')}</p>
+      <p className="mt-2 max-w-2xl text-sm leading-6 text-ink/65">{t('subtitle')}</p>
 
       <ComparePicker a={a?.id ?? null} b={b?.id ?? null} />
 
@@ -76,7 +76,7 @@ export default async function ComparePage({
           <table className="w-full min-w-[720px] border-collapse text-sm">
             <thead>
               <tr className="border-b border-line/60 bg-surface/40">
-                <th className="w-40 px-4 py-3 text-start text-xs font-medium uppercase tracking-wide text-ink/45">
+                <th className="w-40 px-4 py-3 text-start text-xs font-medium text-ink/45">
                   {t('fieldColumn')}
                 </th>
                 <th className="px-4 py-3 text-start text-ink">
@@ -94,18 +94,18 @@ export default async function ComparePage({
             <tbody>
               {rows.map((row) => (
                 <tr key={row.label} className="border-b border-line/40 last:border-0 align-top">
-                  <th className="px-4 py-3 text-start text-xs font-medium uppercase tracking-wide text-ink/45">
+                  <th className="px-4 py-3 text-start text-xs font-medium text-ink/45">
                     {row.label}
                   </th>
-                  <td className="px-4 py-3 text-ink/80">{row.a}</td>
-                  <td className="px-4 py-3 text-ink/80">{row.b}</td>
+                  <td className="px-4 py-3 text-ink/65">{row.a}</td>
+                  <td className="px-4 py-3 text-ink/65">{row.b}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
       ) : (
-        <p className="mt-8 max-w-2xl rounded-xl border border-line/50 px-4 py-6 text-sm leading-6 text-ink/55">
+        <p className="mt-8 max-w-2xl rounded-xl border border-line/50 px-4 py-6 text-sm leading-6 text-ink/65">
           {t('emptyHint')}
         </p>
       )}

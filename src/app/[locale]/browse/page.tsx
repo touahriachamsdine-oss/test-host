@@ -85,7 +85,7 @@ export default async function BrowsePage({
         <h1 className="text-[32px] font-semibold leading-10 tracking-tight text-ink">
           {t('title')}
         </h1>
-        <p className="mt-1 text-sm text-ink/60">{t('subtitle')}</p>
+        <p className="mt-1 text-sm text-ink/65">{t('subtitle')}</p>
       </header>
 
       <SavedProvider initialIds={initialIds}>

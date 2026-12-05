@@ -110,7 +110,7 @@ export default async function AdminAnalyticsPage() {
           <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {kpis.map((kpi) => (
               <div key={kpi.label} className="rounded-lg border border-line bg-surface/60 px-4 py-4">
-                <p className="text-xs uppercase tracking-wide text-muted">{kpi.label}</p>
+                <p className="text-xs text-muted">{kpi.label}</p>
                 <p className="mt-2 font-mono text-2xl font-semibold tabular-nums text-white">
                   {nf.format(kpi.value)}
                 </p>
@@ -119,7 +119,7 @@ export default async function AdminAnalyticsPage() {
           </div>
 
           <section className="mt-8 rounded-lg border border-line bg-surface/60 p-4">
-            <h2 className="text-sm font-medium text-ink/85">{t('analyticsPage.viewsByDay')}</h2>
+            <h2 className="text-sm font-medium text-ink/65">{t('analyticsPage.viewsByDay')}</h2>
             <div className="mt-4 flex h-40 items-end gap-1">
               {days.map((day) => (
                 <div key={day.day} className="flex flex-1 flex-col items-center justify-end gap-1">
@@ -139,7 +139,7 @@ export default async function AdminAnalyticsPage() {
 
           <div className="mt-8 grid gap-6 lg:grid-cols-2">
             <section className="rounded-lg border border-line bg-surface/60 p-4">
-              <h2 className="text-sm font-medium text-ink/85">{t('analyticsPage.topProjects')}</h2>
+              <h2 className="text-sm font-medium text-ink/65">{t('analyticsPage.topProjects')}</h2>
               <ul className="mt-3 flex flex-col divide-y divide-line">
                 {projects.map((project) => (
                   <li key={project.id} className="flex items-baseline justify-between gap-3 py-2 text-sm">
@@ -164,7 +164,7 @@ export default async function AdminAnalyticsPage() {
             </section>
 
             <section className="rounded-lg border border-line bg-surface/60 p-4">
-              <h2 className="text-sm font-medium text-ink/85">{t('analyticsPage.topColleges')}</h2>
+              <h2 className="text-sm font-medium text-ink/65">{t('analyticsPage.topColleges')}</h2>
               <ul className="mt-3 flex flex-col divide-y divide-line">
                 {colleges.map((college, index) => (
                   <li
@@ -186,11 +186,11 @@ export default async function AdminAnalyticsPage() {
           </div>
 
           <section className="mt-8 rounded-lg border border-line bg-surface/60 p-4">
-            <h2 className="text-sm font-medium text-ink/85">{t('analyticsPage.languages')}</h2>
+            <h2 className="text-sm font-medium text-ink/65">{t('analyticsPage.languages')}</h2>
             <div className="mt-4 flex flex-col gap-3">
               {languages.map((row) => (
                 <div key={row.locale} className="flex items-center gap-3 text-sm">
-                  <span className="w-20 shrink-0 text-ink/85">{LANGUAGE_NAMES[row.locale] ?? row.locale}</span>
+                  <span className="w-20 shrink-0 text-ink/65">{LANGUAGE_NAMES[row.locale] ?? row.locale}</span>
                   <div className="h-2 flex-1 rounded-full bg-line/60">
                     <div
                       className="h-2 rounded-full bg-accent/70"

@@ -74,7 +74,7 @@ function TeamsManagerInner({
       )}
       <table className="w-full text-sm">
         <thead>
-          <tr className="text-left text-xs uppercase tracking-wider text-muted/70">
+          <tr className="text-left text-xs text-muted/70">
             <th className="px-4 py-3">{t('teams.colCode')}</th>
             <th className="px-4 py-3">{t('teams.colTeamDomain')}</th>
             <th className="px-4 py-3">{t('teams.colMembers')}</th>
@@ -93,8 +93,8 @@ function TeamsManagerInner({
                   <p className="font-medium text-ink">{row.name}</p>
                   <p className="font-mono text-xs text-muted/70">{row.domainSlug}</p>
                 </td>
-                <td className="px-4 py-3 text-ink/85">{row.members}</td>
-                <td className="px-4 py-3 text-ink/85">{row.submissions}</td>
+                <td className="px-4 py-3 text-ink/65">{row.members}</td>
+                <td className="px-4 py-3 text-ink/65">{row.submissions}</td>
                 <td className="px-4 py-3">
                   {canEditQuota ? (
                     <div className="flex items-center gap-2">
@@ -109,7 +109,7 @@ function TeamsManagerInner({
                             )
                           )
                         }
-                        className="w-24 rounded-md border border-line bg-paper px-2 py-1 text-sm text-ink"
+                        className="w-24 rounded-lg border border-line bg-paper px-2 py-1 text-sm text-ink"
                       />
                       <button
                         type="button"
@@ -122,7 +122,7 @@ function TeamsManagerInner({
                       </button>
                     </div>
                   ) : (
-                    <span className="text-ink/85">{row.quota}</span>
+                    <span className="text-ink/65">{row.quota}</span>
                   )}
                 </td>
                 <td className="px-4 py-3">

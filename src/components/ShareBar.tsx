@@ -6,7 +6,7 @@ import { Check, Link2, MessageCircle, Printer, Send } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 
 const item =
-  'ring-focus inline-flex items-center gap-1.5 rounded-full border border-line/60 px-2.5 py-1 text-xs text-ink/70 transition-colors duration-[var(--dur-base)] ease-[var(--ease-standard)] hover:border-ink/40 hover:text-ink';
+  'ring-focus inline-flex items-center gap-1.5 rounded-full border border-line/60 px-2.5 py-1 text-xs text-ink/65 transition-colors duration-[var(--dur-base)] ease-[var(--ease-standard)] hover:border-ink/40 hover:text-ink';
 
 export function ShareBar({
   url,
@@ -35,7 +35,7 @@ export function ShareBar({
 
   return (
     <div className="mt-4 flex flex-wrap items-center gap-2">
-      <span className="text-xs font-medium uppercase tracking-wide text-ink/45">
+      <span className="text-xs font-medium text-ink/45">
         {t('label')}
       </span>
       <a href={whatsapp} target="_blank" rel="noreferrer noopener" className={item}>

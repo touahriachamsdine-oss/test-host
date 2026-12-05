@@ -92,7 +92,7 @@ function ReviewQueueInner() {
   const priorityColor: Record<string, string> = {
     A: 'bg-red-950 text-red-300',
     B: 'bg-flag-gold/15 text-flag-gold',
-    C: 'bg-line/60 text-ink/85'
+    C: 'bg-line/60 text-ink/65'
   };
 
   return (
@@ -108,7 +108,7 @@ function ReviewQueueInner() {
             className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
               filter === s
                 ? 'bg-signal text-on-signal'
-                : 'border border-line bg-surface text-ink/85 hover:bg-line/60'
+                : 'border border-line bg-surface text-ink/65 hover:bg-line/60'
             }`}
           >
             {s === 'pending' ? t('review.filterPending')
@@ -164,12 +164,12 @@ function ReviewQueueInner() {
                     {s.domain} · {s.country} · {s.yearFounded ?? '—'}
                     {s.subDomain ? ` · ${s.subDomain}` : ''}
                   </p>
-                  <p className="mt-3 text-sm leading-relaxed text-ink/85">{s.shortDescription}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-ink/65">{s.shortDescription}</p>
                   <p className="mt-2 text-sm text-muted">
-                    <span className="font-semibold text-ink/85">{t('review.technologyLabel')}</span> {s.technology}
+                    <span className="font-semibold text-ink/65">{t('review.technologyLabel')}</span> {s.technology}
                   </p>
                   <p className="mt-1 text-sm text-muted">
-                    <span className="font-semibold text-ink/85">{t('review.relevanceLabel')}</span> {s.whyRelevant}
+                    <span className="font-semibold text-ink/65">{t('review.relevanceLabel')}</span> {s.whyRelevant}
                   </p>
                   <p className="mt-2 text-xs text-muted/70">
                     {t('review.submittedOn', { date: format.dateTime(new Date(s.createdAt)) })}
@@ -207,7 +207,7 @@ function ReviewQueueInner() {
                     <select
                       value={s.priority}
                       onChange={(e) => patch(s.id, { priority: e.target.value as 'A' | 'B' | 'C' })}
-                      className="rounded-md border border-line bg-paper px-2 py-1 text-sm text-ink"
+                      className="rounded-lg border border-line bg-paper px-2 py-1 text-sm text-ink"
                     >
                       <option value="A">A</option>
                       <option value="B">B</option>

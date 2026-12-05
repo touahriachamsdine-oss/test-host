@@ -101,7 +101,7 @@ export default async function DomainPage({
     <section className="mx-auto grid max-w-6xl grid-guard px-4 pb-16 pt-10 sm:px-6">
       <Link
         href="/browse"
-        className="inline-flex items-center gap-2 rounded-[3px] text-sm text-ink/60 underline underline-offset-2 ring-focus transition-[color,transform] duration-[var(--dur-base)] ease-[var(--ease-standard)] hover:text-ink active:scale-[0.99] motion-reduce:active:scale-100"
+        className="inline-flex items-center gap-2 rounded text-sm text-ink/65 underline underline-offset-2 ring-focus transition-[color,transform] duration-[var(--dur-base)] ease-[var(--ease-standard)] hover:text-ink active:scale-[0.99] motion-reduce:active:scale-100"
       >
         <span aria-hidden>←</span>
         {browseT('title')}
@@ -115,14 +115,14 @@ export default async function DomainPage({
           {names(slug)}
         </h1>
       </header>
-      <p className="mt-1 text-sm text-ink/60">
+      <p className="mt-1 text-sm text-ink/65">
         {browseT('entries', { count: result.total })}
         {meta && (
-          <span className="ms-3 inline-flex items-center gap-2 text-ink/50">
+          <span className="ms-3 inline-flex items-center gap-2 text-ink/45">
             <span>{validationT('label')}: {validationT(meta.validationStatus as never)}</span>
             {meta.priorityTier && tiers[meta.priorityTier] && (
               <span className="inline-flex items-center gap-1.5">
-                <span aria-hidden className={`h-3 w-3 rounded-[3px] border ${tiers[meta.priorityTier]}`} />
+                <span aria-hidden className={`h-3 w-3 rounded border ${tiers[meta.priorityTier]}`} />
                 {validationT('tier')} {meta.priorityTier}
               </span>
             )}

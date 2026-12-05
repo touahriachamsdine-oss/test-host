@@ -51,10 +51,10 @@ export default async function MapPage({
   return (
     <section className="mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-6">
       <h1 className="text-2xl font-semibold tracking-tight text-ink">{t('title')}</h1>
-      <p className="mt-2 max-w-2xl text-sm leading-6 text-ink/60">{t('subtitle')}</p>
+      <p className="mt-2 max-w-2xl text-sm leading-6 text-ink/65">{t('subtitle')}</p>
 
       <form method="get" className="mt-6 flex flex-wrap items-end gap-3">
-        <label className="text-xs font-medium uppercase tracking-wide text-ink/50">
+        <label className="text-xs font-medium text-ink/45">
           {t('countryLabel')}
           <select
             name="country"
@@ -70,7 +70,7 @@ export default async function MapPage({
           </select>
         </label>
 
-        <label className="text-xs font-medium uppercase tracking-wide text-ink/50">
+        <label className="text-xs font-medium text-ink/45">
           {t('cityLabel')}
           <select
             name="city"
@@ -88,7 +88,7 @@ export default async function MapPage({
 
         <button
           type="submit"
-          className="ring-focus rounded-[3px] bg-signal px-4 py-2 text-sm font-medium text-paper"
+          className="ring-focus rounded bg-signal px-4 py-2 text-sm font-medium text-paper"
         >
           {t('apply')}
         </button>
@@ -121,7 +121,7 @@ export default async function MapPage({
                 >
                   {cluster.city ?? cluster.sampleName}
                 </Link>
-                <span className="shrink-0 text-xs tabular-nums text-ink/50">
+                <span className="shrink-0 text-xs tabular-nums text-ink/45">
                   {t('projectsCount', { count: cluster.count })}
                 </span>
               </li>
@@ -131,7 +131,7 @@ export default async function MapPage({
       )}
 
       {clusters.length === 0 && (
-        <p className="mt-8 rounded-xl border border-line/50 px-4 py-6 text-sm text-ink/55">
+        <p className="mt-8 rounded-xl border border-line/50 px-4 py-6 text-sm text-ink/65">
           {t('empty')}
         </p>
       )}

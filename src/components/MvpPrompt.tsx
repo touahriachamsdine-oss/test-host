@@ -76,7 +76,7 @@ export function MvpPrompt({ startup }: { startup: PublicStartup }) {
         </span>
         <div className="min-w-0">
           <h2 className="text-base font-semibold leading-6 text-ink">{t('title')}</h2>
-          <p className="mt-1 text-sm leading-[22px] text-ink/65">{t('subtitle')}</p>
+          <p className="mt-1 text-sm leading-6 text-ink/65">{t('subtitle')}</p>
         </div>
       </div>
 
@@ -84,7 +84,7 @@ export function MvpPrompt({ startup }: { startup: PublicStartup }) {
         <button
           type="button"
           onClick={copy}
-          className="ring-focus inline-flex items-center gap-2 rounded-[3px] border border-signal bg-signal px-3 py-1.5 text-sm font-medium text-paper transition-transform duration-[var(--dur-base)] ease-[var(--ease-standard)] active:scale-[0.99] motion-reduce:active:scale-100"
+          className="ring-focus inline-flex items-center gap-2 rounded border border-signal bg-signal px-3 py-1.5 text-sm font-medium text-paper transition-transform duration-[var(--dur-base)] ease-[var(--ease-standard)] active:scale-[0.99] motion-reduce:active:scale-100"
         >
           {copied ? <Check size={15} aria-hidden /> : <Copy size={15} aria-hidden />}
           {copied ? t('copied') : t('copy')}
@@ -93,7 +93,7 @@ export function MvpPrompt({ startup }: { startup: PublicStartup }) {
           type="button"
           onClick={() => setOpen((value) => !value)}
           aria-expanded={open}
-          className="ring-focus rounded-[3px] px-2 py-1.5 text-sm text-ink/60 underline underline-offset-2 hover:text-ink"
+          className="ring-focus rounded px-2 py-1.5 text-sm text-ink/65 underline underline-offset-2 hover:text-ink"
         >
           {open ? t('hide') : t('show')}
         </button>
@@ -102,7 +102,7 @@ export function MvpPrompt({ startup }: { startup: PublicStartup }) {
       {open && (
         <pre
           dir="auto"
-          className="mt-4 max-h-96 overflow-auto whitespace-pre-wrap rounded-xl border border-line/50 bg-paper/70 p-4 text-[13px] leading-[20px] text-ink/85"
+          className="mt-4 max-h-96 overflow-auto whitespace-pre-wrap rounded-xl border border-line/50 bg-paper/70 p-4 text-[13px] leading-5 text-ink/65"
         >
           {prompt}
         </pre>

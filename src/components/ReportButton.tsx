@@ -58,7 +58,7 @@ export function ReportButton({ startupId }: { startupId: string }) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="ring-focus inline-flex items-center gap-1.5 rounded-full border border-line/60 px-2.5 py-1 text-xs text-ink/60 hover:border-line hover:text-ink"
+        className="ring-focus inline-flex items-center gap-1.5 rounded-full border border-line/60 px-2.5 py-1 text-xs text-ink/65 hover:border-line hover:text-ink"
       >
         <Flag size={12} aria-hidden />
         {t('open')}
@@ -66,7 +66,7 @@ export function ReportButton({ startupId }: { startupId: string }) {
 
       {open && (
         <div
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-ink/45 p-4 backdrop-blur-sm print:hidden"
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-ink/45 p-4  print:hidden"
           role="presentation"
           onClick={close}
         >
@@ -74,7 +74,7 @@ export function ReportButton({ startupId }: { startupId: string }) {
             role="dialog"
             aria-modal="true"
             aria-labelledby="report-title"
-            className="w-full max-w-md rounded-2xl border border-line/60 bg-paper p-5 shadow-xl"
+            className="w-full max-w-md rounded-2xl border border-line/60 bg-paper p-5 shadow-sm"
             onClick={(event) => event.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4">
@@ -82,13 +82,13 @@ export function ReportButton({ startupId }: { startupId: string }) {
                 <h2 id="report-title" className="text-base font-semibold text-ink">
                   {t('title')}
                 </h2>
-                <p className="mt-1 text-sm leading-5 text-ink/60">{t('subtitle')}</p>
+                <p className="mt-1 text-sm leading-5 text-ink/65">{t('subtitle')}</p>
               </div>
               <button
                 type="button"
                 onClick={close}
                 aria-label={t('close')}
-                className="ring-focus rounded p-1 text-ink/50 hover:text-ink"
+                className="ring-focus rounded p-1 text-ink/45 hover:text-ink"
               >
                 <X size={16} aria-hidden />
               </button>
@@ -103,7 +103,7 @@ export function ReportButton({ startupId }: { startupId: string }) {
                 <button
                   type="button"
                   onClick={close}
-                  className="ring-focus mt-3 rounded-[3px] bg-ink px-3 py-1.5 text-sm text-paper"
+                  className="ring-focus mt-3 rounded bg-ink px-3 py-1.5 text-sm text-paper"
                 >
                   {t('close')}
                 </button>
@@ -111,13 +111,13 @@ export function ReportButton({ startupId }: { startupId: string }) {
             ) : (
               <>
                 <fieldset className="mt-4 space-y-2">
-                  <legend className="text-xs font-medium uppercase tracking-wide text-ink/50">
+                  <legend className="text-xs font-medium text-ink/45">
                     {t('reasonLabel')}
                   </legend>
                   {REASONS.map((value) => (
                     <label
                       key={value}
-                      className="flex cursor-pointer items-center gap-2 rounded-lg border border-line/50 px-3 py-2 text-sm text-ink/80 has-[:checked]:border-signal has-[:checked]:bg-signal/[0.05]"
+                      className="flex cursor-pointer items-center gap-2 rounded-lg border border-line/50 px-3 py-2 text-sm text-ink/65 has-[:checked]:border-signal has-[:checked]:bg-signal/[0.05]"
                     >
                       <input
                         type="radio"
@@ -132,7 +132,7 @@ export function ReportButton({ startupId }: { startupId: string }) {
                   ))}
                 </fieldset>
 
-                <label className="mt-4 block text-xs font-medium uppercase tracking-wide text-ink/50">
+                <label className="mt-4 block text-xs font-medium text-ink/45">
                   {t('noteLabel')}
                   <textarea
                     value={note}
@@ -140,7 +140,7 @@ export function ReportButton({ startupId }: { startupId: string }) {
                     maxLength={600}
                     rows={3}
                     placeholder={t('notePlaceholder')}
-                    className="ring-focus mt-1.5 w-full rounded-lg border border-line/60 bg-paper px-3 py-2 text-sm font-normal normal-case tracking-normal text-ink placeholder:text-ink/35"
+                    className="ring-focus mt-1.5 w-full rounded-lg border border-line/60 bg-paper px-3 py-2 text-sm font-normal normal-case tracking-normal text-ink placeholder:text-ink/45"
                   />
                 </label>
 
@@ -151,14 +151,14 @@ export function ReportButton({ startupId }: { startupId: string }) {
                     type="button"
                     onClick={submit}
                     disabled={busy}
-                    className="ring-focus rounded-[3px] bg-signal px-3 py-1.5 text-sm font-medium text-paper disabled:opacity-60"
+                    className="ring-focus rounded bg-signal px-3 py-1.5 text-sm font-medium text-paper disabled:opacity-60"
                   >
                     {busy ? t('sending') : t('submit')}
                   </button>
                   <button
                     type="button"
                     onClick={close}
-                    className="ring-focus text-sm text-ink/60 underline underline-offset-2 hover:text-ink"
+                    className="ring-focus text-sm text-ink/65 underline underline-offset-2 hover:text-ink"
                   >
                     {t('cancel')}
                   </button>

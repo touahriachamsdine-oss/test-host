@@ -154,7 +154,7 @@ function ImportSheetInner({ candidates }: { candidates: DomainCandidate[] }) {
             }}
           />
           <span className="text-xs text-muted/70">{t('import.or')}</span>
-          <span className="inline-flex items-center gap-1.5 text-sm text-ink/85">
+          <span className="inline-flex items-center gap-1.5 text-sm text-ink/65">
             <ClipboardPaste size={16} aria-hidden />
             {t('import.copyPasteHint')}
           </span>
@@ -188,7 +188,7 @@ function ImportSheetInner({ candidates }: { candidates: DomainCandidate[] }) {
       {parsed && (
         <div className="admin-card">
           <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1 text-sm">
-            <span className="text-ink/85">
+            <span className="text-ink/65">
               {t('import.linesDetected', { count: parsed.data.length })}
             </span>
             <span className="text-muted">
@@ -206,7 +206,7 @@ function ImportSheetInner({ candidates }: { candidates: DomainCandidate[] }) {
           {parsed.hasHeader && (
             <div className="mt-3 flex flex-wrap gap-1.5">
               {visibleFields.map((f) => (
-                <span key={f} className="rounded-md border border-line bg-line/60 px-2 py-0.5 font-mono text-[11px] text-accent-soft">
+                <span key={f} className="rounded-lg border border-line bg-line/60 px-2 py-0.5 font-mono text-[11px] text-accent-soft">
                   {t(`import.field.${f}`)}
                 </span>
               ))}
@@ -230,7 +230,7 @@ function ImportSheetInner({ candidates }: { candidates: DomainCandidate[] }) {
           <div className="mt-4 overflow-x-auto">
             <table className="w-full text-xs">
               <thead>
-                <tr className="text-left text-[11px] uppercase tracking-wider text-muted/70">
+                <tr className="text-left text-[11px] text-muted/70">
                   <th className="px-2 py-2">{t('import.colLine')}</th>
                   {visibleFields.map((f) => (
                     <th key={f} className="px-2 py-2 font-semibold">
@@ -244,7 +244,7 @@ function ImportSheetInner({ candidates }: { candidates: DomainCandidate[] }) {
                   <tr key={d.line} className="border-t border-line">
                     <td className="px-2 py-2 font-mono text-muted/70">{d.line}</td>
                     {visibleFields.map((f) => (
-                      <td key={f} className="max-w-[16rem] truncate px-2 py-2 text-ink/85">
+                      <td key={f} className="max-w-[16rem] truncate px-2 py-2 text-ink/65">
                         {previewCell(d.row[f] ?? '')}
                       </td>
                     ))}
@@ -291,10 +291,10 @@ function ImportSheetInner({ candidates }: { candidates: DomainCandidate[] }) {
 
           {(result.skipped.length > 0 || result.errors.length > 0) && (
             <div className="admin-card">
-              <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-ink/85">{t('import.detail')}</h2>
+              <h2 className="mb-3 text-sm font-semibold text-ink/65">{t('import.detail')}</h2>
               <ul className="space-y-1 text-sm">
                 {[...result.errors, ...result.skipped].slice(0, 25).map((item, i) => (
-                  <li key={`${item.line}-${i}`} className="flex items-start gap-2 text-ink/85">
+                  <li key={`${item.line}-${i}`} className="flex items-start gap-2 text-ink/65">
                     <span className="shrink-0 font-mono text-xs text-muted/70">{t('import.lineNumber', { line: item.line })}</span>
                     <span>
                       {translateReason(item.reason, t)}

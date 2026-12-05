@@ -33,7 +33,7 @@ export function DomainExplorer({ startups }: { startups: Startup[] }) {
   return (
     <div className="mt-10 grid grid-guard items-start gap-0 lg:grid-cols-[200px_1fr]">
       <aside className="hidden rounded-xl bg-surface/50 pe-8 lg:sticky lg:top-14 lg:block">
-        <h2 className="text-sm font-semibold text-ink/80">{t('indexLabel')}</h2>
+        <h2 className="text-sm font-semibold text-ink/65">{t('indexLabel')}</h2>
         <div className="mt-6">
           <FilterPanel filters={filters} />
         </div>
@@ -44,7 +44,7 @@ export function DomainExplorer({ startups }: { startups: Startup[] }) {
           <button
             type="button"
             onClick={() => setSheetOpen(true)}
-            className="flex h-11 items-center gap-2 rounded-[6px] bg-signal px-5 text-sm font-medium text-paper ring-focus transition-[background-color,transform] duration-[var(--dur-base)] ease-[var(--ease-standard)] hover:bg-signal/90 active:scale-[0.99] motion-reduce:active:scale-100"
+            className="flex h-11 items-center gap-2 rounded-lg bg-signal px-5 text-sm font-medium text-paper ring-focus transition-[background-color,transform] duration-[var(--dur-base)] ease-[var(--ease-standard)] hover:bg-signal/90 active:scale-[0.99] motion-reduce:active:scale-100"
           >
             {t('title')}
             {hasActive && <span className="font-mono">{fmt.format(filters.activeCount)}</span>}
@@ -67,12 +67,12 @@ export function DomainExplorer({ startups }: { startups: Startup[] }) {
             onChange={(e) => filters.setSearch(e.target.value)}
             placeholder={t('search')}
             aria-label={t('search')}
-            className="w-full rounded-[6px] field-glass ring-focus px-2.5 py-2 text-base text-ink placeholder:text-ink/40 transition-[border-color,box-shadow] duration-[var(--dur-base)] ease-[var(--ease-standard)]"
+            className="w-full rounded-lg field-glass ring-focus px-2.5 py-2 text-base text-ink placeholder:text-ink/45 transition-[border-color,box-shadow] duration-[var(--dur-base)] ease-[var(--ease-standard)]"
           />
         </label>
 
         <div className="mt-6 flex items-baseline justify-between gap-3 pb-4">
-          <p className="text-sm text-ink/60">{resultsLabel}</p>
+          <p className="text-sm text-ink/65">{resultsLabel}</p>
           {hasActive && (
             <button
               type="button"
@@ -92,7 +92,7 @@ export function DomainExplorer({ startups }: { startups: Startup[] }) {
           </ResultsGrid>
         ) : (
           <div className="py-16">
-            <p className="text-base text-ink/70">{t('emptyTitle')}.</p>
+            <p className="text-base text-ink/65">{t('emptyTitle')}.</p>
             <button
               type="button"
               onClick={filters.clearAll}
@@ -122,7 +122,7 @@ export function DomainExplorer({ startups }: { startups: Startup[] }) {
                 type="button"
                 onClick={() => setSheetOpen(false)}
                 aria-label={t('close')}
-                className="p-1 text-ink/60 hover:text-ink"
+                className="p-1 text-ink/65 hover:text-ink"
               >
                 <X size={18} aria-hidden />
               </button>
@@ -131,7 +131,7 @@ export function DomainExplorer({ startups }: { startups: Startup[] }) {
             <button
               type="button"
               onClick={() => setSheetOpen(false)}
-              className="mt-6 h-11 w-full rounded-[6px] bg-signal text-sm font-medium text-paper ring-focus transition-[background-color,transform] duration-[var(--dur-base)] ease-[var(--ease-standard)] hover:bg-signal/90 active:scale-[0.99] motion-reduce:active:scale-100"
+              className="mt-6 h-11 w-full rounded-lg bg-signal text-sm font-medium text-paper ring-focus transition-[background-color,transform] duration-[var(--dur-base)] ease-[var(--ease-standard)] hover:bg-signal/90 active:scale-[0.99] motion-reduce:active:scale-100"
             >
               {t('showResults')}: {resultsLabel}
             </button>

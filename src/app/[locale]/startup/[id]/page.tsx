@@ -133,7 +133,7 @@ export default async function StartupPage({
     <section className="mx-auto max-w-4xl px-4 pb-16 pt-10 sm:px-6">
       <nav
         aria-label="Breadcrumb"
-        className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ink/50"
+        className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ink/45"
       >
         <Link href="/browse" className="text-signal underline underline-offset-2 hover:text-ink">
           {t('backToBrowse')}
@@ -153,7 +153,7 @@ export default async function StartupPage({
         <div className="flex items-start justify-between gap-4">
           <div className="flex min-w-0 items-start gap-3">
             {domain ? (
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[3px] bg-signal/10 text-signal">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded bg-signal/10 text-signal">
                 <domain.icon size={20} aria-hidden />
               </span>
             ) : null}
@@ -163,12 +163,12 @@ export default async function StartupPage({
                   {code}
                 </span>
                 {sourceKind !== 'curated' && (
-                  <span className="rounded-[2px] border border-line/60 px-1.5 font-mono text-[10px] uppercase leading-4 tracking-wide text-ink/50">
+                  <span className="rounded border border-line/60 px-1.5 font-mono text-[10px] leading-4 text-ink/45">
                     {sourceT(sourceKind)}
                   </span>
                 )}
                 {ipc && (
-                  <span dir="ltr" className="font-mono text-[10px] uppercase leading-4 tracking-wide text-ink/35">
+                  <span dir="ltr" className="font-mono text-[10px] leading-4 text-ink/45">
                     {startup.technology.split(/[;,\s]+/).filter(Boolean).slice(0, 3).join(' ')}
                   </span>
                 )}
@@ -181,15 +181,15 @@ export default async function StartupPage({
           <span className="flex shrink-0 items-center gap-1.5">
             <span
               aria-hidden
-              className={`h-3.5 w-3.5 rounded-[3px] border ${prioritySquare[startup.priority]}`}
+              className={`h-3.5 w-3.5 rounded border ${prioritySquare[startup.priority]}`}
             />
             <span className="sr-only">{priorityT(startup.priority)}</span>
           </span>
         </div>
-        <p className="mt-2 text-sm text-ink/60">{metaLine}</p>
+        <p className="mt-2 text-sm text-ink/65">{metaLine}</p>
       </header>
 
-      <p className="mt-6 max-w-2xl text-base leading-[26px] text-ink/80">
+      <p className="mt-6 max-w-2xl text-base leading-6 text-ink/65">
         {startup.shortDescription}
       </p>
 
@@ -210,7 +210,7 @@ export default async function StartupPage({
       <div className="mt-3 flex flex-wrap items-center gap-3">
         <Link
           href={`/compare?a=${startup.id}`}
-          className="ring-focus inline-flex items-center gap-1.5 rounded-full border border-line/60 px-2.5 py-1 text-xs text-ink/60 hover:border-line hover:text-ink"
+          className="ring-focus inline-flex items-center gap-1.5 rounded-full border border-line/60 px-2.5 py-1 text-xs text-ink/65 hover:border-line hover:text-ink"
         >
           {compareT('start')}
         </Link>
@@ -224,7 +224,7 @@ export default async function StartupPage({
               key={f.label}
               className="grid grid-cols-[9rem_1fr] gap-4 px-4 py-3 text-sm"
             >
-              <dt className="text-ink/50">{f.label}</dt>
+              <dt className="text-ink/45">{f.label}</dt>
               <dd className="text-ink">{f.value}</dd>
             </div>
           ))}
@@ -233,13 +233,13 @@ export default async function StartupPage({
 
       <div className="mt-10 max-w-2xl">
         <h2 className="text-sm font-medium text-ink">{t('whyRelevantLabel')}</h2>
-        <p className="mt-2 text-base leading-[26px] text-ink/80">{startup.whyRelevant}</p>
+        <p className="mt-2 text-base leading-6 text-ink/65">{startup.whyRelevant}</p>
       </div>
 
       {startup.algeriaValue && startup.algeriaValue !== startup.whyRelevant && (
         <div className="mt-10 max-w-2xl">
           <h2 className="text-sm font-medium text-ink">{t('algeriaValueLabel')}</h2>
-          <p className="mt-2 text-base leading-[26px] text-ink/80">{startup.algeriaValue}</p>
+          <p className="mt-2 text-base leading-6 text-ink/65">{startup.algeriaValue}</p>
         </div>
       )}
 
@@ -248,7 +248,7 @@ export default async function StartupPage({
           <h2 className="text-sm font-medium text-ink">{t('sellersLabel')}</h2>
           <ul className="mt-2 space-y-1.5">
             {startup.mainSellers.map((seller) => (
-              <li key={seller} className="flex items-start gap-2 text-base leading-[26px] text-ink/80">
+              <li key={seller} className="flex items-start gap-2 text-base leading-6 text-ink/65">
                 <span aria-hidden className="mt-[11px] h-1.5 w-1.5 shrink-0 rounded-full bg-signal" />
                 {seller}
               </li>
@@ -261,13 +261,13 @@ export default async function StartupPage({
         <div className="mt-10 max-w-2xl">
           <h2 className="text-sm font-medium text-ink">
             {t('teamRecLabel')}
-            <span className="ml-2 font-mono text-xs text-ink/50">
+            <span className="ml-2 font-mono text-xs text-ink/45">
               {t('teamTotalLabel', { count: startup.teamRec.reduce((sum, r) => sum + r.count, 0) })}
             </span>
           </h2>
           <ul className="mt-2 space-y-1.5">
             {startup.teamRec.map((r) => (
-              <li key={r.role} className="flex items-center gap-2 text-base text-ink/80">
+              <li key={r.role} className="flex items-center gap-2 text-base text-ink/65">
                 <span dir="ltr" className="font-mono text-sm text-signal">
                   {r.count}×
                 </span>
@@ -281,14 +281,14 @@ export default async function StartupPage({
       {startup.buildApproach && (
         <div className="mt-10 max-w-2xl">
           <h2 className="text-sm font-medium text-ink">{t('buildApproachLabel')}</h2>
-          <p className="mt-2 text-base leading-[26px] text-ink/80">{startup.buildApproach}</p>
+          <p className="mt-2 text-base leading-6 text-ink/65">{startup.buildApproach}</p>
         </div>
       )}
 
       {startup.productIssues && (
         <div className="mt-10 max-w-2xl">
           <h2 className="text-sm font-medium text-ink">{t('fixLabel')}</h2>
-          <p className="mt-2 text-base leading-[26px] text-ink/80">{startup.productIssues}</p>
+          <p className="mt-2 text-base leading-6 text-ink/65">{startup.productIssues}</p>
         </div>
       )}
 
@@ -321,7 +321,7 @@ export default async function StartupPage({
 
       <MvpPrompt startup={startup} />
 
-      <p className="mt-10 max-w-2xl text-xs leading-5 text-ink/40">
+      <p className="mt-10 max-w-2xl text-xs leading-5 text-ink/45">
         {t('generatedNoteLabel')}
         {startup.sourceNote ? ` ${startup.sourceNote}` : ''}
       </p>
@@ -329,7 +329,7 @@ export default async function StartupPage({
       {startup.history && (
         <div className="mt-10 max-w-2xl">
           <h2 className="text-sm font-medium text-ink">{t('historyLabel')}</h2>
-          <p className="mt-2 text-base leading-[26px] text-ink/80">{startup.history}</p>
+          <p className="mt-2 text-base leading-6 text-ink/65">{startup.history}</p>
         </div>
       )}
 
@@ -375,7 +375,7 @@ export default async function StartupPage({
               href={startup.sourceUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-ink/60 underline underline-offset-2 hover:text-ink"
+              className="inline-flex items-center gap-1.5 text-ink/65 underline underline-offset-2 hover:text-ink"
             >
               {t('sourceLabel')}
               <ExternalLink size={14} aria-hidden />
@@ -397,7 +397,7 @@ export default async function StartupPage({
             <h2 className="text-sm font-medium text-ink">{t('relatedTitle')}</h2>
             <Link
               href={`/domain/${startup.domain}`}
-              className="ring-focus rounded-[2px] text-xs text-ink/50 hover:text-ink"
+              className="ring-focus rounded text-xs text-ink/45 hover:text-ink"
             >
               {names(startup.domain)}
             </Link>
