@@ -365,6 +365,22 @@ const PUBLIC_KEYS = [
   'Profile.teacher',
   'Profile.title',
   'Profile.yearOption',
+  'ProjectChat.clear',
+  'ProjectChat.disclaimer',
+  'ProjectChat.empty',
+  'ProjectChat.emptyState',
+  'ProjectChat.error',
+  'ProjectChat.inputLabel',
+  'ProjectChat.placeholder',
+  'ProjectChat.q1',
+  'ProjectChat.q2',
+  'ProjectChat.q3',
+  'ProjectChat.rateLimited',
+  'ProjectChat.send',
+  'ProjectChat.subtitle',
+  'ProjectChat.thinking',
+  'ProjectChat.title',
+  'ProjectChat.unavailable',
   'Report.broken_link',
   'Report.cancel',
   'Report.close',
@@ -536,7 +552,7 @@ describe('Admin console i18n', () => {
     const publicKeys = frKeys.filter((key) => !key.startsWith('Admin.')).sort();
     const adminKeys = frKeys.filter((key) => key.startsWith('Admin.'));
     expect(publicKeys).toEqual(PUBLIC_KEYS);
-    expect(publicKeys).toHaveLength(459);
+    expect(publicKeys).toHaveLength(475);
     expect(adminKeys).toHaveLength(275);
 
     const enAdmin = (flatten(en as unknown as Record<string, unknown>)).filter((key) => key.startsWith('Admin.'));

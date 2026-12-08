@@ -898,5 +898,23 @@
     "cde": "Culture entrepreneuriale et formation",
     "mia": "Recherche en intelligence artificielle",
     "student-services": "Bien-être des étudiants"
+  },
+  "ProjectChat": {
+    "title": "Poser une question sur ce projet",
+    "subtitle": "Assistant IA local basé sur la fiche de {name}. Les réponses utilisent uniquement les données de cette page.",
+    "placeholder": "Posez une question sur ce projet…",
+    "inputLabel": "Question",
+    "send": "Envoyer",
+    "clear": "Effacer la discussion",
+    "thinking": "Réflexion…",
+    "empty": "Aucune réponse renvoyée.",
+    "emptyState": "Posez n’importe quelle question sur ce projet — ou essayez l’une de celles-ci :",
+    "q1": "Comment une petite équipe étudiante peut-elle construire un MVP en Algérie ?",
+    "q2": "Quels sont les plus grands risques et comment les réduire ?",
+    "q3": "Explique la technologie en termes simples.",
+    "disclaimer": "Les réponses sont générées localement à partir de la fiche du projet. Vérifiez les faits importants avant d’agir.",
+    "rateLimited": "Trop de requêtes. Veuillez patienter puis réessayer.",
+    "unavailable": "Le modèle IA local n’est pas disponible. Vérifiez qu’Ollama fonctionne et que le modèle est téléchargé.",
+    "error": "Impossible d’obtenir une réponse. Réessayez."
   }
 }

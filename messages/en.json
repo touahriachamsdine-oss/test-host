@@ -898,5 +898,23 @@
     "cde": "Entrepreneurial culture and training",
     "mia": "Artificial intelligence research",
     "student-services": "Student wellbeing"
+  },
+  "ProjectChat": {
+    "title": "Ask about this project",
+    "subtitle": "Local AI assistant grounded in {name}'s record. Answers use only the data on this page.",
+    "placeholder": "Ask a question about this project…",
+    "inputLabel": "Question",
+    "send": "Send",
+    "clear": "Clear chat",
+    "thinking": "Thinking…",
+    "empty": "No answer returned.",
+    "emptyState": "Ask anything about this project — or try one of these:",
+    "q1": "How can a small student team build an MVP for this in Algeria?",
+    "q2": "What are the biggest risks and how do we reduce them?",
+    "q3": "Explain the technology in simple terms.",
+    "disclaimer": "Answers are generated locally from this project's record. Verify important facts before acting.",
+    "rateLimited": "Too many requests. Please wait a moment and try again.",
+    "unavailable": "The local AI model is not available. Make sure Ollama is running and the model is downloaded.",
+    "error": "Could not get an answer. Try again."
   }
 }

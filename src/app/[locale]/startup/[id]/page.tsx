@@ -16,6 +16,7 @@ import { PinButton } from '@/components/PinButton';
 import { SavedProvider } from '@/components/SavedProvider';
 import { DifficultyMeter } from '@/components/DifficultyMeter';
 import { MvpPrompt } from '@/components/MvpPrompt';
+import { ProjectChat } from '@/components/ProjectChat';
 import { InterestButton } from '@/components/InterestButton';
 import { ShareBar } from '@/components/ShareBar';
 import { ReportButton } from '@/components/ReportButton';
@@ -318,6 +319,8 @@ export default async function StartupPage({
           </div>
         </div>
       )}
+
+      <ProjectChat startupId={startup.id} startupName={startup.name} />
 
       <MvpPrompt startup={startup} />
 

@@ -32,6 +32,7 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.docker.example
 
 # database backups
 /backups/
@@ -49,3 +50,11 @@ tmp-*.log
 next-env.d.ts
 
 /src/generated/prisma
+
+
+# local data export / migration artifacts (contain PII/password hashes)
+/db/local-data.json
+/db/_tmp-export.cjs
+db/seed.sql
+
+.env.neon.backup
