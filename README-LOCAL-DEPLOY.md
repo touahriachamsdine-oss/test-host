@@ -1,20 +1,20 @@
-﻿# Al Mulhim - local deployment quick start
+﻿# Al Mulhim - local hosting (quick start)
 
-Full instructions: **[DEPLOY_PERSONAL_SERVER.md](./DEPLOY_PERSONAL_SERVER.md)** (includes verification steps + troubleshooting).
+**Full step-by-step guide (written for a non-technical person): [DEPLOY_PERSONAL_SERVER.md](./DEPLOY_PERSONAL_SERVER.md)**
 
-Fastest path (Docker):
+### Will the data be there automatically?
+**Yes (Docker path).** On the first start, the database auto-loads `db/schema.sql` + `db/seed.sql` (all migrated data). No manual import. (Only on a fresh/empty database volume.)
 
-```powershell
-Copy-Item .env.docker.example .env      # then set POSTGRES_PASSWORD, AUTH_SECRET, AI_API_KEY, AUTH_URL
-docker compose up -d --build            # first boot loads db/schema.sql + db/seed.sql and pulls qwen2.5:3b
-docker compose logs -f ollama-pull       # wait for the model download to finish (first boot)
-# open http://localhost:3000
-curl http://localhost:3000/api/ai/chat   # expect {"ok":true,"provider":"ollama",...}
-```
+### Simplest path (Docker) - summary
+1. Install Docker Desktop and make sure it is running.
+2. Copy `.env.docker.example` to `.env` and set `POSTGRES_PASSWORD`, `AUTH_SECRET`, `AI_API_KEY`, `AUTH_URL`.
+3. In PowerShell, inside this folder:
+   ```powershell
+   docker compose up -d --build
+   docker compose logs -f ollama-pull   # wait for the ~2GB model download (first time)
+   ```
+4. Open http://localhost:3000  (AI health: http://localhost:3000/api/ai/chat should show `"ok":true`)
 
-No Docker? Use Path B in [DEPLOY_PERSONAL_SERVER.md](./DEPLOY_PERSONAL_SERVER.md) (native PostgreSQL + Node + Ollama).
-
-Rebuild this handoff package:
-`powershell -ExecutionPolicy Bypass -File scripts\package-for-gov.ps1 [-BundleOllamaModels]`
+No Docker? Use **Path B (native)** in [DEPLOY_PERSONAL_SERVER.md](./DEPLOY_PERSONAL_SERVER.md).
 
 > The package contains `db/seed.sql` / `db/local-data.json` (account password hashes / migrated data). Transfer encrypted.
