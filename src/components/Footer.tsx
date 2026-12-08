@@ -1,4 +1,4 @@
-import { getTranslations } from 'next-intl/server';
+﻿import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { DATASET_LICENSE, DATASET_VERSION } from '@/lib/dataset-meta';
 
@@ -15,6 +15,11 @@ export async function Footer() {
     { href: '/data' as const, label: nav('data') },
     { href: '/digest' as const, label: nav('digest') },
     { href: '/units' as const, label: nav('units') }
+  ];
+
+  const logos = [
+    { src: '/media/supporting-logos.png', alt: 'Algerian Ministry and NCCFIUE' },
+    { src: '/media/incubator-tebessa.png', alt: 'Incubator University of Tebessa' }
   ];
 
   return (
@@ -71,6 +76,25 @@ export async function Footer() {
           <p>{t('credit')}</p>
         </div>
       </div>
+
+      <div className="border-t border-line overflow-hidden py-5" aria-label="Supporting institutions">
+        <div className="logo-marquee" dir="ltr">
+          <div className="logo-marquee-track">
+            {[...logos, ...logos, ...logos, ...logos].map((logo, i) => (
+              <img
+                key={`${logo.src}-${i}`}
+                src={logo.src}
+                alt={i < logos.length ? logo.alt : ''}
+                aria-hidden={i >= logos.length ? true : undefined}
+                className="h-10 w-auto max-w-[280px] shrink-0 object-contain opacity-80 sm:h-12"
+                loading="lazy"
+                decoding="async"
+              />
+            ))}
+          </div>
+        </div>
+      </div>
     </footer>
   );
 }
+
