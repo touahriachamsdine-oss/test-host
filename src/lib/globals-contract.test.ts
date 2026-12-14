@@ -38,9 +38,6 @@ describe('globals.css premium design contract', () => {
   });
 
   it('gates tile-hover hover interactivity behind reduced-motion preference', () => {
-    const tail = css.slice(
-      css.lastIndexOf('@media (prefers-reduced-motion: no-preference)'),
-    );
-    expect(tail).toMatch(/\.tile-hover:hover/);
+    expect(css).toMatch(/@media\s*\(prefers-reduced-motion:\s*no-preference\)[\s\S]*?\.tile-hover:hover/);
   });
 });

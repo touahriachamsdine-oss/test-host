@@ -18,13 +18,13 @@ export async function DomainCard({
     <Link
       href={`/domain/${domain.slug}`}
       aria-label={`${names(domain.slug)} — ${t('count', { count })}`}
-      data-cursor="card"
-      className={`group card-soft grid-guard relative flex h-full flex-col gap-2 p-3 sm:p-4 ${className ?? ''}`}
+      data-reveal="zoom-soft"
+      className={`group card-soft grid-guard hover-lift relative flex h-full flex-col gap-2 p-3 sm:p-4 ${className ?? ''}`}
     >
       <span className="flex items-start justify-between gap-2">
         <span
           dir="ltr"
-          className="min-w-0 truncate rounded border border-line px-1.5 py-0.5 font-mono text-[11px] leading-4 tabular-nums text-ink/65"
+          className="min-w-0 truncate rounded bg-accent/12 px-1.5 py-0.5 font-mono text-[11px] leading-4 tabular-nums text-accent"
         >
           {domain.code}
         </span>
@@ -32,7 +32,7 @@ export async function DomainCard({
           {String(count).padStart(2, '0')}
         </span>
       </span>
-      <span className="min-w-0 text-[17px] font-medium leading-7  text-ink">
+      <span className="min-w-0 break-words text-[15px] font-medium leading-6 text-ink sm:text-[17px] sm:leading-7">
         {names(domain.slug)}
       </span>
       <span

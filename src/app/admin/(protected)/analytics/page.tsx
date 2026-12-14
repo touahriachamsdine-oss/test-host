@@ -45,7 +45,7 @@ export default async function AdminAnalyticsPage() {
   const locale = await getAdminLocale();
   const t = await getTranslations({ locale, namespace: 'Admin' });
 
-  const [totals, days, projects, colleges, languages] = await Promise.all([
+  const [totals, days, projects, colleges, languages, reportStats, userStats, memberStats, submissionStats] = await Promise.all([
     query<TotalsRow>(
       `SELECT COUNT(*)::int AS total,
               COUNT(*) FILTER (WHERE created_at >= now() - interval '7 days')::int AS last7,
@@ -81,10 +81,39 @@ export default async function AdminAnalyticsPage() {
     ),
     query<LocaleRow>(
       `SELECT locale, COUNT(*)::int AS views FROM page_views GROUP BY locale ORDER BY views DESC`
+    ),
+    query<{ open: number; resolved: number; dismissed: number; total: number }>(
+      `SELECT COUNT(*)::int AS total,
+              COUNT(*) FILTER (WHERE status='open')::int AS open,
+              COUNT(*) FILTER (WHERE status='resolved')::int AS resolved,
+              COUNT(*) FILTER (WHERE status='dismissed')::int AS dismissed
+       FROM startup_reports`
+    ),
+    query<{ total: number; active: number; disabled: number }>(
+      `SELECT COUNT(*)::int AS total,
+              COUNT(*) FILTER (WHERE is_active IS NOT FALSE)::int AS active,
+              COUNT(*) FILTER (WHERE is_active = FALSE)::int AS disabled
+       FROM users`
+    ),
+    query<{ total: number; banned: number }>(
+      `SELECT COUNT(*)::int AS total,
+              COUNT(*) FILTER (WHERE is_banned = TRUE)::int AS banned
+       FROM members`
+    ),
+    query<{ pending: number; verified: number; rejected: number; total: number }>(
+      `SELECT COUNT(*)::int AS total,
+              COUNT(*) FILTER (WHERE status='pending')::int AS pending,
+              COUNT(*) FILTER (WHERE status='verified')::int AS verified,
+              COUNT(*) FILTER (WHERE status='rejected')::int AS rejected
+       FROM startups`
     )
   ]);
 
   const stats = totals[0] ?? { total: 0, last7: 0, last30: 0, colleges: 0 };
+  const rStats = reportStats[0] ?? { open:0,resolved:0,dismissed:0,total:0 };
+  const uStats = userStats[0] ?? { total:0,active:0,disabled:0 };
+  const mStats = memberStats[0] ?? { total:0,banned:0 };
+  const sStats = submissionStats[0] ?? { pending:0,verified:0,rejected:0,total:0 };
   const maxDay = Math.max(1, ...days.map((d) => d.views));
   const languageTotal = Math.max(1, languages.reduce((sum, row) => sum + row.views, 0));
   const nf = new Intl.NumberFormat(locale);
@@ -94,6 +123,12 @@ export default async function AdminAnalyticsPage() {
     { label: t('analyticsPage.last7'), value: stats.last7 },
     { label: t('analyticsPage.last30'), value: stats.last30 },
     { label: t('analyticsPage.colleges'), value: stats.colleges }
+  ];
+  const ops = [
+    { label: t('analyticsPage.projectsBreakdown'), value: `${nf.format(sStats.total)} / ${nf.format(sStats.verified)} / ${nf.format(sStats.pending)} / ${nf.format(sStats.rejected)}` },
+    { label: t('analyticsPage.reportsBreakdown'), value: `${nf.format(rStats.open)} / ${nf.format(rStats.resolved)} / ${nf.format(rStats.dismissed)}` },
+    { label: t('analyticsPage.staffBreakdown'), value: `${nf.format(uStats.active)} / ${nf.format(uStats.disabled)}` },
+    { label: t('analyticsPage.membersBreakdown'), value: `${nf.format(mStats.total)} / ${nf.format(mStats.banned)}` },
   ];
 
   return (
@@ -114,6 +149,15 @@ export default async function AdminAnalyticsPage() {
                 <p className="mt-2 font-mono text-2xl font-semibold tabular-nums text-white">
                   {nf.format(kpi.value)}
                 </p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {ops.map((kpi) => (
+              <div key={kpi.label} className="rounded-lg border border-line bg-surface/60 px-4 py-4">
+                <p className="text-xs text-muted">{kpi.label}</p>
+                <p className="mt-2 font-mono text-lg font-semibold tabular-nums text-white">{kpi.value}</p>
               </div>
             ))}
           </div>

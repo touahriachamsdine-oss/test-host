@@ -38,7 +38,15 @@ export const translationUpsertSchema = z.object({
   subDomain: z.string().trim().max(120).optional().or(z.literal('')),
   shortDescription: z.string().trim().min(1).max(600),
   technology: z.string().trim().min(1).max(300),
-  whyRelevant: z.string().trim().min(1).max(1000)
+  whyRelevant: z.string().trim().min(1).max(1000),
+  history: z.string().trim().max(4000).optional().or(z.literal('')),
+  hqCity: z.string().trim().max(120).optional().or(z.literal('')),
+  concept: z.string().trim().max(4000).optional().or(z.literal('')),
+  mainSellers: z.array(z.string().trim().min(1).max(300)).max(30).optional(),
+  teamRec: z.array(z.object({ role: z.string().trim().min(1).max(120), count: z.number().int().min(1).max(50) })).max(30).optional(),
+  buildApproach: z.string().trim().max(4000).optional().or(z.literal('')),
+  productIssues: z.string().trim().max(4000).optional().or(z.literal('')),
+  algeriaValue: z.string().trim().max(4000).optional().or(z.literal(''))
 });
 
 export const translationDeleteSchema = z.object({
@@ -64,7 +72,7 @@ export const memberRegistrationSchema = z
     name: z.string().trim().min(2).max(80),
     email: z.string().trim().toLowerCase().email().max(200),
     password: z.string().min(8).max(64),
-    roleType: z.enum(['student', 'teacher']),
+    roleType: z.enum(['student', 'teacher', 'mentor', 'founder']),
     collegeId: z.string().trim().min(1).max(80),
     specialty: z.string().trim().min(2).max(120),
     studentSerial: z.string().trim().max(40).optional().or(z.literal('')),
@@ -88,15 +96,40 @@ export const memberRegistrationSchema = z
     message: 'required'
   });
 
+const optionalHttpUrl = z
+  .string()
+  .trim()
+  .max(300)
+  .refine((v) => v === '' || /^https?:\/\/.+/i.test(v), { message: 'invalid_url' })
+  .optional()
+  .or(z.literal(''));
+
+const optionalUploadOrHttpUrl = z
+  .string()
+  .trim()
+  .max(300)
+  .refine((v) => v === '' || v.startsWith('/api/uploads/') || /^https?:\/\/.+/i.test(v), {
+    message: 'invalid_url'
+  })
+  .optional()
+  .or(z.literal(''));
+
 export const memberProfileSchema = z
   .object({
-    roleType: z.enum(['student', 'teacher']),
+    roleType: z.enum(['student', 'teacher', 'mentor', 'founder']),
     collegeId: z.string().trim().min(1).max(80),
     specialty: z.string().trim().max(120).optional().or(z.literal('')),
     studentSerial: z.string().trim().max(40).optional().or(z.literal('')),
     studyYear: z.coerce.number().int().min(1).max(8).optional(),
     grade: z.string().trim().max(80).optional().or(z.literal('')),
-    digestOptIn: z.boolean().optional()
+    digestOptIn: z.boolean().optional(),
+    bio: z.string().trim().max(800).optional().or(z.literal('')),
+    skills: z.string().trim().max(300).optional().or(z.literal('')),
+    cvUrl: optionalUploadOrHttpUrl,
+    cvFilename: z.string().trim().max(180).optional().or(z.literal('')),
+    linkedinUrl: optionalHttpUrl,
+    githubUrl: optionalHttpUrl,
+    websiteUrl: optionalHttpUrl
   })
   .refine((data) => data.collegeId === 'other' || COLLEGE_IDS.has(data.collegeId), {
     path: ['collegeId'],
@@ -114,6 +147,24 @@ export const memberProfileSchema = z
     path: ['grade'],
     message: 'required'
   });
+
+export const memberProjectSchema = z.object({
+  title: z.string().trim().min(2).max(120),
+  summary: z.string().trim().min(10).max(1500),
+  roleInProject: z.string().trim().max(100).optional().or(z.literal('')),
+  techStack: z.string().trim().max(240).optional().or(z.literal('')),
+  projectUrl: optionalHttpUrl,
+  images: z
+    .array(
+      z
+        .string()
+        .trim()
+        .max(300)
+        .refine((v) => v.startsWith('/api/uploads/'))
+    )
+    .max(4)
+    .default([])
+});
 
 export const teamQuotaPatchSchema = z.object({
   quota: z.coerce.number().int().min(0).max(100000)

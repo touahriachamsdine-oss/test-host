@@ -49,17 +49,17 @@ export default async function MapPage({
   const topLocations = [...clusters].sort((a, b) => b.count - a.count).slice(0, 8);
 
   return (
-    <section className="mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-6">
+    <section className="mx-auto max-w-6xl px-4 pb-16 pt-6 sm:px-6 sm:pt-10">
       <h1 className="text-2xl font-semibold tracking-tight text-ink">{t('title')}</h1>
       <p className="mt-2 max-w-2xl text-sm leading-6 text-ink/65">{t('subtitle')}</p>
 
       <form method="get" className="mt-6 flex flex-wrap items-end gap-3">
-        <label className="text-xs font-medium text-ink/45">
+        <label className="w-full text-xs font-medium text-ink/45 sm:w-auto">
           {t('countryLabel')}
           <select
             name="country"
             defaultValue={country ?? 'all'}
-            className="ring-focus mt-1 block min-w-44 rounded-lg border border-line/60 bg-paper px-3 py-2 text-sm font-normal normal-case tracking-normal text-ink"
+            className="ring-focus mt-1 block w-full rounded-lg border border-line/60 bg-paper px-3 py-2 text-sm font-normal normal-case tracking-normal text-ink sm:min-w-44"
           >
             <option value="all">{t('allCountries')}</option>
             {countries.map((item) => (
@@ -70,12 +70,12 @@ export default async function MapPage({
           </select>
         </label>
 
-        <label className="text-xs font-medium text-ink/45">
+        <label className="w-full text-xs font-medium text-ink/45 sm:w-auto">
           {t('cityLabel')}
           <select
             name="city"
             defaultValue={city ?? 'all'}
-            className="ring-focus mt-1 block min-w-44 rounded-lg border border-line/60 bg-paper px-3 py-2 text-sm font-normal normal-case tracking-normal text-ink"
+            className="ring-focus mt-1 block w-full rounded-lg border border-line/60 bg-paper px-3 py-2 text-sm font-normal normal-case tracking-normal text-ink sm:min-w-44"
           >
             <option value="all">{t('allCities')}</option>
             {cities.map((item) => (
@@ -88,7 +88,7 @@ export default async function MapPage({
 
         <button
           type="submit"
-          className="ring-focus rounded bg-signal px-4 py-2 text-sm font-medium text-paper"
+          className="ring-focus w-full rounded-lg bg-signal px-4 py-2 text-sm font-medium text-paper sm:w-auto"
         >
           {t('apply')}
         </button>

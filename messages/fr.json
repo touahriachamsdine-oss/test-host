@@ -13,7 +13,11 @@
       "topProjects": "Projets les plus consultés",
       "totalViews": "Pages vues",
       "viewsByDay": "Vues par jour (30 jours)",
-      "visitors": "visiteurs"
+      "visitors": "visiteurs",
+      "projectsBreakdown": "Projets (total / vérifiés / en attente / rejetés)",
+      "reportsBreakdown": "Signalements (ouverts / résolus / rejetés)",
+      "staffBreakdown": "Comptes staff (actifs / désactivés)",
+      "membersBreakdown": "Membres (total / bannis)"
     },
     "brand": {
       "title": "Al Mulhim"
@@ -271,7 +275,26 @@
       "sourceLabel": "Source anglaise (référence)",
       "subtitle": "Modifiez les versions française et arabe affichées sur le site public. L’anglais reste la référence.",
       "title": "Traductions",
-      "translated": "Traduite"
+      "translated": "Traduite",
+      "help": "Choisissez un projet, puis cliquez sur Français ou Arabe pour modifier la traduction publique. L'anglais est la référence (lecture seule). Remplissez les champs dans la langue choisie puis cliquez sur Enregistrer.",
+      "fieldName": "Nom du projet",
+      "fieldCountry": "Pays",
+      "fieldSubDomain": "Sous-domaine",
+      "fieldShortDescription": "Description courte",
+      "fieldTechnology": "Technologie",
+      "fieldWhyRelevant": "Pourquoi c'est important pour l'Algérie",
+      "editFrench": "Modifier le français",
+      "editArabic": "Modifier l'arabe",
+      "sourceHint": "Référence anglaise (lecture seule)",
+      "fieldHistory": "Historique",
+      "fieldHqCity": "Ville du siege",
+      "fieldConcept": "Concept / fonctionnement",
+      "fieldMainSellers": "References / vendeurs principaux (une par ligne)",
+      "fieldTeamRec": "Equipe recommandee (une par ligne : role | nombre)",
+      "fieldBuildApproach": "Approche de construction",
+      "fieldProductIssues": "Problemes / risques du produit",
+      "fieldAlgeriaValue": "Valeur pour l'Algerie",
+      "richFieldsTitle": "Champs detailles (affiches sur la page projet)"
     },
     "users": {
       "colDomain": "Domaine",
@@ -295,7 +318,22 @@
       "roleLabel": "Rôle",
       "subtitle": "Aucune inscription publique : seuls ces comptes peuvent se connecter. Tout changement de rôle est journalisé.",
       "successCreated": "Compte invité créé : {email}",
-      "title": "Comptes invités"
+      "title": "Comptes invités",
+      "colStatus": "Statut",
+      "active": "Actif",
+      "disabled": "Désactivé",
+      "deactivate": "Désactiver",
+      "activate": "Activer",
+      "membersTitle": "Membres publics",
+      "membersSubtitle": "Comptes communautaires (étudiants/enseignants). Le bannissement bloque la connexion.",
+      "ban": "Bannir",
+      "unban": "Réactiver",
+      "banned": "Banni",
+      "notBanned": "Actif",
+      "banReasonPlaceholder": "Raison (optionnel)",
+      "noMembers": "Aucun membre.",
+      "colCollege": "Établissement",
+      "colType": "Type"
     },
     "reportsPage": {
       "title": "Signalements de problèmes",
@@ -320,7 +358,10 @@
       "reasonTranslation": "Traduction",
       "reasonBrokenLink": "Lien cassé",
       "reasonDuplicate": "Doublon",
-      "reasonOther": "Autre"
+      "reasonOther": "Autre",
+      "status_open": "Open",
+      "status_resolved": "Resolved",
+      "status_dismissed": "Dismissed"
     },
     "digestPage": {
       "title": "Synthèse par e-mail",
@@ -355,7 +396,7 @@
     "errorSerialRequired": "Saisissez votre numéro de matricule.",
     "errorWeakPassword": "Votre mot de passe doit contenir au moins 8 caractères.",
     "gradeLabel": "Grade",
-    "gradePlaceholder": "ex. Maître de conférences B",
+    "gradePlaceholder": "Choisir...",
     "haveAccount": "Vous avez déjà un compte ?",
     "loginSubtitle": "Enregistrez et suivez les startups deep-tech que vous voulez construire en Algérie.",
     "loginTitle": "Connexion",
@@ -372,12 +413,65 @@
     "signIn": "Se connecter",
     "signInAccountAlt": "Icône de compte de connexion",
     "specialtyLabel": "Spécialité",
-    "specialtyPlaceholder": "ex. Informatique",
+    "specialtyPlaceholder": "Choisir...",
     "studyYearLabel": "Année d'études",
     "studyYearOption": "Année {year}",
     "submit": "Se connecter",
     "submitting": "Connexion…",
-    "welcome": "Bon retour !"
+    "welcome": "Bon retour !",
+    "specialtyOptions": {
+      "computer_science": "Informatique",
+      "ai_data_science": "IA / Science des données",
+      "software_engineering": "Génie logiciel",
+      "networks_security": "Réseaux & sécurité",
+      "electronics": "Électronique",
+      "electrical_engineering": "Génie électrique",
+      "automation_robotics": "Automatique / Robotique",
+      "mechanical_engineering": "Génie mécanique",
+      "civil_engineering": "Génie civil",
+      "process_engineering": "Génie des procédés",
+      "chemical_engineering": "Génie chimique",
+      "industrial_engineering": "Génie industriel",
+      "energy_renewable": "Énergie / Renouvelables",
+      "telecommunications": "Télécommunications",
+      "biotechnology": "Biotechnologie",
+      "biology": "Biologie",
+      "medicine": "Médecine",
+      "pharmacy": "Pharmacie",
+      "dentistry": "Médecine dentaire",
+      "mathematics": "Mathématiques",
+      "physics": "Physique",
+      "chemistry": "Chimie",
+      "materials_science": "Science des matériaux",
+      "earth_sciences": "Sciences de la terre / Géologie",
+      "architecture": "Architecture",
+      "urban_planning": "Urbanisme",
+      "agronomy": "Agronomie",
+      "veterinary": "Vétérinaire",
+      "economics_management": "Économie / Gestion",
+      "finance_accounting": "Finance / Comptabilité",
+      "law": "Droit",
+      "political_science": "Sciences politiques",
+      "languages": "Langues / Lettres",
+      "education": "Sciences de l'éducation",
+      "other": "Autre (préciser)"
+    },
+    "gradeOptions": {
+      "professor": "Professeur",
+      "mca": "MCA (Maître de conférences A)",
+      "mcb": "MCB (Maître de conférences B)",
+      "maa": "MAA (Maître assistant A)",
+      "mab": "MAB (Maître assistant B)",
+      "assistant": "Assistant(e)",
+      "doctoral": "Doctorant(e)",
+      "vacataire": "Vacataire",
+      "engineer": "Ingénieur(e)",
+      "technician": "Technicien(ne)",
+      "other": "Autre (préciser)"
+    },
+    "specialtyOtherPlaceholder": "Précisez votre spécialité",
+    "gradeOtherPlaceholder": "Précisez votre grade/titre",
+    "selectPlaceholder": "Choisir..."
   },
   "AuthGate": {
     "close": "Fermer",
@@ -431,7 +525,16 @@
     "title": "Construire ensemble",
     "totalPeople": "{count, plural, =0 {Personne pour l’instant} one {# personne veut le construire} other {# personnes veulent le construire}}",
     "yourProjects": "Projets que vous voulez construire",
-    "yourProjectsEmpty": "Rien pour l’instant. Ouvrez un projet et appuyez sur « Je veux le construire »."
+    "yourProjectsEmpty": "Rien pour l’instant. Ouvrez un projet et appuyez sur « Je veux le construire ».",
+    "howTitle": "Comment ça marche",
+    "howStep1": "Parcourez les projets et ouvrez celui que vous voulez construire.",
+    "howStep2": "Appuyez sur \"Je veux le construire\" sur la page du projet.",
+    "howStep3": "Revenez ici pour voir les camarades de votre établissement qui ont choisi les mêmes projets.",
+    "browseProjects": "Parcourir les projets",
+    "exploreSectors": "Explorer les secteurs",
+    "startPicking": "Choisir un projet",
+    "completeProfile": "Compléter votre profil",
+    "collegeBoardEmptyHint": "Quand des camarades marquent un projet, il apparaîtra ici."
   },
   "Compare": {
     "addingSlot": "Ajout dans l’emplacement {slot}",
@@ -516,7 +619,13 @@
     "showResults": "Afficher les résultats",
     "title": "Filtres",
     "to": "À",
-    "years": "Année de création"
+    "years": "Année de création",
+    "kind": "Type",
+    "kindAll": "Tous les types",
+    "kindPatent": "Brevet",
+    "kindEnterprise": "Fiche entreprise / projet",
+    "kindOpenHardware": "Matériel libre",
+    "kindCurated": "Sélectionné"
   },
   "Footer": {
     "credit": "Réalisé par T. Chams à l'incubateur de Tébessa.",
@@ -916,5 +1025,11 @@
     "rateLimited": "Trop de requêtes. Veuillez patienter puis réessayer.",
     "unavailable": "Le modèle IA local n’est pas disponible. Vérifiez qu’Ollama fonctionne et que le modèle est téléchargé.",
     "error": "Impossible d’obtenir une réponse. Réessayez."
+  },
+  "Splash": {
+    "wordmark": "AL MULHIM",
+    "overline": "LES ARCHIVES DES IDÉES ALGÉRIENNES",
+    "tagline": "Là où les idées algériennes deviennent des projets.",
+    "reference": "FONDÉ 2026 — DZ"
   }
 }

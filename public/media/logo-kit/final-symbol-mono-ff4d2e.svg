@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none"><title>Al Mulhim</title>
+  
+  <path
+    fill="#ff4d2e"
+    d="M36 212V44h40l52 68 52-68h40v168h-36V102l-56 72-56-72v110H36Z"
+  />
+  <path
+    fill="#ff4d2e"
+    d="M128 88l18-24-18-24-18 24 18 24Z"
+  />
+</svg>

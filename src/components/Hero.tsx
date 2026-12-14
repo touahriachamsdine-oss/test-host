@@ -41,13 +41,13 @@ export async function Hero({
         : 'border border-line bg-surface text-ink/65';
 
   return (
-    <section className="mx-auto max-w-6xl px-4 pt-10 sm:px-6 sm:pt-14">
+    <section className="mx-auto max-w-6xl px-4 pt-8 sm:px-6 sm:pt-14">
       <div className={`grid items-center gap-10 ${feature ? 'lg:grid-cols-[1.05fr_0.95fr] lg:gap-16' : ''}`}>
         <div>
           <p dir="ltr" className="font-mono text-xs leading-5 text-ink/45">
             {t('publication')}
           </p>
-          <h1 className="mt-5 max-w-2xl text-[34px] font-medium leading-[1.12] tracking-[-0.02em] text-ink sm:text-[44px]">
+          <h1 className="mt-5 max-w-2xl text-[28px] font-medium leading-[1.15] tracking-[-0.02em] text-ink sm:text-[44px] sm:leading-[1.12]">
             <BlurText
               as="span"
               text={t('title')}

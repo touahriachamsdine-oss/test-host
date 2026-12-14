@@ -113,7 +113,7 @@ export function DomainExplorer({ startups }: { startups: Startup[] }) {
           onClick={() => setSheetOpen(false)}
         >
           <div
-            className="absolute inset-x-0 bottom-0 max-h-[85vh] overflow-y-auto bg-surface p-5 pb-8"
+            className="absolute inset-x-0 bottom-0 max-h-[85vh] overflow-y-auto rounded-t-2xl border-t border-line bg-surface p-5 pb-8"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-4 flex items-center justify-between pb-3">
@@ -122,7 +122,7 @@ export function DomainExplorer({ startups }: { startups: Startup[] }) {
                 type="button"
                 onClick={() => setSheetOpen(false)}
                 aria-label={t('close')}
-                className="p-1 text-ink/65 hover:text-ink"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-ink/65 hover:bg-line/20 hover:text-ink"
               >
                 <X size={18} aria-hidden />
               </button>

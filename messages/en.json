@@ -13,7 +13,11 @@
       "topProjects": "Most consulted projects",
       "totalViews": "Page views",
       "viewsByDay": "Views per day (30 days)",
-      "visitors": "visitors"
+      "visitors": "visitors",
+      "projectsBreakdown": "Projects (total / verified / pending / rejected)",
+      "reportsBreakdown": "Reports (open / resolved / dismissed)",
+      "staffBreakdown": "Staff users (active / disabled)",
+      "membersBreakdown": "Members (total / banned)"
     },
     "brand": {
       "title": "Al Mulhim"
@@ -271,7 +275,26 @@
       "sourceLabel": "English source (reference)",
       "subtitle": "Edit the French and Arabic versions shown on the public site. English remains the source of truth.",
       "title": "Translations",
-      "translated": "Translated"
+      "translated": "Translated",
+      "help": "Pick a project, then click French or Arabic to edit the public translation. English is the reference (read-only). Fill the fields in the selected language and click Save.",
+      "fieldName": "Project name",
+      "fieldCountry": "Country",
+      "fieldSubDomain": "Sub-domain",
+      "fieldShortDescription": "Short description",
+      "fieldTechnology": "Technology",
+      "fieldWhyRelevant": "Why it matters for Algeria",
+      "editFrench": "Edit French",
+      "editArabic": "Edit Arabic",
+      "sourceHint": "English reference (read-only)",
+      "fieldHistory": "History",
+      "fieldHqCity": "HQ city",
+      "fieldConcept": "Concept / how it works",
+      "fieldMainSellers": "Main sellers / references (one per line)",
+      "fieldTeamRec": "Recommended team (one per line: role | count)",
+      "fieldBuildApproach": "Build approach",
+      "fieldProductIssues": "Product issues / risks",
+      "fieldAlgeriaValue": "Value for Algeria",
+      "richFieldsTitle": "Detailed fields (shown on project page)"
     },
     "users": {
       "colDomain": "Domain",
@@ -295,7 +318,22 @@
       "roleLabel": "Role",
       "subtitle": "No public sign-up: only these accounts can sign in. Every role change is logged.",
       "successCreated": "Guest account created: {email}",
-      "title": "Guest accounts"
+      "title": "Guest accounts",
+      "colStatus": "Status",
+      "active": "Active",
+      "disabled": "Disabled",
+      "deactivate": "Deactivate",
+      "activate": "Activate",
+      "membersTitle": "Public members",
+      "membersSubtitle": "Community accounts (students/teachers). Ban prevents login.",
+      "ban": "Ban",
+      "unban": "Unban",
+      "banned": "Banned",
+      "notBanned": "Active",
+      "banReasonPlaceholder": "Reason (optional)",
+      "noMembers": "No members yet.",
+      "colCollege": "College",
+      "colType": "Type"
     },
     "reportsPage": {
       "title": "Problem reports",
@@ -320,7 +358,10 @@
       "reasonTranslation": "Translation",
       "reasonBrokenLink": "Broken link",
       "reasonDuplicate": "Duplicate",
-      "reasonOther": "Other"
+      "reasonOther": "Other",
+      "status_open": "Open",
+      "status_resolved": "Resolved",
+      "status_dismissed": "Dismissed"
     },
     "digestPage": {
       "title": "Email digest",
@@ -355,7 +396,7 @@
     "errorSerialRequired": "Enter your student serial number.",
     "errorWeakPassword": "Your password must be at least 8 characters.",
     "gradeLabel": "Grade",
-    "gradePlaceholder": "e.g. Maître de conférences B",
+    "gradePlaceholder": "Select...",
     "haveAccount": "Already have an account?",
     "loginSubtitle": "Save and track the deep-tech startups you want to build in Algeria.",
     "loginTitle": "Sign in",
@@ -372,12 +413,65 @@
     "signIn": "Sign in",
     "signInAccountAlt": "Sign-in account icon",
     "specialtyLabel": "Specialty",
-    "specialtyPlaceholder": "e.g. Computer science",
+    "specialtyPlaceholder": "Select...",
     "studyYearLabel": "Study year",
     "studyYearOption": "Year {year}",
     "submit": "Sign in",
     "submitting": "Signing in…",
-    "welcome": "Welcome back!"
+    "welcome": "Welcome back!",
+    "specialtyOptions": {
+      "computer_science": "Computer science",
+      "ai_data_science": "AI / Data science",
+      "software_engineering": "Software engineering",
+      "networks_security": "Networks & security",
+      "electronics": "Electronics",
+      "electrical_engineering": "Electrical engineering",
+      "automation_robotics": "Automation / Robotics",
+      "mechanical_engineering": "Mechanical engineering",
+      "civil_engineering": "Civil engineering",
+      "process_engineering": "Process engineering",
+      "chemical_engineering": "Chemical engineering",
+      "industrial_engineering": "Industrial engineering",
+      "energy_renewable": "Energy / Renewable energy",
+      "telecommunications": "Telecommunications",
+      "biotechnology": "Biotechnology",
+      "biology": "Biology",
+      "medicine": "Medicine",
+      "pharmacy": "Pharmacy",
+      "dentistry": "Dentistry",
+      "mathematics": "Mathematics",
+      "physics": "Physics",
+      "chemistry": "Chemistry",
+      "materials_science": "Materials science",
+      "earth_sciences": "Earth / Geology",
+      "architecture": "Architecture",
+      "urban_planning": "Urban planning",
+      "agronomy": "Agronomy",
+      "veterinary": "Veterinary",
+      "economics_management": "Economics / Management",
+      "finance_accounting": "Finance / Accounting",
+      "law": "Law",
+      "political_science": "Political science",
+      "languages": "Languages / Literature",
+      "education": "Education sciences",
+      "other": "Other (specify)"
+    },
+    "gradeOptions": {
+      "professor": "Professor",
+      "mca": "MCA (Maître de conférences A)",
+      "mcb": "MCB (Maître de conférences B)",
+      "maa": "MAA (Maître assistant A)",
+      "mab": "MAB (Maître assistant B)",
+      "assistant": "Assistant",
+      "doctoral": "Doctoral candidate",
+      "vacataire": "Part-time lecturer",
+      "engineer": "Engineer",
+      "technician": "Technician",
+      "other": "Other (specify)"
+    },
+    "specialtyOtherPlaceholder": "Type your specialty",
+    "gradeOtherPlaceholder": "Type your grade/title",
+    "selectPlaceholder": "Select..."
   },
   "AuthGate": {
     "close": "Close",
@@ -431,7 +525,16 @@
     "title": "Build together",
     "totalPeople": "{count, plural, =0 {No one yet} one {# person wants to build it} other {# people want to build it}}",
     "yourProjects": "Projects you want to build",
-    "yourProjectsEmpty": "Nothing yet. Open any project and press “I want to build this”."
+    "yourProjectsEmpty": "Nothing yet. Open any project and press “I want to build this”.",
+    "howTitle": "How it works",
+    "howStep1": "Browse projects and open one you want to build.",
+    "howStep2": "Press \"I want to build this\" on the project page.",
+    "howStep3": "Come back here to see classmates from your college who picked the same projects.",
+    "browseProjects": "Browse projects",
+    "exploreSectors": "Explore sectors",
+    "startPicking": "Pick a project",
+    "completeProfile": "Complete your profile",
+    "collegeBoardEmptyHint": "When classmates mark a project, it will appear here."
   },
   "Compare": {
     "addingSlot": "Adding to slot {slot}",
@@ -516,7 +619,13 @@
     "showResults": "Show results",
     "title": "Filters",
     "to": "To",
-    "years": "Year founded"
+    "years": "Year founded",
+    "kind": "Type",
+    "kindAll": "All types",
+    "kindPatent": "Patent",
+    "kindEnterprise": "Company / project file",
+    "kindOpenHardware": "Open hardware",
+    "kindCurated": "Curated"
   },
   "Footer": {
     "credit": "Built by T. Chams at the Tebessa Incubator.",
@@ -916,5 +1025,11 @@
     "rateLimited": "Too many requests. Please wait a moment and try again.",
     "unavailable": "The local AI model is not available. Make sure Ollama is running and the model is downloaded.",
     "error": "Could not get an answer. Try again."
+  },
+  "Splash": {
+    "wordmark": "AL MULHIM",
+    "overline": "THE ALGERIAN IDEAS ARCHIVE",
+    "tagline": "Where Algerian ideas become projects.",
+    "reference": "EST. 2026 — DZ"
   }
 }

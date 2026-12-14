@@ -30,19 +30,19 @@ export function StartupRow({
   return (
     <Link
       href={`/startup/${startup.id}`}
-      data-cursor="card"
-      className={`group card-soft grid-guard relative flex h-full flex-col gap-2 p-3 sm:p-4 ${className ?? ''}`}
+      data-reveal="up"
+      className={`group card-soft grid-guard hover-lift relative flex h-full flex-col gap-2 p-3 sm:p-4 ${className ?? ''}`}
     >
       <span className="flex items-start justify-between gap-2">
         <span className="flex min-w-0 items-center gap-1.5">
           <span
             dir="ltr"
-            className="shrink-0 rounded border border-line px-1.5 py-0.5 font-mono text-[11px] leading-4 tabular-nums text-ink/65"
+            className="shrink-0 rounded bg-accent/12 px-1.5 py-0.5 font-mono text-[11px] leading-4 tabular-nums text-accent"
           >
             {code}
           </span>
           {sourceKind !== 'curated' && (
-            <span className="shrink-0 rounded border border-line px-1 font-mono text-[10px] leading-4 text-ink/45">
+            <span className="shrink-0 rounded bg-paper/60 px-1.5 py-0.5 font-mono text-[10px] leading-4 text-ink/55">
               {sourceT(sourceKind)}
             </span>
           )}

@@ -24,7 +24,15 @@ export async function POST(request: Request) {
       subDomain: body.subDomain,
       shortDescription: body.shortDescription,
       technology: body.technology,
-      whyRelevant: body.whyRelevant
+      whyRelevant: body.whyRelevant,
+      history: body.history,
+      hqCity: body.hqCity,
+      concept: body.concept,
+      mainSellers: body.mainSellers,
+      teamRec: body.teamRec,
+      buildApproach: body.buildApproach,
+      productIssues: body.productIssues,
+      algeriaValue: body.algeriaValue
     });
     return NextResponse.json({ translation });
   } catch (error) {

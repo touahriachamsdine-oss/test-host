@@ -1,6 +1,7 @@
-﻿import { getTranslations } from 'next-intl/server';
+import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { DATASET_LICENSE, DATASET_VERSION } from '@/lib/dataset-meta';
+import { Logo } from '@/components/Logo';
 
 export async function Footer() {
   const t = await getTranslations('Footer');
@@ -23,11 +24,11 @@ export async function Footer() {
   ];
 
   return (
-    <footer className="border-t border-line print:hidden">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
+    <footer className="print:hidden">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-8 sm:px-6 sm:py-12 md:grid-cols-[1.4fr_1fr_1fr]">
         <div className="max-w-sm">
-          <p className="flex items-baseline gap-1.5">
-            <span className="text-base font-medium  text-ink">{nav('brand')}</span>
+          <p className="flex items-center gap-2">
+            <Logo size={42} className="text-ink" />
             <span className="font-mono text-sm font-medium text-ink/45">{nav('brandTag')}</span>
           </p>
           <p className="mt-2 text-sm leading-6 text-ink/65">{t('tagline')}</p>
@@ -57,7 +58,7 @@ export async function Footer() {
         </nav>
       </div>
 
-      <div className="border-t border-line">
+      <div>
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-4 text-xs text-ink/45 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p>
             © {new Date().getFullYear()} {nav('brand')} {nav('brandTag')} — {t('rights')}
@@ -77,20 +78,22 @@ export async function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-line overflow-hidden py-5" aria-label="Supporting institutions">
+      <div className="overflow-hidden py-6" aria-label="Supporting institutions">
         <div className="logo-marquee" dir="ltr">
           <div className="logo-marquee-track">
-            {[...logos, ...logos, ...logos, ...logos].map((logo, i) => (
-              <img
-                key={`${logo.src}-${i}`}
-                src={logo.src}
-                alt={i < logos.length ? logo.alt : ''}
-                aria-hidden={i >= logos.length ? true : undefined}
-                className="h-10 w-auto max-w-[280px] shrink-0 object-contain opacity-80 sm:h-12"
-                loading="lazy"
-                decoding="async"
-              />
-            ))}
+            {Array.from({ length: 10 }).flatMap((_, group) =>
+              logos.map((logo) => (
+                <img
+                  key={`${logo.src}-${group}`}
+                  src={logo.src}
+                  alt={group === 0 ? logo.alt : ''}
+                  aria-hidden={group === 0 ? undefined : true}
+                  className="h-12 w-auto max-w-[260px] shrink-0 object-contain opacity-90 sm:h-20 sm:max-w-[420px]"
+                  loading="lazy"
+                  decoding="async"
+                />
+              ))
+            )}
           </div>
         </div>
       </div>

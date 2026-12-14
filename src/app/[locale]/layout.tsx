@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { NextIntlClientProvider, hasLocale } from 'next-intl';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { SessionProvider } from 'next-auth/react';
-import { IBM_Plex_Mono, IBM_Plex_Sans, IBM_Plex_Sans_Arabic } from 'next/font/google';
+import { Gulzar, IBM_Plex_Mono, IBM_Plex_Sans, IBM_Plex_Sans_Arabic } from 'next/font/google';
 
 import { routing } from '@/i18n/routing';
 import { Navbar } from '@/components/Navbar';
@@ -11,7 +11,8 @@ import { Footer } from '@/components/Footer';
 import { PageTracker } from '@/components/PageTracker';
 import { ServiceWorker } from '@/components/ServiceWorker';
 import { SiteBackground } from '@/components/SiteBackground';
-import { CustomCursor } from '@/components/CustomCursor';
+import { SplashScreen } from '@/components/SplashScreen';
+import { ScrollReveal } from '@/components/ScrollReveal';
 import '../../globals.css';
 
 const plex = IBM_Plex_Sans({
@@ -32,6 +33,13 @@ const plexMono = IBM_Plex_Mono({
   subsets: ['latin'],
   weight: ['400', '500'],
   variable: '--font-plex-mono',
+  display: 'swap'
+});
+
+const logoArabic = Gulzar({
+  subsets: ['arabic'],
+  weight: ['400'],
+  variable: '--font-logo-arabic',
   display: 'swap'
 });
 
@@ -63,7 +71,7 @@ export default async function LocaleLayout({
       lang={locale}
       dir={locale === 'ar' ? 'rtl' : 'ltr'}
       data-theme="dark"
-      className={`${plex.variable} ${plexArabic.variable} ${plexMono.variable}`}
+      className={`${plex.variable} ${plexArabic.variable} ${plexMono.variable} ${logoArabic.variable}`}
     >
       <body className="font-sans bg-paper text-ink antialiased">
         <a
@@ -75,7 +83,9 @@ export default async function LocaleLayout({
         <NextIntlClientProvider>
           <SessionProvider>
             <SiteBackground />
-            <div className="relative z-10">
+            <SplashScreen />
+            <ScrollReveal />
+            <div className="relative z-10 overflow-x-clip">
               <Navbar />
               <PageTracker />
               <main id="main-content" tabIndex={-1}>
@@ -83,7 +93,6 @@ export default async function LocaleLayout({
               </main>
               <Footer />
             </div>
-            <CustomCursor />
             <ServiceWorker />
           </SessionProvider>
         </NextIntlClientProvider>

@@ -1,10 +1,16 @@
 import 'server-only';
-import NextAuth from 'next-auth';
+import NextAuth, { CredentialsSignin } from 'next-auth';
 import Credentials from 'next-auth/providers/credentials';
 import bcrypt from 'bcryptjs';
 import { getUserByEmail } from '@/lib/admin';
-import { getMemberByEmail } from '@/lib/members';
+import { getMemberByEmail, isMemberEmailVerified } from '@/lib/members';
+import { isSmtpConfigured } from '@/lib/mailer';
+import { query } from '@/lib/db';
 import { rateLimit } from '@/lib/rate-limit';
+
+class EmailNotVerifiedError extends CredentialsSignin {
+  code = 'email_not_verified';
+}
 
 function allowLogin(email: string): boolean {
   return rateLimit(`login:${email}`, 25, 15 * 60_000).allowed;
@@ -50,6 +56,10 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           console.error(`[auth:admin] wrong password: ${email}`);
           return null;
         }
+        if (user.isActive === false) {
+          console.error(`[auth:admin] deactivated user: ${email}`);
+          return null;
+        }
 
         return {
           id: user.id,
@@ -90,6 +100,14 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           console.error(`[auth:member] wrong password: ${email}`);
           return null;
         }
+        if ((member as { isBanned?: boolean }).isBanned) {
+          console.error(`[auth:member] banned member: ${email}`);
+          return null;
+        }
+        if (isSmtpConfigured() && !(await isMemberEmailVerified(member.id))) {
+          console.error(`[auth:member] unverified email: ${email}`);
+          throw new EmailNotVerifiedError();
+        }
 
         return {
           id: member.id,
@@ -107,10 +125,32 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         token.id = user.id;
         token.role = (user as { role?: string }).role ?? 'team';
         token.teamDomain = (user as { teamDomain?: string | null }).teamDomain ?? null;
+        token.revoked = false;
+      } else if (token.id) {
+        try {
+          if (token.role === 'member') {
+            const rows = await query<{ is_banned: boolean | null }>(
+              `SELECT is_banned FROM members WHERE id = $1`,
+              [String(token.id)]
+            );
+            if (!rows.length || rows[0].is_banned) token.revoked = true;
+          } else {
+            const rows = await query<{ is_active: boolean | null }>(
+              `SELECT is_active FROM users WHERE id = $1`,
+              [String(token.id)]
+            );
+            if (!rows.length || rows[0].is_active === false) token.revoked = true;
+          }
+        } catch {
+          // keep existing token on transient DB error
+        }
       }
       return token;
     },
     async session({ session, token }) {
+      if (token.revoked) {
+        return null as never;
+      }
       if (session.user) {
         session.user.id = token.id as string;
         session.user.role = ((token.role as string | undefined) ?? 'team') as

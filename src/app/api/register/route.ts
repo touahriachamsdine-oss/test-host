@@ -2,7 +2,13 @@ import { NextRequest, NextResponse } from 'next/server';
 import bcrypt from 'bcryptjs';
 import { assertSameOrigin } from '@/lib/csrf';
 import { rateLimit } from '@/lib/rate-limit';
-import { createMember, normalizeEmail } from '@/lib/members';
+import {
+  createMember,
+  normalizeEmail,
+  createEmailVerificationToken,
+  markMemberEmailVerified
+} from '@/lib/members';
+import { isSmtpConfigured, getPublicAppUrl, sendVerificationEmail } from '@/lib/mailer';
 import { memberRegistrationSchema } from '@/lib/validation';
 import { ConflictError, ForbiddenError } from '@/lib/db';
 
@@ -47,8 +53,11 @@ export async function POST(request: NextRequest) {
 
   const passwordHash = await bcrypt.hash(parsed.data.password, 12);
 
+  let createdId: string;
+  let createdEmail: string;
+  let createdName: string;
   try {
-    await createMember({
+    const member = await createMember({
       name: parsed.data.name,
       email: normalizeEmail(parsed.data.email),
       passwordHash,
@@ -59,6 +68,9 @@ export async function POST(request: NextRequest) {
       specialty: parsed.data.specialty,
       grade: parsed.data.roleType === 'teacher' ? (parsed.data.grade || null) : null
     });
+    createdId = member.id;
+    createdEmail = member.email;
+    createdName = member.name;
   } catch (error) {
     if (error instanceof ConflictError) {
       return NextResponse.json({ error: 'email_taken' }, { status: 409 });
@@ -66,5 +78,13 @@ export async function POST(request: NextRequest) {
     throw error;
   }
 
-  return NextResponse.json({ ok: true });
+  if (isSmtpConfigured()) {
+    const token = await createEmailVerificationToken(createdId);
+    const verifyUrl = `${getPublicAppUrl(request.nextUrl.origin)}/verify-email?token=${encodeURIComponent(token)}`;
+    await sendVerificationEmail({ to: createdEmail, name: createdName, verifyUrl });
+    return NextResponse.json({ ok: true, requiresVerification: true });
+  }
+
+  await markMemberEmailVerified(createdId);
+  return NextResponse.json({ ok: true, requiresVerification: false });
 }

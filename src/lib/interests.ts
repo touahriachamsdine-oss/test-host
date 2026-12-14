@@ -2,9 +2,12 @@ import 'server-only';
 import { query } from '@/lib/db';
 
 export interface InterestedMember {
+  id: string;
   name: string;
   collegeId: string | null;
   studyYear: number | null;
+  specialty: string | null;
+  roleType: string | null;
 }
 
 export interface BoardProject {
@@ -47,19 +50,29 @@ export async function countInterest(startupId: string): Promise<number> {
 }
 
 export async function getInterestedMembers(startupId: string, limit = 12): Promise<InterestedMember[]> {
-  const rows = await query<{ name: string; college_id: string | null; study_year: number | null }>(
-    `SELECT m.name, m.college_id, m.study_year
+  const rows = await query<{
+    id: string;
+    name: string;
+    college_id: string | null;
+    study_year: number | null;
+    specialty: string | null;
+    role_type: string | null;
+  }>(
+    `SELECT m.id::text AS id, m.name, m.college_id, m.study_year, m.specialty, m.role_type
      FROM startup_interests i
      JOIN members m ON m.id = i.member_id
-     WHERE i.startup_id = $1
+     WHERE i.startup_id = $1 AND COALESCE(m.is_banned, false) = false
      ORDER BY i.created_at ASC
      LIMIT $2`,
     [startupId, limit]
   );
   return rows.map((row) => ({
+    id: String(row.id),
     name: String(row.name),
     collegeId: row.college_id ? String(row.college_id) : null,
-    studyYear: row.study_year === null ? null : Number(row.study_year)
+    studyYear: row.study_year === null ? null : Number(row.study_year),
+    specialty: row.specialty ? String(row.specialty) : null,
+    roleType: row.role_type ? String(row.role_type) : null
   }));
 }
 
@@ -117,6 +130,33 @@ export async function getCollegeBoard(collegeId: string, limit = 12): Promise<Bo
     domain: String(row.domain),
     shortDescription: String(row.short_description ?? ''),
     classmates: Number(row.classmates ?? 0),
+    total: Number(row.total ?? 0)
+  }));
+}
+
+export async function getNationalBoard(limit = 12): Promise<BoardProject[]> {
+  const rows = await query<{
+    id: string;
+    name: string;
+    domain: string;
+    short_description: string;
+    total: string;
+  }>(
+    `SELECT s.id, s.name, s.domain, s.short_description,
+            COUNT(*)::text AS total
+     FROM startup_interests i
+     JOIN startups s ON s.id = i.startup_id
+     GROUP BY s.id, s.name, s.domain, s.short_description
+     ORDER BY COUNT(*) DESC, s.name
+     LIMIT $1`,
+    [limit]
+  );
+  return rows.map((row) => ({
+    id: String(row.id),
+    name: String(row.name),
+    domain: String(row.domain),
+    shortDescription: String(row.short_description ?? ''),
+    classmates: Number(row.total ?? 0),
     total: Number(row.total ?? 0)
   }));
 }

@@ -1,4 +1,4 @@
-﻿import { getLocale, getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { Hero } from '@/components/Hero';
 import { MethodNote } from '@/components/MethodNote';
 import { FacilityShowcase } from '@/components/FacilityShowcase';
@@ -54,7 +54,7 @@ export default async function HomePage() {
             <p className="max-w-lg text-sm text-ink/65">{goodT('subtitle')}</p>
           </Reveal>
 
-          <ResultsGrid preset="ledger" className="mt-8">
+          <ResultsGrid preset="cards" className="mt-8">
             {easy.rows.map((startup) => (
               <StartupRow
                 key={startup.id}
@@ -97,7 +97,7 @@ export default async function HomePage() {
               <p className="text-sm text-ink/65">{browseT('subtitle')}</p>
             </Reveal>
 
-            <ResultsGrid preset="ledger" className="mt-8">
+            <ResultsGrid preset="directory" className="mt-8">
               {recent.map((startup) => (
                 <StartupRow key={startup.id} startup={startup} similar={similar[startup.id]} />
               ))}
@@ -117,7 +117,7 @@ export default async function HomePage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 pb-20 pt-4 sm:px-6">
-        <div className="grid gap-px border border-line bg-line sm:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-3">
           {[
             { href: '/map', title: mapT('title'), text: mapT('subtitle') },
             { href: '/data', title: dataT('title'), text: dataT('subtitle') },
@@ -126,7 +126,7 @@ export default async function HomePage() {
             <Link
               key={card.href}
               href={card.href}
-              className="ring-focus group bg-paper p-5 transition-colors hover:bg-surface"
+              className="ring-focus card-soft group p-5"
             >
               <span className="flex items-center justify-between gap-3 text-sm font-medium text-ink">
                 {card.title}

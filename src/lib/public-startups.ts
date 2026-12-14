@@ -169,6 +169,7 @@ export interface DirectoryFilters {
   yearMax?: number;
   sort?: string;
   buildable?: string;
+  kind?: string;
 }
 
 const DIRECTORY_ORDER: Record<string, string> = {
@@ -232,6 +233,15 @@ export async function browseStartups(
     clauses.push(
       `team_rec IS NOT NULL AND product_issues IS NOT NULL AND build_approach IS NOT NULL AND latitude IS NOT NULL`
     );
+  }
+  if (filters.kind === 'patent') {
+    clauses.push(`id LIKE 'pt-%'`);
+  } else if (filters.kind === 'enterpriseFile') {
+    clauses.push(`id LIKE 'ae-%'`);
+  } else if (filters.kind === 'openHardware') {
+    clauses.push(`id LIKE 'oh-%'`);
+  } else if (filters.kind === 'curated') {
+    clauses.push(`id NOT LIKE 'pt-%' AND id NOT LIKE 'ae-%' AND id NOT LIKE 'oh-%'`);
   }
 
   const where = clauses.join(' AND ');

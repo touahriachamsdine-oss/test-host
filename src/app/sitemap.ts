@@ -7,7 +7,14 @@ export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
-  const ids = await getAllStartupIds();
+  let ids: string[] = [];
+  try {
+    ids = await getAllStartupIds();
+  } catch (error) {
+    // During Docker build (or when DB is temporarily unavailable) fall back to
+    // static pages so the build/runtime does not fail.
+    console.warn('sitemap: could not load startup ids, using static entries only', error);
+  }
 
   const staticPaths = ['/', '/browse', ...DOMAINS.map((domain) => `/domain/${domain.slug}`)];
 

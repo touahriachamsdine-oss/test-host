@@ -49,7 +49,7 @@ function fillRegisterForm({ password = 'secret123' }: { password?: string } = {}
   fireEvent.change(screen.getByLabelText(/email/i), { target: { value: 'nadia@example.dz' } });
   fireEvent.change(screen.getByLabelText(/password/i), { target: { value: password } });
   fireEvent.change(screen.getByLabelText(/institution/i), { target: { value: 'other' } });
-  fireEvent.change(screen.getByLabelText(/specialty/i), { target: { value: 'Computer science' } });
+  fireEvent.change(screen.getByLabelText(/specialty/i), { target: { value: 'computer_science' } });
   fireEvent.change(screen.getByLabelText(/student serial number/i), { target: { value: '202312345' } });
 }
 
@@ -136,7 +136,7 @@ describe('RegisterForm', () => {
             password: 'secret123',
             roleType: 'student',
             collegeId: 'other',
-            specialty: 'Computer science',
+            specialty: 'computer_science',
             studentSerial: '202312345',
             studyYear: 1,
             grade: ''

@@ -99,7 +99,7 @@ function LoginFormInner() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               className="admin-input"
-              placeholder="••••••••"
+              placeholder="********"
             />
           </div>
           <button

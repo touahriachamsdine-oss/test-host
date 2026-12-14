@@ -3,9 +3,10 @@
 import { useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { signIn } from 'next-auth/react';
-import { GraduationCap, LogIn, UserRound } from 'lucide-react';
+import { GraduationCap, LogIn, MailCheck, UserRound } from 'lucide-react';
 import { Link, useRouter } from '@/i18n/navigation';
 import { COLLEGES, collegeLabel } from '@/data/colleges';
+import { SPECIALTY_GROUPS, specialtyLabel, specialtyGroupLabel } from '@/data/specialties';
 
 function PanelShell({ children, wide = false }: { children: React.ReactNode; wide?: boolean }) {
   return (
@@ -21,17 +22,65 @@ function fieldClass() {
 
 const labelClass = 'text-sm font-medium text-ink/65';
 
+const VERIFY_COPY: Record<
+  string,
+  {
+    verifyNeeded: string;
+    resendBtn: string;
+    resending: string;
+    resent: string;
+    checkInboxTitle: string;
+    checkInboxBody: string;
+    goSignIn: string;
+  }
+> = {
+  en: {
+    verifyNeeded: 'Please confirm your email address before signing in.',
+    resendBtn: 'Resend confirmation email',
+    resending: 'Sending...',
+    resent: 'Confirmation email sent. Check your inbox.',
+    checkInboxTitle: 'Check your inbox',
+    checkInboxBody: 'We sent a confirmation link to your email address. Click it to activate your account, then sign in.',
+    goSignIn: 'Go to Sign in'
+  },
+  fr: {
+    verifyNeeded: 'Veuillez confirmer votre adresse e-mail avant de vous connecter.',
+    resendBtn: 'Renvoyer l’e-mail de confirmation',
+    resending: 'Envoi...',
+    resent: 'E-mail de confirmation renvoyé. Vérifiez votre boîte.',
+    checkInboxTitle: 'Vérifiez votre boîte de réception',
+    checkInboxBody: 'Un lien de confirmation vient d’être envoyé à votre adresse. Cliquez dessus pour activer votre compte.',
+    goSignIn: 'Aller à la connexion'
+  },
+  ar: {
+    verifyNeeded: 'يرجى تأكيد بريدك الإلكتروني قبل تسجيل الدخول.',
+    resendBtn: 'إعادة إرسال رابط التأكيد',
+    resending: 'جاري الإرسال...',
+    resent: 'تم إرسال رابط التأكيد. تفقد بريدك الإلكتروني.',
+    checkInboxTitle: 'تفقد بريدك الإلكتروني',
+    checkInboxBody: 'أرسلنا رابط تأكيد إلى بريدك الإلكتروني. اضغط عليه لتفعيل حسابك ثم سجّل الدخول.',
+    goSignIn: 'الذهاب لتسجيل الدخول'
+  }
+};
+
 export function LoginForm({ callbackUrl = '/' }: { callbackUrl?: string }) {
   const t = useTranslations('Auth');
+  const locale = useLocale();
+  const vc = VERIFY_COPY[locale] ?? VERIFY_COPY.en;
   const router = useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [needsVerify, setNeedsVerify] = useState(false);
+  const [resending, setResending] = useState(false);
+  const [resent, setResent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
   async function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
     setError(null);
+    setNeedsVerify(false);
+    setResent(false);
     setSubmitting(true);
     const result = await signIn('member-credentials', {
       email,
@@ -40,11 +89,29 @@ export function LoginForm({ callbackUrl = '/' }: { callbackUrl?: string }) {
     });
     setSubmitting(false);
     if (result?.error) {
-      setError(t('errorInvalidCredentials'));
+      if ((result as { code?: string }).code === 'email_not_verified') {
+        setNeedsVerify(true);
+        setError(vc.verifyNeeded);
+      } else {
+        setError(t('errorInvalidCredentials'));
+      }
       return;
     }
     router.push(callbackUrl);
     router.refresh();
+  }
+
+  async function handleResend() {
+    if (!email) return;
+    setResending(true);
+    setResent(false);
+    await fetch('/api/auth/resend-verification', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email })
+    }).catch(() => null);
+    setResending(false);
+    setResent(true);
   }
 
   return (
@@ -66,9 +133,22 @@ export function LoginForm({ callbackUrl = '/' }: { callbackUrl?: string }) {
       </div>
 
       {error && (
-        <p role="alert" className="mb-4 rounded-lg border border-flag-gold/40 bg-flag-gold/10 px-3 py-2.5 text-sm text-ink">
-          {error}
-        </p>
+        <div role="alert" className="mb-4 rounded-xl bg-signal/15 px-3.5 py-2.5 text-sm text-ink">
+          <p>{error}</p>
+          {needsVerify && (
+            <div className="mt-2">
+              <button
+                type="button"
+                disabled={resending}
+                onClick={handleResend}
+                className="text-xs font-medium text-accent underline underline-offset-2 hover:text-ink disabled:opacity-60"
+              >
+                {resending ? vc.resending : vc.resendBtn}
+              </button>
+              {resent && <p className="mt-1 text-xs text-accent">{vc.resent}</p>}
+            </div>
+          )}
+        </div>
       )}
 
       <form onSubmit={handleSubmit} className="mt-4 flex flex-col gap-4">
@@ -116,6 +196,10 @@ export function LoginForm({ callbackUrl = '/' }: { callbackUrl?: string }) {
   );
 }
 
+const GRADE_OPTIONS = [
+  'professor','mca','mcb','maa','mab','assistant','doctoral','vacataire','engineer','technician','other'
+] as const;
+
 export function RegisterForm({ callbackUrl = '/saved' }: { callbackUrl?: string }) {
   const t = useTranslations('Auth');
   const locale = useLocale();
@@ -123,17 +207,32 @@ export function RegisterForm({ callbackUrl = '/saved' }: { callbackUrl?: string 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [roleType, setRoleType] = useState<'student' | 'teacher'>('student');
+  const [roleType, setRoleType] = useState<'student' | 'teacher' | 'mentor' | 'founder'>('student');
   const [studentSerial, setStudentSerial] = useState('');
   const [collegeId, setCollegeId] = useState('');
   const [studyYear, setStudyYear] = useState('1');
   const [specialty, setSpecialty] = useState('');
+  const [specialtyOther, setSpecialtyOther] = useState('');
   const [grade, setGrade] = useState('');
+  const [gradeOther, setGradeOther] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [emailTaken, setEmailTaken] = useState(false);
+  const [pendingVerify, setPendingVerify] = useState(false);
+  const [resendingReg, setResendingReg] = useState(false);
+  const [resentReg, setResentReg] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
   const isStudent = roleType === 'student';
+  const isTeacher = roleType === 'teacher';
+  const extraRoleLabels: Record<'mentor' | 'founder', Record<string, string>> = {
+    mentor: { en: 'Incubator / Mentor', fr: 'Incubateur / Mentor', ar: 'حاضنة / مؤطر' },
+    founder: { en: 'Founder / Partner', fr: 'Fondateur / Partenaire', ar: 'مؤسس / شريك' }
+  };
+  const roleLabelFor = (role: 'student' | 'teacher' | 'mentor' | 'founder') => {
+    if (role === 'student') return t('roleStudent');
+    if (role === 'teacher') return t('roleTeacher');
+    return extraRoleLabels[role][locale] ?? extraRoleLabels[role].en;
+  };
 
   async function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
@@ -151,7 +250,13 @@ export function RegisterForm({ callbackUrl = '/saved' }: { callbackUrl?: string 
       setError(t('errorSerialRequired'));
       return;
     }
-    if (!isStudent && grade.trim().length < 2) {
+    const specialtyValue = specialty === 'other' ? specialtyOther.trim() : specialty;
+    if (!specialtyValue || specialtyValue.length < 2) {
+      setError(t('errorInvalidField'));
+      return;
+    }
+    const gradeValue = grade === 'other' ? gradeOther.trim() : grade;
+    if (!isStudent && gradeValue.length < 2) {
       setError(t('errorGradeRequired'));
       return;
     }
@@ -167,10 +272,10 @@ export function RegisterForm({ callbackUrl = '/saved' }: { callbackUrl?: string 
           password,
           roleType,
           collegeId,
-          specialty,
+          specialty: specialtyValue,
           studentSerial: isStudent ? studentSerial : '',
           studyYear: isStudent ? Number(studyYear) : undefined,
-          grade: isStudent ? '' : grade
+          grade: isStudent ? '' : gradeValue
         })
       });
     } catch {
@@ -198,9 +303,53 @@ export function RegisterForm({ callbackUrl = '/saved' }: { callbackUrl?: string 
       }
       return;
     }
+    if (data && typeof data === 'object' && (data as { requiresVerification?: boolean }).requiresVerification) {
+      setPendingVerify(true);
+      return;
+    }
     await signIn('member-credentials', { email, password, redirect: false });
     router.push(callbackUrl);
     router.refresh();
+  }
+
+  if (pendingVerify) {
+    const vc = VERIFY_COPY[locale] ?? VERIFY_COPY.en;
+    return (
+      <PanelShell>
+        <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent/20 text-accent">
+          <MailCheck size={22} aria-hidden />
+        </span>
+        <h1 className="mt-4 text-xl font-semibold text-ink">{vc.checkInboxTitle}</h1>
+        <p className="mt-2 text-sm leading-6 text-ink/70">{vc.checkInboxBody}</p>
+        <div className="mt-5 flex flex-wrap items-center gap-3">
+          <Link
+            href="/login"
+            className="ring-focus inline-flex h-10 items-center justify-center rounded-lg bg-signal px-4 text-sm font-medium text-on-signal hover:bg-signal/90"
+          >
+            {vc.goSignIn}
+          </Link>
+          <button
+            type="button"
+            disabled={resendingReg}
+            onClick={async () => {
+              setResendingReg(true);
+              setResentReg(false);
+              await fetch('/api/auth/resend-verification', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email })
+              }).catch(() => null);
+              setResendingReg(false);
+              setResentReg(true);
+            }}
+            className="text-xs font-medium text-accent underline underline-offset-2 hover:text-ink disabled:opacity-60"
+          >
+            {resendingReg ? vc.resending : vc.resendBtn}
+          </button>
+        </div>
+        {resentReg && <p className="mt-2 text-xs text-accent">{vc.resent}</p>}
+      </PanelShell>
+    );
   }
 
   return (
@@ -282,7 +431,7 @@ export function RegisterForm({ callbackUrl = '/saved' }: { callbackUrl?: string 
             {t('roleLabel')}
           </legend>
           <div className="mt-1 grid grid-cols-2 gap-2">
-            {(['student', 'teacher'] as const).map((role) => {
+            {(['student', 'teacher', 'mentor', 'founder'] as const).map((role) => {
               const active = roleType === role;
               return (
                 <button
@@ -301,7 +450,7 @@ export function RegisterForm({ callbackUrl = '/saved' }: { callbackUrl?: string 
                   ) : (
                     <UserRound size={16} aria-hidden />
                   )}
-                  {role === 'student' ? t('roleStudent') : t('roleTeacher')}
+                  {roleLabelFor(role)}
                 </button>
               );
             })}
@@ -328,16 +477,35 @@ export function RegisterForm({ callbackUrl = '/saved' }: { callbackUrl?: string 
 
           <label className="block sm:col-span-2">
             <span className={labelClass}>{t('specialtyLabel')}</span>
-            <input
-              type="text"
+            <select
               required
-              minLength={2}
-              maxLength={120}
               value={specialty}
               onChange={(e) => setSpecialty(e.target.value)}
-              placeholder={t('specialtyPlaceholder')}
               className={fieldClass()}
-            />
+            >
+              <option value="">{t('specialtyPlaceholder')}</option>
+              {SPECIALTY_GROUPS.map((group) => (
+                <optgroup key={group.id} label={specialtyGroupLabel(group, locale)}>
+                  {group.items.map((item) => (
+                    <option key={item.id} value={item.id}>
+                      {specialtyLabel(item.id, locale)}
+                    </option>
+                  ))}
+                </optgroup>
+              ))}
+            </select>
+            {specialty === 'other' && (
+              <input
+                type="text"
+                required
+                minLength={2}
+                maxLength={120}
+                value={specialtyOther}
+                onChange={(e) => setSpecialtyOther(e.target.value)}
+                placeholder={t('specialtyOtherPlaceholder')}
+                className={`${fieldClass()} mt-2`}
+              />
+            )}
           </label>
 
           {isStudent ? (
@@ -371,21 +539,34 @@ export function RegisterForm({ callbackUrl = '/saved' }: { callbackUrl?: string 
                 </select>
               </label>
             </>
-          ) : (
+          ) : isTeacher ? (
             <label className="block sm:col-span-2">
               <span className={labelClass}>{t('gradeLabel')}</span>
-              <input
-                type="text"
+              <select
                 required
-                minLength={2}
-                maxLength={80}
                 value={grade}
                 onChange={(e) => setGrade(e.target.value)}
-                placeholder={t('gradePlaceholder')}
                 className={fieldClass()}
-              />
+              >
+                <option value="">{t('gradePlaceholder')}</option>
+                {GRADE_OPTIONS.map((opt) => (
+                  <option key={opt} value={opt}>{t(`gradeOptions.${opt}`)}</option>
+                ))}
+              </select>
+              {grade === 'other' && (
+                <input
+                  type="text"
+                  required
+                  minLength={2}
+                  maxLength={80}
+                  value={gradeOther}
+                  onChange={(e) => setGradeOther(e.target.value)}
+                  placeholder={t('gradeOtherPlaceholder')}
+                  className={`${fieldClass()} mt-2`}
+                />
+              )}
             </label>
-          )}
+          ) : null}
         </div>
 
         <button

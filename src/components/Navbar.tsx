@@ -6,6 +6,8 @@ import { useTranslations } from 'next-intl';
 import { useSession, signOut } from 'next-auth/react';
 import { Link, usePathname } from '@/i18n/navigation';
 import { LangSwitcher } from './LangSwitcher';
+import { ThemeSwitcher } from './ThemeSwitcher';
+import { Logo } from './Logo';
 
 export function Navbar() {
   const t = useTranslations('Navbar');
@@ -48,10 +50,20 @@ export function Navbar() {
     status === 'loading' ? null : status === 'authenticated' ? (
       <div className="flex items-center gap-2">
         <Link
+          href="/dashboard"
+          className={`ring-focus rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors ${
+            pathname.startsWith('/dashboard')
+              ? 'bg-accent/20 text-accent'
+              : 'bg-surface text-ink/75 hover:text-ink'
+          }`}
+        >
+          Dashboard
+        </Link>
+        <Link
           href="/profile"
           aria-label={t('profile')}
           title={name}
-          className="ring-focus flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line bg-surface text-sm font-medium text-ink"
+          className="ring-focus flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-surface text-sm font-medium text-ink"
         >
           {initial}
         </Link>
@@ -74,17 +86,13 @@ export function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 border-b transition-[background-color,border-color] duration-[var(--dur-base)] ease-[var(--ease-standard)] motion-reduce:transition-none print:hidden ${
-        scrolled ? 'border-line bg-paper' : 'border-transparent bg-transparent'
+      className={`sticky top-0 z-50 transition-[background-color] duration-[var(--dur-base)] ease-[var(--ease-standard)] motion-reduce:transition-none print:hidden ${
+        scrolled ? 'bg-paper/95 backdrop-blur-md' : 'bg-transparent'
       }`}
     >
       <div className="relative mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <Link href="/" className="ring-focus flex min-w-0 items-baseline gap-1.5">
-          <span className="text-base font-medium  text-ink">{t('brand')}</span>
-          <span className="font-mono text-sm font-medium text-ink/45">{t('brandTag')}</span>
-          <span className="hidden font-mono text-sm font-medium tabular-nums text-ink/45 sm:inline">
-            {t('edition')}
-          </span>
+        <Link href="/" className="ring-focus flex min-w-0 items-center">
+          <Logo size={42} className="text-ink" />
         </Link>
 
         <nav
@@ -107,6 +115,7 @@ export function Navbar() {
             </Link>
           ))}
           <div className="ms-1">{authControl}</div>
+          <ThemeSwitcher />
           <LangSwitcher />
         </nav>
 
@@ -127,7 +136,7 @@ export function Navbar() {
           data-testid="nav-panel"
           inert={!open}
           aria-hidden={open ? undefined : true}
-          className={`absolute start-0 end-0 top-full mt-2 rounded-xl border border-line bg-paper p-2 transition-[opacity,transform] duration-[var(--dur-base)] ease-[var(--ease-standard)] motion-reduce:transition-none lg:hidden ${
+          className={`absolute start-4 end-4 top-full mt-2 rounded-xl bg-surface p-2 shadow-lg transition-[opacity,transform] duration-[var(--dur-base)] ease-[var(--ease-standard)] motion-reduce:transition-none sm:start-6 sm:end-6 lg:hidden ${
             open
               ? 'visible translate-y-0 opacity-100'
               : 'invisible -translate-y-1 opacity-0 pointer-events-none'
@@ -150,9 +159,10 @@ export function Navbar() {
               </Link>
             ))}
           </nav>
-          <div className="mt-1 flex items-center justify-between gap-2 pt-2">
+          <div className="mt-2 flex items-center justify-between gap-2 pt-2">
             <div className="min-w-0">{authControl}</div>
             <div className="flex shrink-0 items-center gap-1">
+              <ThemeSwitcher />
               <LangSwitcher />
             </div>
           </div>

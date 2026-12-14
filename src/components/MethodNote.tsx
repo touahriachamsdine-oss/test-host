@@ -13,14 +13,14 @@ export async function MethodNote() {
 
   return (
     <section className="mx-auto max-w-6xl px-4 sm:px-6">
-      <div className="grid gap-8 border-t border-line py-12 md:grid-cols-2 md:gap-16">
+      <div className="grid gap-8 py-12 md:grid-cols-2 md:gap-16">
         <div>
           <h2 className="text-[22px] font-medium leading-8 text-ink">{t('title')}</h2>
           <p className="mt-2 max-w-xl text-base leading-7 text-ink/65">{t('intro')}</p>
         </div>
 
         <div className="flex flex-col gap-4">
-          <div className="rounded-lg border border-line bg-surface px-4 py-3">
+          <div className="rounded-lg bg-surface px-4 py-3">
             <span
               dir="ltr"
               className="font-mono text-sm font-medium tabular-nums text-ink"

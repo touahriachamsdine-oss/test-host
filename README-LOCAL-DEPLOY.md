@@ -1,4 +1,14 @@
-﻿# Al Mulhim - local hosting (quick start)
+# Al Mulhim - local hosting (quick start)
+
+
+## One-click hosting (recommended)
+
+- **Windows:** double-click host.bat (or run powershell -ExecutionPolicy Bypass -File .\host.ps1). 
+- **Linux (Ubuntu/Debian):** chmod +x host.sh && sudo ./host.sh.
+
+The script installs/checks Docker, creates .env with generated secrets, asks for the **domain name to host**, starts the web + local PostgreSQL (auto-loads ALL migrated data on first boot) + local AI (Ollama/Qwen), and (Linux) can configure Caddy + HTTPS.
+
+---
 
 **Full step-by-step guide (Windows + Linux, written for a non-technical person): [DEPLOY_PERSONAL_SERVER.md](./DEPLOY_PERSONAL_SERVER.md)**  
 It includes: automatic data load, verification, troubleshooting, and **server specs for multiple students**.

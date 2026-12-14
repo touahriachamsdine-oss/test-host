@@ -23,7 +23,7 @@ function assertRole(actor: Actor, roles: UserRole[]): void {
 
 export async function getUserByEmail(email: string): Promise<(AdminUser & { passwordHash: string }) | null> {
   const rows = await query(
-    `SELECT id, name, email, role, team_domain, password_hash, created_at
+    `SELECT id, name, email, role, team_domain, is_active, deactivated_at, password_hash, created_at
      FROM users WHERE email = $1`,
     [email]
   );
@@ -35,6 +35,8 @@ export async function getUserByEmail(email: string): Promise<(AdminUser & { pass
     email: String(row.email),
     role: String(row.role) as UserRole,
     teamDomain: row.team_domain ? String(row.team_domain) : null,
+    isActive: row.is_active !== false,
+    deactivatedAt: row.deactivated_at ? String(row.deactivated_at) : null,
     passwordHash: String(row.password_hash),
     createdAt: String(row.created_at)
   };
@@ -345,7 +347,7 @@ export async function setDuplicateFlag(
 export async function listUsers(actor: Actor): Promise<AdminUser[]> {
   assertRole(actor, ['admin']);
   const rows = await query(
-    `SELECT id, name, email, role, team_domain, created_at
+    `SELECT id, name, email, role, team_domain, is_active, deactivated_at, created_at
      FROM users ORDER BY created_at ASC`
   );
   return rows.map(mapAdminUser);
@@ -388,7 +390,7 @@ export async function updateUserRole(
 ): Promise<AdminUser> {
   assertRole(actor, ['admin']);
   const rows = await query(
-    `SELECT id, name, email, role, team_domain, created_at FROM users WHERE id = $1`,
+    `SELECT id, name, email, role, team_domain, is_active, deactivated_at, created_at FROM users WHERE id = $1`,
     [userId]
   );
   if (!rows.length) throw new Error('User not found');
@@ -410,12 +412,119 @@ export async function updateUserRole(
   });
 
   const rowsAfter = await query(
-    `SELECT id, name, email, role, team_domain, created_at FROM users WHERE id = $1`,
+    `SELECT id, name, email, role, team_domain, is_active, deactivated_at, created_at FROM users WHERE id = $1`,
     [userId]
   );
   return mapAdminUser(rowsAfter[0]);
 }
 
+
+export async function setUserActive(
+  actor: Actor,
+  userId: string,
+  isActive: boolean
+): Promise<AdminUser> {
+  assertRole(actor, ['admin']);
+  if (actor.id === userId && !isActive) throw new Error('Cannot deactivate yourself');
+  const rows = await query(
+    `SELECT id, name, email, role, team_domain, is_active, deactivated_at, created_at FROM users WHERE id = $1`,
+    [userId]
+  );
+  if (!rows.length) throw new Error('User not found');
+  const current = mapAdminUser(rows[0]);
+  await withTransaction(async (client) => {
+    await client.query(
+      `UPDATE users SET is_active = $2, deactivated_at = CASE WHEN $2 THEN NULL ELSE now() END, updated_at = now() WHERE id = $1`,
+      [userId, isActive]
+    );
+    await logAudit({
+      actorId: actor.id,
+      action: isActive ? 'user_activate' : 'user_deactivate',
+      entityType: 'user',
+      entityId: userId,
+      beforeData: { isActive: current.isActive },
+      afterData: { isActive }
+    }, client);
+  });
+  const rowsAfter = await query(
+    `SELECT id, name, email, role, team_domain, is_active, deactivated_at, created_at FROM users WHERE id = $1`,
+    [userId]
+  );
+  return mapAdminUser(rowsAfter[0]);
+}
+
+export interface AdminMemberRow {
+  id: string;
+  name: string;
+  email: string;
+  roleType: string | null;
+  collegeId: string | null;
+  isBanned: boolean;
+  bannedAt: string | null;
+  banReason: string | null;
+  createdAt: string;
+}
+
+export async function listMembersForAdmin(actor: Actor): Promise<AdminMemberRow[]> {
+  assertRole(actor, ['admin']);
+  const rows = await query<Record<string, unknown>>(
+    `SELECT id, name, email, role_type, college_id, is_banned, banned_at, ban_reason, created_at
+     FROM members ORDER BY created_at DESC LIMIT 500`
+  );
+  return rows.map((row) => ({
+    id: String(row.id),
+    name: String(row.name),
+    email: String(row.email),
+    roleType: row.role_type ? String(row.role_type) : null,
+    collegeId: row.college_id ? String(row.college_id) : null,
+    isBanned: Boolean(row.is_banned),
+    bannedAt: row.banned_at ? String(row.banned_at) : null,
+    banReason: row.ban_reason ? String(row.ban_reason) : null,
+    createdAt: String(row.created_at)
+  }));
+}
+
+export async function setMemberBanned(
+  actor: Actor,
+  memberId: string,
+  isBanned: boolean,
+  reason?: string | null
+): Promise<AdminMemberRow> {
+  assertRole(actor, ['admin']);
+  const rows = await query<Record<string, unknown>>(`SELECT id, is_banned FROM members WHERE id = $1`, [memberId]);
+  if (!rows.length) throw new Error('Member not found');
+  const before = Boolean(rows[0].is_banned);
+  await withTransaction(async (client) => {
+    await client.query(
+      `UPDATE members SET is_banned = $2, banned_at = CASE WHEN $2 THEN now() ELSE NULL END, ban_reason = CASE WHEN $2 THEN $3 ELSE NULL END WHERE id = $1`,
+      [memberId, isBanned, reason?.trim() || null]
+    );
+    await logAudit({
+      actorId: actor.id,
+      action: isBanned ? 'member_ban' : 'member_unban',
+      entityType: 'member',
+      entityId: memberId,
+      beforeData: { isBanned: before },
+      afterData: { isBanned, reason: reason?.trim() || null }
+    }, client);
+  });
+  const after = await query<Record<string, unknown>>(
+    `SELECT id, name, email, role_type, college_id, is_banned, banned_at, ban_reason, created_at FROM members WHERE id = $1`,
+    [memberId]
+  );
+  const row = after[0];
+  return {
+    id: String(row.id),
+    name: String(row.name),
+    email: String(row.email),
+    roleType: row.role_type ? String(row.role_type) : null,
+    collegeId: row.college_id ? String(row.college_id) : null,
+    isBanned: Boolean(row.is_banned),
+    bannedAt: row.banned_at ? String(row.banned_at) : null,
+    banReason: row.ban_reason ? String(row.ban_reason) : null,
+    createdAt: String(row.created_at)
+  };
+}
 export async function listAuditLog(actor: Actor, limit = 200): Promise<AuditEntry[]> {
   assertRole(actor, ['admin']);
   const rows = await query(

@@ -56,5 +56,6 @@ next-env.d.ts
 /db/local-data.json
 /db/_tmp-export.cjs
 db/seed.sql
+/uploads/
 
 .env.neon.backup

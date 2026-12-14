@@ -16,6 +16,7 @@ export interface DirectoryParams {
   to: string;
   sort: string;
   buildable: string;
+  kind: string;
 }
 
 function buildQuery(params: DirectoryParams, page?: number): string {
@@ -24,6 +25,7 @@ function buildQuery(params: DirectoryParams, page?: number): string {
   if (params.domain && params.domain !== 'all') search.set('domain', params.domain);
   if (params.country && params.country !== 'all') search.set('country', params.country);
   if (params.priority && params.priority !== 'all') search.set('priority', params.priority);
+  if (params.kind && params.kind !== 'all') search.set('kind', params.kind);
   if (params.buildable && params.buildable !== 'all') search.set('buildable', params.buildable);
   if (params.from) search.set('from', params.from);
   if (params.to) search.set('to', params.to);
@@ -128,6 +130,19 @@ export async function StartupDirectory({
           </div>
 
           <div>
+            <label htmlFor="dir-kind" className={label}>
+              {filtersT('kind')}
+            </label>
+            <select id="dir-kind" name="kind" defaultValue={params.kind || 'all'} className={`mt-1 ${control}`}>
+              <option value="all">{filtersT('kindAll')}</option>
+              <option value="patent">{filtersT('kindPatent')}</option>
+              <option value="enterpriseFile">{filtersT('kindEnterprise')}</option>
+              <option value="openHardware">{filtersT('kindOpenHardware')}</option>
+              <option value="curated">{filtersT('kindCurated')}</option>
+            </select>
+          </div>
+
+          <div>
             <label htmlFor="dir-buildable" className={label}>
               {filtersT('buildable')}
             </label>
@@ -189,7 +204,7 @@ export async function StartupDirectory({
 
           <label
             htmlFor="dir-sort"
-            className="ms-auto flex items-center gap-2 text-xs font-medium text-ink/65"
+            className="flex w-full items-center justify-between gap-2 pt-1 text-xs font-medium text-ink/65 sm:ms-auto sm:w-auto sm:justify-start sm:pt-0"
           >
             {sortT('label')}
             <select
@@ -230,12 +245,12 @@ export async function StartupDirectory({
           {page > 1 ? (
             <Link
               href={`${basePath}${buildQuery(params, page - 1)}`}
-              className="ring-focus rounded border border-line/60 px-3 py-1.5 text-sm text-ink/65 hover:text-ink"
+              className="ring-focus inline-flex min-h-10 items-center rounded border border-line/60 px-3 py-1.5 text-sm text-ink/65 hover:text-ink"
             >
               <span aria-hidden>←</span> {t('previous')}
             </Link>
           ) : (
-            <span aria-hidden className="px-3 py-1.5 text-sm text-ink/45">
+            <span aria-hidden className="inline-flex min-h-10 items-center px-3 py-1.5 text-sm text-ink/45">
               <span aria-hidden>←</span> {t('previous')}
             </span>
           )}
@@ -247,12 +262,12 @@ export async function StartupDirectory({
           {page < pageCount ? (
             <Link
               href={`${basePath}${buildQuery(params, page + 1)}`}
-              className="ring-focus rounded border border-line/60 px-3 py-1.5 text-sm text-ink/65 hover:text-ink"
+              className="ring-focus inline-flex min-h-10 items-center rounded border border-line/60 px-3 py-1.5 text-sm text-ink/65 hover:text-ink"
             >
               {t('next')} <span aria-hidden>→</span>
             </Link>
           ) : (
-            <span aria-hidden className="px-3 py-1.5 text-sm text-ink/45">
+            <span aria-hidden className="inline-flex min-h-10 items-center px-3 py-1.5 text-sm text-ink/45">
               {t('next')} <span aria-hidden>→</span>
             </span>
           )}

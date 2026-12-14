@@ -27,9 +27,8 @@ export function StartupCard({
   return (
     <Link
       href={`/startup/${startup.id}`}
-      data-stagger
-      data-cursor="card"
-      className={`group grid-guard panel-glass tile-hover relative flex h-full flex-col gap-3 p-5 ${className ?? ''}`}
+      data-reveal="up"
+      className={`group grid-guard panel-glass tile-hover hover-lift relative flex h-full flex-col gap-3 p-5 ${className ?? ''}`}
     >
       <div className="flex items-center justify-between gap-3">
         <span dir="ltr" className="min-w-0 truncate font-mono text-sm font-medium leading-5 text-signal">

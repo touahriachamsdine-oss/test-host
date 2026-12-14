@@ -43,7 +43,7 @@ export function SavedList({ startups }: { startups: Startup[] }) {
           >
             {t('exportCsv')}
           </a>
-          <ResultsGrid className="mt-8">
+          <ResultsGrid preset="directory" className="mt-8">
             {rows.map((startup) => (
               <div key={startup.id} className="flex flex-col gap-2">
                 <StartupRow startup={startup} />

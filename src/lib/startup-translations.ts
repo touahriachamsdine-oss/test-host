@@ -14,7 +14,7 @@ export interface StartupTranslationRow {
   main_sellers?: unknown;
   team_rec?: unknown;
   build_approach?: string | null;
-  product_issues?: string | null;
+  product_issues?: unknown;
   algeria_value?: string | null;
 }
 
@@ -47,7 +47,13 @@ export function applyStartupTranslation(
       : startup.mainSellers,
     teamRec: mapTeamRec(tr.team_rec) ?? startup.teamRec,
     buildApproach: tr.build_approach ?? startup.buildApproach,
-    productIssues: tr.product_issues ?? startup.productIssues,
+    productIssues: Array.isArray(tr.product_issues)
+      ? (tr.product_issues as unknown[]).map(String).join('\n')
+      : typeof tr.product_issues === 'string'
+        ? tr.product_issues
+        : tr.product_issues == null
+          ? startup.productIssues
+          : String(tr.product_issues),
     algeriaValue: tr.algeria_value ?? startup.algeriaValue
   };
 }

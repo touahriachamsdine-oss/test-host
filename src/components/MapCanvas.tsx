@@ -90,7 +90,7 @@ export function MapCanvas({ clusters, prefix }: { clusters: MapCluster[]; prefix
       ref={containerRef}
       role="application"
       aria-label={t('canvasLabel')}
-      className="relative z-0 h-[520px] w-full overflow-hidden rounded-2xl border border-line/60 bg-surface"
+      className="relative z-0 h-[340px] w-full overflow-hidden rounded-2xl border border-line/60 bg-surface sm:h-[460px] lg:h-[520px]"
     />
   );
 }

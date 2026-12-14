@@ -25,6 +25,7 @@ interface BrowseSearchParams {
   country?: string;
   priority?: string;
   buildable?: string;
+  kind?: string;
   from?: string;
   to?: string;
   page?: string;
@@ -53,6 +54,7 @@ export default async function BrowsePage({
     domain: sp.domain ?? 'all',
     country: sp.country ?? 'all',
     priority: sp.priority ?? 'all',
+    kind: sp.kind ?? 'all',
     from: sp.from ?? 'all',
     to: sp.to ?? 'all',
     sort: sp.sort ?? 'default',
@@ -70,7 +72,8 @@ export default async function BrowsePage({
         yearMin: toYear(filters.from),
         yearMax: toYear(filters.to),
         sort: filters.sort,
-        buildable: filters.buildable
+        buildable: filters.buildable,
+        kind: filters.kind
       },
       page,
       locale as Locale

@@ -26,7 +26,7 @@ export async function FacilityShowcase() {
         <p className="max-w-md text-sm text-ink/65">{t('subtitle')}</p>
       </div>
 
-      <div className="mt-6 divide-y divide-line border-y border-line">
+      <div className="mt-6 space-y-2">
         {FACILITIES.map((facility) => {
           const Icon = facility.Icon;
           return (

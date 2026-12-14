@@ -1,7 +1,7 @@
 import { auth } from '@/auth';
 import { redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
-import { Link } from '@/i18n/navigation';
+import Link from 'next/link';
 import { listReports, type ReportStatus } from '@/lib/reports';
 import { getAdminLocale } from '../../i18n';
 import { ReportActions } from './ReportActions';
@@ -34,9 +34,16 @@ export default async function AdminReportsPage({
 
   const locale = await getAdminLocale();
   const t = await getTranslations({ locale, namespace: 'Admin' });
-  const reports = await listReports(status);
+  const [reports, openReports, resolvedReports, dismissedReports, allReports] = await Promise.all([
+    listReports(status),
+    listReports('open'),
+    listReports('resolved'),
+    listReports('dismissed'),
+    listReports('all')
+  ]);
 
   const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: 'short', timeStyle: 'short' });
+  const counts = { open: openReports.length, resolved: resolvedReports.length, dismissed: dismissedReports.length, all: allReports.length } as Record<string, number>;
 
   return (
     <div>
@@ -54,7 +61,7 @@ export default async function AdminReportsPage({
                 : 'rounded-full border border-line px-3 py-1 text-xs text-ink/65 hover:border-line'
             }
           >
-            {t(`reportsPage.filter_${value}`)}
+            {t(`reportsPage.filter_${value}`)} <span className="ml-1 opacity-70">({counts[value] ?? 0})</span>
           </Link>
         ))}
       </div>

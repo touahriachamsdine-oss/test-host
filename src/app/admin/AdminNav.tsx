@@ -116,7 +116,7 @@ function AdminNavInner({
             <p className="truncate text-sm font-semibold text-white">{userName}</p>
             <p className="truncate text-xs text-muted">
               {t(`roles.${role as 'team' | 'reviewer' | 'admin'}`) ?? role}
-              {teamDomain ? ` · ${teamDomain}` : ''}
+              {teamDomain ? ` - ${teamDomain}` : ''}
             </p>
           </div>
         </div>

@@ -13,7 +13,11 @@
       "topProjects": "أكثر المشاريع اطلاعًا",
       "totalViews": "مشاهدات الصفحات",
       "viewsByDay": "المشاهدات يوميًا (30 يومًا)",
-      "visitors": "زائر"
+      "visitors": "زائر",
+      "projectsBreakdown": "المشاريع (الإجمالي / موثّق / قيد المراجعة / مرفوض)",
+      "reportsBreakdown": "البلاغات (مفتوحة / معالجة / مرفوضة)",
+      "staffBreakdown": "حسابات staff (نشط / موقوف)",
+      "membersBreakdown": "الأعضاء (الإجمالي / محظور)"
     },
     "brand": {
       "title": "الملهم"
@@ -271,7 +275,26 @@
       "sourceLabel": "المصدر بالإنجليزية (مرجع)",
       "subtitle": "حرّر النسختين الفرنسية والعربية المعروضتين على الموقع العام. تبقى الإنجليزية هي المصدر المرجعي.",
       "title": "الترجمات",
-      "translated": "مترجمة"
+      "translated": "مترجمة",
+      "help": "اختر مشروعًا، ثم اضغط «تحرير الفرنسية» أو «تحرير العربية» لتعديل الترجمة التي تظهر للعامة. الإنجليزية هي المرجع (للقراءة فقط). املأ الحقول باللغة المختارة ثم اضغط حفظ.",
+      "fieldName": "اسم المشروع",
+      "fieldCountry": "البلد",
+      "fieldSubDomain": "المجال الفرعي",
+      "fieldShortDescription": "وصف مختصر",
+      "fieldTechnology": "التقنية",
+      "fieldWhyRelevant": "لماذا هو مهم للجزائر",
+      "editFrench": "تحرير الفرنسية",
+      "editArabic": "تحرير العربية",
+      "sourceHint": "مرجع بالإنجليزية (للقراءة فقط)",
+      "fieldHistory": "التاريخ",
+      "fieldHqCity": "مدينة المقر",
+      "fieldConcept": "الفكرة / كيف يعمل",
+      "fieldMainSellers": "البائعون/المراجع الرئيسية (سطر لكل عنصر)",
+      "fieldTeamRec": "الفريق المقترح (سطر لكل دور: الدور | العدد)",
+      "fieldBuildApproach": "نهج البناء",
+      "fieldProductIssues": "مشكلات/مخاطر المنتج",
+      "fieldAlgeriaValue": "القيمة للجزائر",
+      "richFieldsTitle": "حقول تفصيلية (تظهر في صفحة المشروع)"
     },
     "users": {
       "colDomain": "المجال",
@@ -295,7 +318,22 @@
       "roleLabel": "الدور",
       "subtitle": "لا يوجد تسجيل عمومي: لا يمكن تسجيل الدخول إلا بهذه الحسابات. كل تغيير في الدور يُسجَّل.",
       "successCreated": "تم إنشاء الحساب المدعو: {email}",
-      "title": "الحسابات المدعوة"
+      "title": "الحسابات المدعوة",
+      "colStatus": "الحالة",
+      "active": "نشط",
+      "disabled": "موقوف",
+      "deactivate": "إيقاف",
+      "activate": "تفعيل",
+      "membersTitle": "أعضاء المنصة",
+      "membersSubtitle": "حسابات المجتمع (طلبة/أساتذة). الحظر يمنع تسجيل الدخول.",
+      "ban": "حظر",
+      "unban": "رفع الحظر",
+      "banned": "محظور",
+      "notBanned": "نشط",
+      "banReasonPlaceholder": "السبب (اختياري)",
+      "noMembers": "لا يوجد أعضاء.",
+      "colCollege": "المؤسسة",
+      "colType": "النوع"
     },
     "reportsPage": {
       "title": "بلاغات المشاكل",
@@ -320,7 +358,10 @@
       "reasonTranslation": "ترجمة",
       "reasonBrokenLink": "رابط معطّل",
       "reasonDuplicate": "مكرر",
-      "reasonOther": "أخرى"
+      "reasonOther": "أخرى",
+      "status_open": "Open",
+      "status_resolved": "Resolved",
+      "status_dismissed": "Dismissed"
     },
     "digestPage": {
       "title": "الملخص بالبريد",
@@ -355,7 +396,7 @@
     "errorSerialRequired": "أدخل رقم تسجيلك.",
     "errorWeakPassword": "يجب أن تتكون كلمة المرور من 8 أحرف على الأقل.",
     "gradeLabel": "الرتبة",
-    "gradePlaceholder": "مثال: أستاذ محاضر ب",
+    "gradePlaceholder": "اختر...",
     "haveAccount": "هل لديك حساب بالفعل؟",
     "loginSubtitle": "احفظ الشركات الناشئة في التقنية العميقة التي تريد بناءها في الجزائر وتابعها.",
     "loginTitle": "تسجيل الدخول",
@@ -372,12 +413,65 @@
     "signIn": "تسجيل الدخول",
     "signInAccountAlt": "أيقونة حساب تسجيل الدخول",
     "specialtyLabel": "التخصص",
-    "specialtyPlaceholder": "مثال: الإعلام الآلي",
+    "specialtyPlaceholder": "اختر...",
     "studyYearLabel": "السنة الدراسية",
     "studyYearOption": "السنة {year}",
     "submit": "تسجيل الدخول",
     "submitting": "جارٍ تسجيل الدخول…",
-    "welcome": "مرحبًا من جديد!"
+    "welcome": "مرحبًا من جديد!",
+    "specialtyOptions": {
+      "computer_science": "إعلام آلي",
+      "ai_data_science": "ذكاء اصطناعي / علوم البيانات",
+      "software_engineering": "هندسة برمجيات",
+      "networks_security": "شبكات وأمن",
+      "electronics": "إلكترونيك",
+      "electrical_engineering": "هندسة كهربائية",
+      "automation_robotics": "آلية / روبوتيك",
+      "mechanical_engineering": "هندسة ميكانيكية",
+      "civil_engineering": "هندسة مدنية",
+      "process_engineering": "هندسة الطرائق",
+      "chemical_engineering": "هندسة كيميائية",
+      "industrial_engineering": "هندسة صناعية",
+      "energy_renewable": "طاقة / طاقات متجددة",
+      "telecommunications": "اتصالات",
+      "biotechnology": "بيوتكنولوجيا",
+      "biology": "بيولوجيا",
+      "medicine": "طب",
+      "pharmacy": "صيدلة",
+      "dentistry": "طب الأسنان",
+      "mathematics": "رياضيات",
+      "physics": "فيزياء",
+      "chemistry": "كيمياء",
+      "materials_science": "علوم المواد",
+      "earth_sciences": "علوم الأرض / جيولوجيا",
+      "architecture": "هندسة معمارية",
+      "urban_planning": "تعمير",
+      "agronomy": "فلاحة",
+      "veterinary": "بيطرة",
+      "economics_management": "اقتصاد / تسيير",
+      "finance_accounting": "مالية / محاسبة",
+      "law": "حقوق",
+      "political_science": "علوم سياسية",
+      "languages": "لغات / آداب",
+      "education": "علوم التربية",
+      "other": "أخرى (حدد)"
+    },
+    "gradeOptions": {
+      "professor": "أستاذ التعليم العالي",
+      "mca": "أستاذ محاضر أ",
+      "mcb": "أستاذ محاضر ب",
+      "maa": "أستاذ مساعد أ",
+      "mab": "أستاذ مساعد ب",
+      "assistant": "أستاذ مساعد",
+      "doctoral": "طالب دكتوراه",
+      "vacataire": "أستاذ مؤقت (فاكاتير)",
+      "engineer": "مهندس",
+      "technician": "تقني",
+      "other": "أخرى (حدد)"
+    },
+    "specialtyOtherPlaceholder": "اكتب تخصصك",
+    "gradeOtherPlaceholder": "اكتب رتبتك/لقبك",
+    "selectPlaceholder": "اختر..."
   },
   "AuthGate": {
     "close": "إغلاق",
@@ -431,7 +525,16 @@
     "title": "لنبنِ معًا",
     "totalPeople": "{count, plural, zero {لا أحد بعد} one {شخص واحد يريد بناءه} two {شخصان يريدان بناءه} few {# أشخاص يريدون بناءه} many {# شخصًا يريدون بناءه} other {# شخص يريد بناءه}}",
     "yourProjects": "مشاريع تريد بناءها",
-    "yourProjectsEmpty": "لا شيء بعد. افتح أي مشروع واضغط «أريد بناء هذا»."
+    "yourProjectsEmpty": "لا شيء بعد. افتح أي مشروع واضغط «أريد بناء هذا».",
+    "howTitle": "كيف يعمل",
+    "howStep1": "تصفح المشاريع وافتح المشروع الذي تريد بناءه.",
+    "howStep2": "اضغط \"أريد بناء هذا\" في صفحة المشروع.",
+    "howStep3": "عد إلى هنا لترى زملاءك من مؤسستك الذين اختاروا نفس المشاريع.",
+    "browseProjects": "تصفح المشاريع",
+    "exploreSectors": "استكشف المجالات",
+    "startPicking": "اختر مشروعًا",
+    "completeProfile": "أكمل ملفك",
+    "collegeBoardEmptyHint": "عندما يختار الزملاء مشروعًا، سيظهر هنا."
   },
   "Compare": {
     "addingSlot": "الإضافة إلى الخانة {slot}",
@@ -516,10 +619,16 @@
     "showResults": "عرض النتائج",
     "title": "الفلاتر",
     "to": "إلى",
-    "years": "سنة التأسيس"
+    "years": "سنة التأسيس",
+    "kind": "النوع",
+    "kindAll": "كل الأنواع",
+    "kindPatent": "براءة اختراع",
+    "kindEnterprise": "ملف شركة / مشروع",
+    "kindOpenHardware": "عتاد مفتوح",
+    "kindCurated": "مختار"
   },
   "Footer": {
-    "credit": "أُنجز بواسطة ت. شمس في حاضنة تبسة.",
+    "credit": "أُنجز بواسطة ط. شمس في حاضنة تبسة.",
     "exploreTitle": "استكشاف",
     "legalTitle": "قانوني",
     "policy": "الشروط والخصوصية",
@@ -674,7 +783,7 @@
     },
     "contact": {
       "body": "لأي سؤال حول هذه الشروط أو بياناتك، تواصل مع الفريق القائم على هذا الدليل.",
-      "credit": "أُنجز بواسطة ت. شمس في حاضنة تبسة.",
+      "credit": "أُنجز بواسطة ط. شمس في حاضنة تبسة.",
       "title": "8. التواصل والإشادة"
     },
     "content": {
@@ -916,5 +1025,11 @@
     "rateLimited": "طلبات كثيرة جدًا. انتظر قليلًا ثم أعد المحاولة.",
     "unavailable": "نموذج الذكاء الاصطناعي المحلي غير متاح. تأكد أن Ollama يعمل وأن النموذج تم تنزيله.",
     "error": "تعذّر الحصول على إجابة. أعد المحاولة."
+  },
+  "Splash": {
+    "wordmark": "المُلهم",
+    "overline": "أرشيف الأفكار الجزائرية",
+    "tagline": "حيث تتحول الأفكار الجزائرية إلى مشاريع.",
+    "reference": "تأسس 2026 — الجزائر"
   }
 }

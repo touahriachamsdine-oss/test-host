@@ -5,7 +5,7 @@ export async function logAudit(
   params: {
     actorId: string | null;
     action: string;
-    entityType: 'startup' | 'user' | 'domain' | 'team';
+    entityType: 'startup' | 'user' | 'domain' | 'team' | 'member';
     entityId: string;
     beforeData?: unknown | null;
     afterData?: unknown | null;

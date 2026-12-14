@@ -11,7 +11,7 @@ export async function MarqueeStrip() {
       aria-label={t('title')}
       className="mx-auto mt-12 max-w-6xl px-4 sm:px-6"
     >
-      <div className="flex flex-wrap gap-x-5 gap-y-2 border-y border-line py-4">
+      <div className="flex flex-wrap gap-x-5 gap-y-2 py-4">
         {DOMAINS.map((domain) => (
           <Link
             key={domain.slug}

@@ -33,7 +33,8 @@ describe('StatsStrip', () => {
     render(<StatsStrip items={ITEMS} />);
     const figures = screen.getAllByRole('listitem').map((tile) => tile.querySelector('p[dir="ltr"]'));
     expect(figures[0]).toHaveClass('text-signal');
-    for (const figure of figures.slice(1)) {
+    expect(figures[1]).toHaveClass('text-accent');
+    for (const figure of figures.slice(2)) {
       expect(figure).toHaveClass('text-ink');
     }
   });

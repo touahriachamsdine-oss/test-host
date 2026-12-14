@@ -99,6 +99,8 @@ export interface AdminUser {
   email: string;
   role: UserRole;
   teamDomain: string | null;
+  isActive: boolean;
+  deactivatedAt: string | null;
   createdAt: string;
 }
 
@@ -147,7 +149,15 @@ function mapPublicStartup(row: Record<string, unknown>): PublicStartup {
         }
       : {}),
     ...(row.build_approach ? { buildApproach: String(row.build_approach) } : {}),
-    ...(row.product_issues ? { productIssues: String(row.product_issues) } : {}),
+    ...(row.product_issues
+      ? {
+          productIssues: Array.isArray(row.product_issues)
+            ? (row.product_issues as unknown[]).map(String).join('\n')
+            : typeof row.product_issues === 'string'
+              ? row.product_issues
+              : JSON.stringify(row.product_issues)
+        }
+      : {}),
     ...(row.algeria_value ? { algeriaValue: String(row.algeria_value) } : {}),
     ...(row.difficulty_score !== undefined && row.difficulty_score !== null
       ? { difficultyScore: Number(row.difficulty_score) }
@@ -191,6 +201,8 @@ function mapAdminUser(row: Record<string, unknown>): AdminUser {
     email: String(row.email),
     role: String(row.role) as UserRole,
     teamDomain: row.team_domain ? String(row.team_domain) : null,
+    isActive: row.is_active !== false,
+    deactivatedAt: row.deactivated_at ? String(row.deactivated_at) : null,
     createdAt: String(row.created_at)
   };
 }
