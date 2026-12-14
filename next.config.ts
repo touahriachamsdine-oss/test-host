@@ -14,6 +14,9 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   output: 'standalone',
   poweredByHeader: false,
+  outputFileTracingIncludes: {
+    '/*': ['./src/data/generated/public/**/*']
+  },
   async headers() {
     return [
       {

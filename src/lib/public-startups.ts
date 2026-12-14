@@ -4,9 +4,12 @@ import { DOMAINS } from '@/data/domains';
 import type { Locale } from '@/i18n/routing';
 import { applyStartupTranslation, type StartupTranslationRow } from '@/lib/startup-translations';
 import { buildVerifiedSearchPlan, isLocale } from '@/lib/search-plan';
+import * as staticData from '@/lib/static-startups';
 
 export type { StartupTranslationRow } from '@/lib/startup-translations';
 export { buildVerifiedSearchPlan } from '@/lib/search-plan';
+
+const useStatic = () => !process.env.DATABASE_URL || process.env.USE_STATIC_STARTUPS === '1';
 
 const PUBLIC_WHERE = [
   "status = 'verified'",
@@ -52,6 +55,7 @@ async function withTranslations(
 }
 
 export async function getVerifiedStartups(locale: Locale = 'en'): Promise<PublicStartup[]> {
+  if (useStatic()) return staticData.staticGetVerifiedStartups(locale);
   const rows = await query(
     `SELECT ${selectColumns()} FROM startups WHERE ${PUBLIC_WHERE} ${ORDER}`
   );
@@ -62,6 +66,7 @@ export async function getRecentStartups(
   limit = 4,
   locale: Locale = 'en'
 ): Promise<PublicStartup[]> {
+  if (useStatic()) return staticData.staticGetRecentStartups(limit, locale);
   const rows = await query(
     `SELECT ${selectColumns()} FROM startups
      WHERE ${PUBLIC_WHERE} AND year_founded IS NOT NULL
@@ -76,6 +81,7 @@ export async function getVerifiedById(
   id: string,
   locale: Locale = 'en'
 ): Promise<PublicStartup | null> {
+  if (useStatic()) return staticData.staticGetVerifiedById(id, locale);
   const rows = await query(
     `SELECT t.*, COALESCE(tm.name, '') AS team_name
 FROM (SELECT ${selectColumns()} FROM startups WHERE ${PUBLIC_WHERE}) t
@@ -94,6 +100,7 @@ export async function getVerifiedByIds(
   ids: string[],
   locale: Locale = 'en'
 ): Promise<PublicStartup[]> {
+  if (useStatic()) return staticData.staticGetVerifiedByIds(ids, locale);
   if (ids.length === 0) return [];
   const indexes = ids.map((_, i) => `$${i + 1}`);
   const rows = await query(
@@ -108,6 +115,7 @@ export async function getVerifiedByDomain(
   domain: string,
   locale: Locale = 'en'
 ): Promise<PublicStartup[]> {
+  if (useStatic()) return staticData.staticGetVerifiedByDomain(domain, locale);
   const rows = await query(
     `SELECT ${selectColumns()} FROM startups WHERE ${PUBLIC_WHERE} AND domain = $1 ${ORDER}`,
     [domain]
@@ -121,6 +129,7 @@ export async function getRelatedStartups(
   limit = 3,
   locale: Locale = 'en'
 ): Promise<PublicStartup[]> {
+  if (useStatic()) return staticData.staticGetRelatedStartups(domain, excludeId, limit, locale);
   const rows = await query(
     `SELECT ${selectColumns()} FROM startups
      WHERE ${PUBLIC_WHERE} AND domain = $1 AND id <> $2
@@ -136,6 +145,7 @@ export async function getVerifiedByDomains(
   domains: string[],
   locale: Locale = 'en'
 ): Promise<PublicStartup[]> {
+  if (useStatic()) return staticData.staticGetVerifiedByDomains(domains, locale);
   if (domains.length === 0) return [];
   const indexes = domains.map((_, i) => `$${i + 1}`);
   const rows = await query(
@@ -150,6 +160,7 @@ export async function searchVerifiedStartups(
   domain?: string,
   locale: Locale = 'en'
 ): Promise<PublicStartup[]> {
+  if (useStatic()) return staticData.staticSearchVerifiedStartups(queryText, domain, locale);
   const { joins, clauses, values } = buildVerifiedSearchPlan(PUBLIC_WHERE, queryText, domain, locale);
   const joined = joins.length > 0;
   const rows = await query(
@@ -196,6 +207,7 @@ export async function browseStartups(
   locale: Locale = 'en',
   perPage = DIRECTORY_PAGE_SIZE
 ): Promise<DirectoryResult> {
+  if (useStatic()) return staticData.staticBrowseStartups(filters, page, locale, perPage);
   const values: (string | number)[] = [];
   const clauses = [PUBLIC_WHERE];
 
@@ -274,6 +286,7 @@ export async function browseStartups(
 }
 
 export async function getAllStartupIds(): Promise<string[]> {
+  if (useStatic()) return staticData.staticGetAllStartupIds();
   const rows = await query<{ id: string }>(
     `SELECT id FROM startups WHERE ${PUBLIC_WHERE} ORDER BY id`
   );
@@ -285,6 +298,7 @@ export async function getDirectoryFacets(): Promise<{
   minYear: number;
   maxYear: number;
 }> {
+  if (useStatic()) return staticData.staticGetDirectoryFacets();
   const [countryRows, yearRows] = await Promise.all([
     query<{ country: string }>(
       `SELECT DISTINCT country FROM startups WHERE ${PUBLIC_WHERE} AND country <> '' ORDER BY country`
@@ -302,6 +316,7 @@ export async function getDirectoryFacets(): Promise<{
 }
 
 export async function countVerifiedByDomain(): Promise<Record<string, number>> {
+  if (useStatic()) return staticData.staticCountVerifiedByDomain();
   const rows = await query<{ domain: string; count: string }>(
     `SELECT domain, COUNT(*)::text AS count FROM startups WHERE ${PUBLIC_WHERE} GROUP BY domain`
   );
@@ -309,6 +324,17 @@ export async function countVerifiedByDomain(): Promise<Record<string, number>> {
 }
 
 export async function getPublicStats(): Promise<{
+  entries: number;
+  domains: number;
+  teams: number;
+  countries: number;
+  mapped: number;
+}> {
+  if (useStatic()) return staticData.staticGetPublicStats();
+  return getPublicStatsDb();
+}
+
+async function getPublicStatsDb(): Promise<{
   entries: number;
   domains: number;
   teams: number;
@@ -336,6 +362,7 @@ export async function getPublicStats(): Promise<{
 export async function getDomainMeta(
   slug: string
 ): Promise<{ validationStatus: string; priorityTier: string | null } | null> {
+  if (useStatic()) return staticData.staticGetDomainMeta(slug);
   const rows = await query<{ validation_status: string; priority_tier: string | null }>(
     `SELECT validation_status, priority_tier FROM domain_meta WHERE slug = $1`,
     [slug]

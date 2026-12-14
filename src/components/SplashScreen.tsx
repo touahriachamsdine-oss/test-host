@@ -41,9 +41,6 @@ export function SplashScreen() {
 
   useEffect(() => {
     if (pathname !== '/') return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      return;
-    }
     let seen = false;
     try {
       seen = window.sessionStorage.getItem(SPLASH_KEY) === '1';
@@ -60,15 +57,8 @@ export function SplashScreen() {
       /* ignore */
     }
 
-    const enterTimer = window.setTimeout(() => setPhase('leave'), ENTER_MS);
-    const leaveTimer = window.setTimeout(() => {
-      setPhase('hidden');
-      document.documentElement.style.overflow = '';
-    }, ENTER_MS + LEAVE_MS);
-
+    // No auto-dismiss: the splash stays until the user clicks/taps it.
     return () => {
-      window.clearTimeout(enterTimer);
-      window.clearTimeout(leaveTimer);
       document.documentElement.style.overflow = '';
     };
   }, [pathname]);
